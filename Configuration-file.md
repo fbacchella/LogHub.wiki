@@ -42,3 +42,58 @@ In the configuration file, all the agent are defined using directly the class na
 
 If needed, slow or CPU bound processor can be given more dedicated threads by specifing a specific number of threads. They will be still one processor class instance,
 but many threads will send events to it.
+
+# Syntax
+
+## Types
+
+Types allowed in a configuration file are either literal, object or array.
+
+### Literal
+A literal is a raw type String, number, etc. written using the Java syntax and are resolver using a String constructor for that type. They maps to String, Integer, Double, Character or Boolean java Type.
+
+#### Object
+A object is written in the syntax :
+
+    class.name { bean: value, ...}
+
+The class name is a java class name that is resolved using a custom class loader. Bean is bean from this class, so the method class.name.setBean must exist with the right type. A bean value can be of any types: another object, a literal or an array.
+
+#### Array
+
+An array is written as:
+
+    [ value, ... ]
+
+Value can be on any allowed type.
+
+
+## Pipelements
+### Tests
+
+A [[Pipeline|internal-ref]] can contains some test that are written as
+
+     expression : then : else
+
+`expression` is a groovy logical expression that must return a true or false values. The event variable is defined and resolve to an `loghub.Event` object.
+
+`then` will be evaluated if the `expression`return true. `else` will be evaluated if it return false.
+
+### Top level elemnts
+A configuration file contains any number of inputs, output, pipelines and properties.
+
+
+#### Pipeline
+
+The pipeline syntax is the most complicated of all.
+
+It's defined as :
+
+    pipeline[name] { pipelement | pipelement ... }
+#### Input
+
+An input is written as
+
+    input { Object }
+
+'input' is the exact string `input`, Object is a java object that inherits from the class `loghub.Receiver`
