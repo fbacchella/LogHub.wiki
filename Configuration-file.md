@@ -69,9 +69,12 @@ Value can be on any allowed type.
 
 
 ## Pipelements
+
+A [Pipeline](#pipeline) contains many type of element that are chained together using the symbol `|`
+
 ### Tests
 
-A [[Pipeline|internal-ref]] can contains some test that are written as
+A [Pipeline](#pipeline) can contains some test that are written as
 
      expression : then : else
 
@@ -79,9 +82,23 @@ A [[Pipeline|internal-ref]] can contains some test that are written as
 
 `then` will be evaluated if the `expression`return true. `else` will be evaluated if it return false.
 
-### Top level elemnts
-A configuration file contains any number of inputs, output, pipelines and properties.
+### Another pipeline
 
+For using mainly in test, a pipeline can contains another pipeline written as
+
+    ( element | element... )
+
+### A named pipeline
+
+Another pipeline can be used by refering to it's name written as
+
+    $pipename
+
+A named pipeline can only be used once in any other pipeline, at otherwise it will mix elements sent to it.
+
+### Top level elements
+
+A configuration file contains any number of inputs, output, pipelines and properties.
 
 #### Pipeline
 
