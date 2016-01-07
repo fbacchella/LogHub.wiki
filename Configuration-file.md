@@ -68,7 +68,7 @@ An array is written as:
 Value can be on any allowed type.
 
 
-## Pipelements
+## Pipe elements
 
 A [Pipeline](#pipeline) contains many type of element that are chained together using the symbol `|`
 
@@ -95,6 +95,10 @@ Another pipeline can be used by refering to it's name written as
     $pipename
 
 A named pipeline can only be used once in any other pipeline, at otherwise it will mix elements sent to it.
+
+### Processors
+
+Process are object derivated from `loghub.Processor`. They take an inputs as an elements and process them. They can drop it, transform it or take any kind of action.
 
 ### Top level elements
 
