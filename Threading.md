@@ -4,13 +4,13 @@ To reach this goal, it's based on [ØMQ](http://zeromq.org "Distributed Messagin
 
 But still some precautions must be used and the threading model must be understood to fully reach Loghub's performance goals.
 
-## Input
+# Input
 
 Input object are mono threaded as usually they listen on a single network port that will be difficult to share. The developper must then take care of blocking code.
 
-## Output
+# Output
 
-## Processors
+# Processors
 
 Each processor step in a pipeline step exists as a single unit. But if it was created with the thread bean, the given number of threads will be created and share this instance to process events. It allows avoid some slow processors to hange the full pipeline. If a processor class is used in different pipeline steps will be different object.
 
