@@ -107,10 +107,19 @@ The pipeline syntax is the most complicated of all.
 It's defined as :
 
     pipeline[name] { pipelement | pipelement ... }
+
 #### Input
 
 An input is written as
 
-    input { Object }
+    input { Object {decoder: ... } } | $pipeline
 
-'input' is the exact string `input`, Object is a java object that inherits from the class `loghub.Receiver`
+'input' is the exact string `input`, Object is a java object that inherits from the class `loghub.Receiver`. `$pipeline` is optionnal and is the name of the pipeline that will received generated element from this input ; if missing, it default to `$main`. `decoder` is a object using a class derived from `loghub.Decoder` ; it take a `byte[]` and a new `loghub.Event`. It files the event object by parsing the content of the byte array. 
+
+#### Output
+
+An input is written as
+
+    output $pipeline | { Object {encoder: ... } } 
+
+'output' is the exact string `output `, Object is a java object that inherits from the class `loghub.Sender`. `$pipeline` is optional and is the name of the pipeline that will send generated element to this ouput. `encoder` is a object using a class derived from `loghub.Encoder` ; it's a `loghub.Event` and serialise it to a `byte[]` that will be send using this output. 
