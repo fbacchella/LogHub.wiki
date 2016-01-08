@@ -96,6 +96,13 @@ Another pipeline can be used by refering to it's name written as
 
 A named pipeline can only be used once in any other pipeline, at otherwise it will mix elements sent to it.
 
+If the symbol used is `+` instead of `|`, a copy of this event will be send and the event will continue it's flow in the main pipeline, for example:
+
+    pipeline[main] { ... + $second | ...}
+    pipeline[second] { ... }
+
+The pipeline `second` will receive a copy of all the event seen by the pipeline `main` that reach the calling step.
+ 
 ### Processors
 
 Process are object derivated from `loghub.Processor`. They take an inputs as an elements and process them. They can drop it, transform it or take any kind of action.
@@ -111,6 +118,8 @@ The pipeline syntax is the most complicated of all.
 It's defined as :
 
     pipeline[name] { pipelement | pipelement ... }
+
+Empty pipeline are allowed.
 
 #### Input
 
