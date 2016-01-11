@@ -4,6 +4,8 @@ For configuration, Loghub uses a [DSL](https://en.wikipedia.org/wiki/Domain-spec
 using [antlr](http://www.antlr.org "ANother Tool for Language Recognition"). It's syntax is a strange mix of logstash configuration files,
 java and a small tast of ruby. The exact grammar can be found at https://github.com/fbacchella/LogHub/blob/master/src/main/antlr4/loghub/Route.g4.
 
+The configuration components are strongly typed, so string must be wrapped with a `"..."`. And so 1 will be seen as an integer and 1.0 as a double.
+
 # Sample configuration
 
     input {
