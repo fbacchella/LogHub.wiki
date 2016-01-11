@@ -25,6 +25,7 @@ This transformer will work on the field `message`, `subMessage`, but not `other`
 Events can be structured and contains map of key. It's not always convenient to repeat or define the full path. So a processor can use a path prefix. All the other fields will be relatives to this path and path component are separated using a dot. If a field name starts with a `.`, it refers to the root.
 
 For example:
+
     | loghub.processors.Someone {
         path: "query",
         fields: [".message", "param"],
