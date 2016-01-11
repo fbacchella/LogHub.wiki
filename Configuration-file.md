@@ -74,6 +74,11 @@ Value can be on any allowed type.
 
 A [Pipeline](#pipeline) contains many type of element that are chained together using the symbol `|`
 
+
+### Commands
+
+A pipeline can contains some specific commands. For the moment only `drop` is used, it will drop an event.
+
 ### Tests
 
 A [Pipeline](#pipeline) can contains some test that are written as
