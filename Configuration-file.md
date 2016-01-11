@@ -47,6 +47,10 @@ but many threads will send events to it.
 
 # Syntax
 
+## Comments
+
+Java like comments are used: `//` for full line and `/*...*/` for sections.
+
 ## Types
 
 Types allowed in a configuration file are either literal, object or array.
