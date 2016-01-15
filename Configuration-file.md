@@ -101,15 +101,17 @@ A [Pipeline](#pipeline) can contains some test that are written as
 
 `then` and `else` are two processors or sub-pipeline where the event will be sent according to the evaluation of the expression.
 
-### Another pipeline
+### Sub pipeline
 
 For using mainly in test, a pipeline can contains another pipeline written as
 
     ( element | element... )
 
+The event will go trough it and will be send back after being processed.
+
 ### A named pipeline
 
-Another pipeline can be used by refering to it's name written as
+Another pipeline can be used by refering to it's name. It a case of sub pipeline. It's written as
 
     $pipename
 
