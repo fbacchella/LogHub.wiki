@@ -34,3 +34,9 @@ For example:
 
 This processor will works on the fields `message` and `query.param`.
 
+## Special bean.
+
+Some special processor parameters (called bean) are used, they are common to all processor.
+
+The bean `if` can be used to control execution of a processor. It's a groovy expression. If it return false, this processor step will not be executed.
+
