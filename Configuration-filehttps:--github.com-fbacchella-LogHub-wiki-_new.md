@@ -134,13 +134,11 @@ A configuration file contains any number of inputs, output, pipelines and proper
 
 #### Pipeline
 
-The pipeline syntax is the most complicated of all.
-
-It's defined as :
+A pipeline is defined with :
 
     pipeline[name] { pipelement | pipelement ... }
 
-Empty pipeline are allowed.
+Empty pipeline are allowed. They can be used to join sender or receiver.
 
 #### Input
 
