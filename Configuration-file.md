@@ -83,6 +83,14 @@ A [Pipeline](#pipeline) contains many type of element that are chained together 
 
 A pipeline can contains some specific commands. For the moment only `drop` is used, it will drop an event.
 
+### Event manipulation
+
+Simple changed can be done to an avent.
+
+ * A field can be dropped, using the syntax `[field] -`.
+ * A field can be renamed, using the syntax `[newfield] < [oldfield]`.
+ * A field can be set to a value, using a ruby expression, using the syntax `[field] = expression`. This expression can call other field using the `[name]` syntax. For example `[sum] = [path.v1] + [path.v2]` will put the sum of the two field using their full path in field sym.
+
 ### Tests
 
 A [Pipeline](#pipeline) can contains some test that are written as
