@@ -97,9 +97,9 @@ A [Pipeline](#pipeline) can contains some test that are written as
 
      expression : then : else
 
-`expression` is a groovy logical expression that must return a true or false values. The event variable is defined and resolve to an `loghub.Event` object.
+`expression` is a groovy logical expression that must return a true or false values. Event fields are written enclose in square bracket: `[field]`.
 
-`then` will be evaluated if the `expression`return true. `else` will be evaluated if it return false.
+`then` and `else` are two processors or sub-pipeline where the event will be sent according to the evaluation of the expression.
 
 ### Another pipeline
 
