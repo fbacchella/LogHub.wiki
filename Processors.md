@@ -138,4 +138,4 @@ It iterate other a field using a pattern to extract a set of name/value. The pat
 It's a field processor.
 
 beans:
- * parser, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?")`that should match common case.
+ * parser, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?`that should match common case.
