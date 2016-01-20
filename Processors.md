@@ -42,3 +42,100 @@ Some special processor parameters (called bean) are used, they are common to all
 
 The bean `if` can be used to control execution of a processor. It's a groovy expression. If it return false, this processor step will not be executed.
 
+# Processors list
+
+## loghub.processors.Convert
+
+A processor that take a String field and transform it to any object that can take a String as a constructor.
+
+It's a field processor.
+
+beans:
+ * className
+
+## loghub.processors.DecodeUrl
+
+Used to decode string encoded for URL
+It's a field processor.
+
+beans:
+ * encoding, the encoding used for the decoding, default to UTF-8.
+ * loop, loop until no more decoded is done, default to false.
+
+## loghub.processors.Geoip2
+
+It use GeoIP2 API and database (.mmdb). The path to the database is given in the global `geoip2data` property, so all the possible instances will use the same.
+
+It's a field processor.
+
+beans:
+
+ * types, an array of value to extract from the database, can take the values country, registredcountry, representedcountry, city, location, continent, postal and subdivision.
+ * locale, GeoIP2 databases contains many locale names, this indicate which one to use, default to en.
+
+## loghub.processors.Grok
+
+Uses Grok to parse a field. All pattern are found inside the `patterns` folder of the class path.
+ 
+It's a field processor.
+
+beans:
+ * grok: grok pattern to use.
+
+## loghub.processors.NameResolver
+
+Used to resolve names from a field. It uses JNDI for that. Results are cached using ehcache.
+
+It's a field processor.
+
+beans:
+ * ttl, the TTL for queries in the ehcache,
+ * cacheSize, the ehcache size,
+ * resolver, the IP of a resolver, if not given, it uses systems one,
+
+## loghub.processors.ParseDate
+
+Used to parse a date in a string and store the result in a `java.lang.Date` object. It uses `java.time.format.DateTimeFormatter` for parsing.
+
+It's a field processor.
+
+beans:
+ * timeZone, ensure the time zone of parsed value, if it can't be deduced from the string.
+ * locale, use this locale for parsing, default to en.
+ * patterns, an array of patterns to try until one matches. If not given, default to the named patterns in `java.time.format.DateTimeFormatter`.
+ * pattern, a single pattern to use for parsing.
+
+## loghub.processors.ParseJson
+
+Uses `com.fasterxml.jackson` for parsing a json string and encode the result in the field.
+
+It's a field processor.
+
+## loghub.processors.SyslogPriority
+
+It's used to resolve a integer as a syslog priority field.
+
+It's a field processor.
+
+beans:
+ * resolve, does facility and severity numbers are resolver to string, default to true.
+ * facilities, an ordered array of string to uses for facilites values, default to [ "kernel", "user-level" "mail", "daemon", "security/authorization", "syslogd", "line printer", "network news", "uucp", "clock", "security/authorization", "ftp", "ntp", "log audit", "log alert", "clock", "local0", "local1", "local2", "local3", "local4", "local5", "local6", "local7" ]
+ * severities, an ordered array of string to uses for severities values, default to [ "emergency", "alert", "critical", "error", "warning", "notice", "informational", "debug"]
+
+## loghub.processors.UserAgent
+
+Parse a user agent field, using the (ua-parser)[https://github.com/tobie/ua-parser] library and yaml files extracted fro it. It look for `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached using a ehcache.
+
+It's a field processor.
+
+beans:
+ * cacheSize, the ehcache size to use.
+
+## loghub.processors.VarExtractor
+
+It iterate other a field using a pattern to extract a set of name/value. The pattern is a common java regex that must define two named capturing group `name` and `value`. After the parsing, the content not matched is put back in the original field. If nothing left, it's destroyed.
+
+It's a field processor.
+
+beans:
+ * parser, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?")`that should match common case.
