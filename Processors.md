@@ -93,9 +93,9 @@ beans:
  * cacheSize, the ehcache size,
  * resolver, the IP of a resolver, if not given, it uses systems one,
 
-## loghub.processors.ParseDate
+## loghub.processors.DateParser
 
-Used to parse a date in a string and store the result in a `java.lang.Date` object. It uses `java.time.format.DateTimeFormatter` for parsing.
+Used to parse a date in a string and store the result in a `java.lang.Date` object. It uses `java.time.format.DateTimeFormatter` for parsing. If the destination field `@timestamp` is used, the event's timestamp will be changed.
 
 It's a field processor.
 
