@@ -1,7 +1,6 @@
 # LogHub
 
-Loghub is a pipeline log, close to [logstash](https://www.elastic.co/products/logstash "Collect, Enrich & Transport Data"). But it's
-written in java for improved stability and performance.
+Loghub is a pipeline log, close to [logstash](https://www.elastic.co/products/logstash "Collect, Enrich & Transport Data"). But it's written in java for improved stability and performance.
 
 It received events from external sources, process them and send them.
 
@@ -12,12 +11,9 @@ Receiver source uses decoders that takes bytes messages and generate a event fro
 
 Sender source uses decoders that take event and produce bytes message that are then send to the configured destination.
 
-All of these five kind of operator (Receivers, Senders, Processors, Coders and Decoders) are java classes that can be derived for
-custom usages.
+All of these five kind of operator (Receivers, Senders, Processors, Coders and Decoders) are java classes that can be derived for custom usages.
 
-For configuration it uses a [DSL](https://en.wikipedia.org/wiki/Domain-specific_language "Domain specific langage") generated
-using [antlr](http://www.antlr.org "ANother Tool for Language Recognition"). It's syntax is a strange mix of logstash configuration files,
-java and a small tast of ruby. The exact grammar can be found at https://github.com/fbacchella/LogHub/blob/master/src/main/antlr4/loghub/Route.g4.
+For configuration it uses a [DSL](https://en.wikipedia.org/wiki/Domain-specific_language "Domain specific langage") generated using [antlr](http://www.antlr.org "ANother Tool for Language Recognition"). It's syntax is a strange mix of logstash configuration files, java and a small tast of groovy. The exact grammar can be found at https://github.com/fbacchella/LogHub/blob/master/src/main/antlr4/loghub/Route.g4.
 
 It look like:
 
