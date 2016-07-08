@@ -148,7 +148,7 @@ An input is written as
 
 #### Output
 
-An input is written as
+An output is written as
 
     output $pipeline | { Object {encoder: ... } } 
 
