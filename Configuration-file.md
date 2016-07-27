@@ -152,4 +152,19 @@ An output is written as
 
     output $pipeline | { Object {encoder: ... } } 
 
-'output' is the exact string `output `, Object is a java object that inherits from the class `loghub.Sender`. `$pipeline` is optional and is the name of the pipeline that will send generated element to this ouput. `encoder` is a object using a class derived from `loghub.Encoder` ; it's a `loghub.Event` and serialise it to a `byte[]` that will be send using this output. 
+'output' is the exact string `output `, Object is a java object that inherits from the class `loghub.Sender`. `$pipeline` is optional and is the name of the pipeline that will send generated element to this ouput. `encoder` is a object using a class derived from `loghub.Encoder` ; it's a `loghub.Event` and serialise it to a `byte[]` that will be send using this output.
+
+#### Properties
+
+The following properties can be used to control some Loghub components.
+
+ * http.port, the listening port for the internal http dashboard, default to -1 (inactive).
+ * maxSteps, the maximum number of processing step an event can go through before being dropped.
+ * numWorkers, the number of processing threads.
+ * jmx.proto, the protocol to be used to listen on jmx, can be "rmi" or "jmxmp".
+ * jmx.port, the listening port for jmx management.
+ * jmx.listen, the jmx IP that jmx management bind to.
+ * log4j.configFile, the path to a log4j2 configuration file.
+ * locale, the default locale that will be used for output, any string that [Locale.forLanguageTag](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-) can take.
+ * timezone, the default timezone that will be used for output, any string that [TimeZone.getTimeZone](https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html#getTimeZone-java.lang.String-) can take.
+ * plugins, a array of path or jar that will contains additional components.
