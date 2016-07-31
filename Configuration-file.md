@@ -166,3 +166,19 @@ The following properties can be used to control some Loghub components.
  * locale, the default locale that will be used for output, any string that [Locale.forLanguageTag](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-) can take.
  * timezone, the default timezone that will be used for output, any string that [TimeZone.getTimeZone](https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html#getTimeZone-java.lang.String-) can take.
  * plugins, a array of path or jar that will contains additional components.
+
+### Keywords
+
+In a pipeline, some keywords control the flow of events
+
+#### Drop
+The single keyword 'drop' an event
+
+### Fire
+The keyword 'fire' can be used to fire a new event. It will be send at the beginning of the given pipeline.
+
+The syntax is
+
+    fire | $piperef { [fieldname]: fieldvalue; ... }
+
+fieldvalue is a groovy expression. It can extract values from the current event using the syntax [fieldname].
