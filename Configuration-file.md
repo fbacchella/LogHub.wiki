@@ -181,4 +181,11 @@ The syntax is
 
     fire | $piperef { [fieldname]: fieldvalue; ... }
 
-fieldvalue is a groovy expression. It can extract values from the current event using the syntax [fieldname].
+`fieldvalue` is a groovy expression. It can extract values from the current event using the syntax `[fieldname]`. For example, writting:
+
+    pipeline[main] {
+        ...
+        fire | $alert { [a] = 1 ; [b] = [count] * 3 }
+    }
+
+Will fire an event and send it to the pipeline `alert`. The new event will have to fields set, `a` with the value 1 and `b` with a value calculated from the field `count` of the current event.
