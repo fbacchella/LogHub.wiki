@@ -174,7 +174,7 @@ In a pipeline, some keywords control the flow of events
 #### Drop
 The single keyword 'drop' an event
 
-### Fire
+#### Fire
 The keyword 'fire' can be used to fire a new event. It will be send at the beginning of the given pipeline.
 
 The syntax is
