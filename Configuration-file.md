@@ -189,3 +189,14 @@ The syntax is
     }
 
 Will fire an event and send it to the pipeline `alert`. The new event will have to fields set, `a` with the value 1 and `b` with a value calculated from the field `count` of the current event.
+
+#### Log
+
+The keyword log can be used to send log informations to dedicatet log4j logger.
+
+The syntax is
+
+    log ("message expression", LEVEL)
+
+The message expression is a groovy expression that is given the variable `event` that contains the current event. `LEVEL` is a log4j2 level. The message will be send to the logger called `loghub.eventlogger.<pipelinename>`.
+ 
