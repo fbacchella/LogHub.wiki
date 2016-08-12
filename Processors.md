@@ -34,7 +34,7 @@ For example:
 
 This processor will works on the fields `message` and `query.param`.
 
-The result will be stored in the same field by default. It someone want a copy instead it can use the bean destination. A pattern can be used that will be have access to the `field` variable.
+The result will be stored in the same field by default. It someone want a copy instead it can use the bean `destination`. A pattern can be used that will be have access to the `field` variable.
 
 ## Conditions.
 
