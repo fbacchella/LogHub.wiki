@@ -53,7 +53,7 @@ It can be configured with
 </IfModule>
 
 #SetEnvIf needed, setenv is evaluated too late
-SetEnvIf Request_URI . instance=exalead
+SetEnvIf Request_URI . instance=webfront
 
 LognetHost loghost
 LognetPort 1516
@@ -144,4 +144,9 @@ It will ouput events likes:
     },
     "status": 200
   },
+```
+
+From the request
+```
+[2016-08-12 21:16:09] 8.8.8.8 "www.loghub.com" "GET /process/?q1=someargs&q2=another HTTP/1.1" 2068691 200 - 11884 "https://github.com/fbacchella/LogHub" "Mozilla/5.0 (Windows NT 6.3; WOW64; rv:39.0) Gecko/20100101 Firefox/39.0"
 ```
