@@ -80,7 +80,17 @@ beans:
 ## loghub.processors.Grok
 
 Uses Grok to parse a field. All pattern are found inside the `patterns` folder of the class path.
- 
+
+If in a pattern, the destination name is `.`, it will be put back in the original field. It allows to write a
+expression like
+
+       | loghub.processors.Grok {
+        pattern: "%{HOSTNAME:.}\\.mydomain\\.com",
+        fields: ["remote_address", "host", "local_address"],
+       }
+
+This will remove ".mydomain.com" from each fields `remote_address`, `host`, `local_address` only if it contains it and keep the hostname part.
+
 It's a field processor.
 
 beans:
