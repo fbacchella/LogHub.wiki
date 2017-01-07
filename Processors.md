@@ -38,13 +38,19 @@ The result will be stored in the same field by default. It someone want a copy i
 
 ## Conditions.
 
-The processing status can be managed using 3 beans.
+The processing status can be managed using 4 beans.
 
 The bean `if` can be used to control execution of a processor. It's a groovy expression. If it return false, this processor step will not be executed.
 
 The bean `success` refers to pipe element that will be executed if the processor succeeded.
 
 The bean `failure` refers to pipe element that will be executed if the processor failed.
+
+The bean `failure` refers to pipe element that will be executed if the processor failed returning a false value.
+
+The bean `exception ` refers to pipe element that will be executed if the processor failed throwing a ProcessorException.
+
+Unmanaged exceptions can't be handled, they are stored in the JMX bean loghub:type=stats/Exceptions and the event is dropped.
 
 # Processors list
 
