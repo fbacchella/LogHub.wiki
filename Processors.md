@@ -91,6 +91,8 @@ expression like
 
 This will remove ".mydomain.com" from each fields `remote_address`, `host`, `local_address` only if it contains it and keep the hostname part.
 
+Patterns can be tested in command line. If run with the argument `-g` or `--grok`, it specifies the pattern folder. It then read stdin. The first line is the pattern to check (the `pattern` bean) and then each following lines is checked against it. If the parsing failed, the line is printed back prefixed with `** failing ** `. If succeeded, the found properties are printed.
+
 It's a field processor.
 
 beans:
