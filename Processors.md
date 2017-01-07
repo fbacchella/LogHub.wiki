@@ -79,7 +79,7 @@ beans:
 
 ## loghub.processors.Grok
 
-Uses Grok to parse a field. All pattern are found inside the `patterns` folder of the class path.
+Uses Grok to parse a field. All pattern are found inside the `patterns` folder of the class path. So it can be stored under the `plugins` property of the configuration file.
 
 If in a pattern, the destination name is `.`, it will be put back in the original field. It allows to write a
 expression like
