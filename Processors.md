@@ -50,7 +50,7 @@ The bean `failure` refers to pipe element that will be executed if the processor
 
 The bean `exception ` refers to pipe element that will be executed if the processor failed throwing a ProcessorException.
 
-Unmanaged exceptions can't be handled, they are stored in the JMX bean loghub:type=stats/Exceptions and the event is dropped.
+Unmanaged exceptions can't be handled, they are stored in the JMX bean `loghub:type=stats/Exceptions` and the event is dropped.
 
 # Processors list
 
