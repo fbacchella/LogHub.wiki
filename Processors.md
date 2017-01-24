@@ -2,7 +2,7 @@
 
 Processors are the main worker of loghub. They takes events and transform them.
 
-Many of them act on a given fields. For those kind of field processors, there is a few shortcuts that allow easier management.
+Many of them needs operate on a specific field. For those kind of field processors, there is a few shortcuts that allow easier management.
 
 The first use case is simply the declaration:
 
@@ -11,7 +11,7 @@ The first use case is simply the declaration:
         ...
     }
 
-But also, many fields can be given using an array. It this case, glob are used. For more details, see [Pattern Matching Notation](http://pubs.opengroup.org/onlinepubs/009695399/utilities/xcu_chap02.html#tag_02_13_01).
+But also, many fields can be given using an array. It this case, glob are used. For more details, see [Pattern Matching Notation](http://pubs.opengroup.org/onlinepubs/009695399/utilities/xcu_chap02.html#tag_02_13_01). For each field repeated, a instance of the processor is created.
 
 For example:
 
@@ -43,8 +43,6 @@ The processing status can be managed using 4 beans.
 The bean `if` can be used to control execution of a processor. It's a groovy expression. If it return false, this processor step will not be executed.
 
 The bean `success` refers to pipe element that will be executed if the processor succeeded.
-
-The bean `failure` refers to pipe element that will be executed if the processor failed.
 
 The bean `failure` refers to pipe element that will be executed if the processor failed returning a false value.
 
@@ -114,6 +112,17 @@ beans:
  * ttl, the TTL for queries in the ehcache,
  * cacheSize, the ehcache size,
  * resolver, the IP of a resolver, if not given, it uses systems one,
+ * timeout, the time out of queries in seconds.
+
+## loghub.processors.NettyNameResolver
+
+Used to resolve names from a field. It uses Netty asynchronous resolver. It allows waiting requests to don't hold a processor thread.
+
+It's a field processor.
+
+beans:
+ * resolver, the IP of a resolver, if not given, it uses systems one,
+ * timeout, the time out of queries in seconds.
 
 ## loghub.processors.DateParser
 
