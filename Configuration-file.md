@@ -24,9 +24,9 @@ The configuration components are strongly typed, so string must be wrapped with 
     pipeline[apache] { loghub.processors.Geoip { datfilepath:"/user/local/share/GeoIP/GeoIP.dat", locationfield:"location", threads:4 } } | $main
     pipeline[main] {
         loghub.processors.Log4Extract { 
-            source: "message",
-            success: [objectClass]-,
             if: [objectClass]=="org.apache.log4j.spi.LoggingEvent"
+            source: "message",
+            success: { [objectClass]- | [log4] = true },
         }
         |   loghub.processors.Log { } 
         | event.logger_name == "jrds.starter.Timer" || event.info > 4 ? loghub.processors.Drop  : ( loghub.processors.ParseJson | loghub.processors.Groovy { script: "println event['logger_name']" } ) 
