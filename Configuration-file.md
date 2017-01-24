@@ -105,6 +105,10 @@ For using mainly in test, a pipeline can contains another pipeline written as
 
     ( element | element... )
 
+or as
+
+    { element | element... }
+
 The event will go trough it and will be send back after being processed.
 
 ### A named pipeline
