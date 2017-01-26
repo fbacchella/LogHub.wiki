@@ -37,7 +37,7 @@ The values possible for default and seeds attributes:
 * `0.0` values will be added together as double
 * `1.0` values will be multiplied as double
 * `[]` values will be added in a list
-* `{}` values that are maps will be merged in a unique map; in case of multiple occurence of a key, the will be merged in a list
+* `{}` values that are maps will be merged in a unique map; in case of multiple occurence of a key, they will be merged in a list
 * "anystring" values will be merged as a string using the given string as a separator ; it can be empty
 
 For example, sendmail generate many lines of line for each message like:
