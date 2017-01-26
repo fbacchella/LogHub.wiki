@@ -13,9 +13,9 @@ Some source can generate many events that needs to be correlated. Loghub can ide
         inPipeline: "a string"
     }
 
-The field `if` define a groovy expression, if it return true, a merge will be tried, if missing, all events passing to that step will be merged.
+The field `if` define a groovy expression, if it return true, a merge will be tried. If missing, all events passing to that step will be merged.
 
-The field `index` define how to identify correlated index. It a string formatted using [Extended pattern](https://github.com/fbacchella/LogHub/wiki/Extended-pattern).
+The field `index` define how to identify correlated index. It's a string formatted using [Extended pattern](https://github.com/fbacchella/LogHub/wiki/Extended-pattern).
 
 The field `timeout` define the windows of time for merging events, in seconds.
 
