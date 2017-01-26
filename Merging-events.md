@@ -1,6 +1,7 @@
 Some source can generate many events that needs to be correlated. Loghub can identify correlated events using an index and merge them. The syntax for merging is:
 
     merge {
+        if: a groovy expression
         index: "a string",
         seeds: {
             "astring": specialvalue,
@@ -12,7 +13,17 @@ Some source can generate many events that needs to be correlated. Loghub can ide
         inPipeline: "a string"
     }
 
-The field `index` define how to identify correlated index. It a string formatted using [Extended pattern](https://github.com/fbacchella/LogHub/wiki/Extended-pattern). The field `timeout` define the windows of time for merging events, in seconds. The field `forward` define if events that matches the index are also forwarded. The pipeline `inPipeline` define to what pipeline the new merged event will be send. The fields `seeds` and `default` defines how fields are merged ; `seeds` contains a set of attribute for the event and define how each of them will be merged and `default` defines the merge comportement for not given attributes.
+The field `if` define a groovy expression, if it return true, a merge will be tried, if missing, all events passing to that step will be merged.
+
+The field `index` define how to identify correlated index. It a string formatted using [Extended pattern](https://github.com/fbacchella/LogHub/wiki/Extended-pattern).
+
+The field `timeout` define the windows of time for merging events, in seconds.
+
+The field `forward` define if events that matches the index are also forwarded, it default to false.
+
+The pipeline `inPipeline` define to what pipeline the new merged event will be send.
+
+The fields `seeds` and `default` defines how fields are merged ; `seeds` contains a set of attribute for the event and define how each of them will be merged and `default` defines the merge comportement for not given attributes.
 
 The values possible for default and seeds attributes:
 
