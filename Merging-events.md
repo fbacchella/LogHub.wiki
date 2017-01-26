@@ -26,14 +26,15 @@ The values possible for default and seeds attributes:
 * `0.0` values will be added together as double
 * `1.0` values will be multiplied as double
 * `[]` values will be added in a list
-* 
+* `{}` values that are maps will be merged in a unique map; in case of multiple occurence of a key, the will be merged in a list
+* "anystring" values will be merged as a string using the given string as a separator ; it can be empty
 
-Sendmail generate many lines of line for each message like:
+For example, sendmail generate many lines of line for each message like:
 
     Jan 26 16:25:01 mailer sendmail[12097]: v0QFP1F2012097: from=<nagios@monitoring.example.com>, size=991, class=0, nrcpts=1, msgid=<201701261525.v0QFP1Oa038905@monitoring.example.com>, proto=ESMTP, daemon=MTA, relay=monitoring.example.com [10.0.0.1]
     Jan 26 16:25:01 mailer sendmail[12099]: v0QFP1F2012097: to=<equipe@exalead.com>, delay=00:00:00, xdelay=00:00:00, mailer=esmtp, pri=120991, relay= mailhostext.example.com. [10.0.0.2], dsn=2.0.0, stat=Sent (<201701261525.v0QFP1Oa038905@monitoring.example.com> [InternalId=179728146] Queued mail for delivery)
  
-So following a mail can be hard.  An example configuration for that would be
+So following a mail can be hard.  An example configuration for that can be
 
     pipeline[syslog] {
     ...
