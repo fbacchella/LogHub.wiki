@@ -155,7 +155,7 @@ beans:
 
 ## loghub.processors.UserAgent
 
-Parse a user agent field, using the [ua-parser](https://github.com/tobie/ua-parser) library and yaml files extracted from it. It look for the file `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached using a ehcache.
+Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-parser/uap-java) library and yaml files extracted from [ua-parser/uap-core](https://github.com/ua-parser/uap-core). It look for the file `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached using a ehcache.
 
 It's a field processor.
 
