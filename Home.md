@@ -4,8 +4,8 @@ Loghub is a pipeline log, close to [logstash](https://www.elastic.co/products/lo
 
 It received events from external sources, process them and send them.
 
-All components are organized in many pipeline that can be interconnect. A pipeline goes from one receiver source
-that generate events, send throught processor and forward them to a sender.
+All components are organized in many pipeline that can be interconnected. A pipeline goes from one receiver source
+that generate events, send throught processors and forward them to a sender.
 
 Receiver source uses decoders that takes bytes messages and generate a event from that.
 
