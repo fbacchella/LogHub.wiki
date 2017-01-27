@@ -4,8 +4,6 @@ For configuration, Loghub uses a [DSL](https://en.wikipedia.org/wiki/Domain-spec
 
 The configuration components are strongly typed, so string must be wrapped with a `"..."`, a lone 1 will be seen as an integer and 1.0 as a double.
 
-Every property can be also given as a system properties, using the standard -D in command line. System properties will override values given in the configuration file.
-
 # Sample configuration
 
     input {
@@ -87,7 +85,7 @@ Simple changed can be done to an avent.
 
  * A field can be dropped, using the syntax `[field] -`.
  * A field can be renamed, using the syntax `[newfield] < [oldfield]`.
- * A field can be set to a value, using a ruby expression, using the syntax `[field] = expression`. This expression can call other field using the `[name]` syntax. For example `[sum] = [path.v1] + [path.v2]` will put the sum of the two field using their full path in field `sum`.
+ * A field can be set to a value, using a groovy expression, using the syntax `[field] = expression`. This expression can call other field using the `[name]` syntax. For example `[sum] = [path v1] + [path v2]` will put the sum of the two field using their full path in field `sum`.
 
 If the destination field is called `@timestamp`, it will be stored in the event timestamp, not a field called @timestamp.
 
@@ -128,7 +126,7 @@ The pipeline `second` will receive a copy of all the event seen by the pipeline 
  
 ### Processors
 
-Process are object derivated from `loghub.Processor`. They take an inputs as an elements and process them. They can drop it, transform it or take any kind of action.
+Process are object derivated from `loghub.Processor` class. They take an inputs as an elements and process them. They can drop it, transform it or take any kind of action.
 
 ### Top level elements
 
@@ -148,7 +146,7 @@ An input is written as
 
     input { Object {decoder: ... } } | $pipeline
 
-'input' is the exact string `input`, Object is a java object that inherits from the class `loghub.Receiver`. `$pipeline` is optionnal and is the name of the pipeline that will received generated element from this input ; if missing, it default to `$main`. `decoder` is a object using a class derived from `loghub.Decoder` ; it take a `byte[]` and a new `loghub.Event`. It files the event object by parsing the content of the byte array. 
+'input' is the exact string `input`, Object is a java object that inherits from the class `loghub.Receiver`. `$pipeline` is optionnal and is the name of the pipeline that will received generated element from this input ; if missing, it default to `$main`. `decoder` is a object using a class derived from `loghub.Decoder` ; it take a `byte[]` and build a new `loghub.Event` from it's content.
 
 #### Output
 
@@ -173,6 +171,9 @@ The following properties can be used to control some Loghub components.
  * timezone, the default timezone that will be used for output, any string that [TimeZone.getTimeZone](https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html#getTimeZone-java.lang.String-) can take.
  * plugins, a array of path or jar that will contains additional components.
 
+Every property can be also given as a system properties, using the standard -D in command line. System properties will override values given in the configuration file.
+
+
 ### Keywords
 
 In a pipeline, some keywords control the flow of events
@@ -194,7 +195,7 @@ The syntax is
         fire | $alert { [a] = 1 ; [b] = [count] * 3 }
     }
 
-Will fire an event and send it to the pipeline `alert`. The new event will have to fields set, `a` with the value 1 and `b` with a value calculated from the field `count` of the current event.
+Will fire an event and send it to the pipeline `alert`. The new event will have too fields set, `a` with the value 1 and `b` with a value calculated from the field `count` of the current event.
 
 #### Log
 
