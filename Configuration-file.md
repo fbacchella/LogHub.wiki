@@ -4,6 +4,8 @@ For configuration, Loghub uses a [DSL](https://en.wikipedia.org/wiki/Domain-spec
 
 The configuration components are strongly typed, so string must be wrapped with a `"..."`, a lone 1 will be seen as an integer and 1.0 as a double.
 
+Every property can be also given as a system properties, using the standard -D in command line. System properties will override values given in the configuration file.
+
 # Sample configuration
 
     input {
