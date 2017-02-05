@@ -3,7 +3,9 @@
 It's used to receive events from [Elastic's Beats](https://www.elastic.co/products/beats).
 
 beans:
+
  * clientInactivityTimeout
+ * maxPayloadSize
 
 ## loghub.receivers.Http
 
