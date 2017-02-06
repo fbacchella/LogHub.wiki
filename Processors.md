@@ -2,6 +2,13 @@
 
 Processors are the main worker of loghub. They takes events and transform them.
 
+They are defined using the syntax:
+
+    ClassName {
+        attribute: value;
+        ...
+    }
+
 Many of them needs operate on a specific field. For those kind of field processors, there is a few shortcuts that allow easier management.
 
 The first use case is simply the declaration:
@@ -38,15 +45,15 @@ The result will be stored in the same field by default. It someone want a copy i
 
 ## Conditions.
 
-The processing status can be managed using 4 beans.
+The processing status can be managed using 4 attributes.
 
-The bean `if` can be used to control execution of a processor. It's a groovy expression. If it return false, this processor step will not be executed.
+The attribute `if` can be used to control execution of a processor. It's a groovy expression. If it return false, this processor will not be executed.
 
-The bean `success` refers to pipe element that will be executed if the processor succeeded.
+The attribute `success` refers to pipe element that will be executed if the processor succeeded.
 
-The bean `failure` refers to pipe element that will be executed if the processor failed returning a false value.
+The attribute `failure` refers to pipe element that will be executed if the processor failed by returning a false value.
 
-The bean `exception ` refers to pipe element that will be executed if the processor failed throwing a ProcessorException.
+The attribute `exception ` refers to pipe element that will be executed if the processor failed throwing a ProcessorException.
 
 Unmanaged exceptions can't be handled, they are stored in the JMX bean `loghub:type=stats/Exceptions` and the event is dropped.
 
@@ -58,7 +65,8 @@ A processor that take a String field and transform it to any object that can tak
 
 It's a field processor.
 
-beans:
+attributes:
+
  * className
 
 ## loghub.processors.DecodeUrl
@@ -66,20 +74,21 @@ beans:
 Used to decode string encoded for URL
 It's a field processor.
 
-beans:
- * encoding, the encoding used for the decoding, default to UTF-8.
+attributes:
+
+ * encoding, the encoding used for the decoding, default to "UTF-8".
  * loop, loop until no more decoded is done, default to false.
 
 ## loghub.processors.Geoip2
 
-It use GeoIP2 API and database (.mmdb). The path to the database is given in the global `geoip2data` property, so all the possible instances will use the same.
+It uses GeoIP2 API and database (.mmdb). The path to the database is given in the global `geoip2data` property, so all the possible instances will use the same.
 
 It's a field processor.
 
-beans:
+attributes:
 
  * types, an array of value to extract from the database, can take the values country, registredcountry, representedcountry, city, location, continent, postal and subdivision.
- * locale, GeoIP2 databases contains many locale names, this indicate which one to use, default to en.
+ * locale, GeoIP2 databases contains many locale names, this indicate which one to use, default to "en".
 
 ## loghub.processors.Grok
 
@@ -89,8 +98,8 @@ If in a pattern, the destination name is `.`, it will be put back in the origina
 expression like
 
        | loghub.processors.Grok {
-        pattern: "%{HOSTNAME:.}\\.mydomain\\.com",
-        fields: ["remote_address", "host", "local_address"],
+          pattern: "%{HOSTNAME:.}\\.mydomain\\.com",
+          fields: ["remote_address", "host", "local_address"],
        }
 
 This will remove ".mydomain.com" from each fields `remote_address`, `host`, `local_address` only if it contains it and keep the hostname part.
@@ -99,7 +108,8 @@ Patterns can be tested in command line. If run with the argument `-g` or `--grok
 
 It's a field processor.
 
-beans:
+attributes:
+
  * grok: grok pattern to use.
 
 ## loghub.processors.NameResolver
@@ -108,7 +118,8 @@ Used to resolve names from a field. It uses JNDI for that. Results are cached us
 
 It's a field processor.
 
-beans:
+attributes:
+
  * ttl, the TTL for queries in the ehcache,
  * cacheSize, the ehcache size,
  * resolver, the IP of a resolver, if not given, it uses systems one,
@@ -120,8 +131,9 @@ Used to resolve names from a field. It uses Netty asynchronous resolver. It allo
 
 It's a field processor.
 
-beans:
- * resolver, the IP of a resolver, if not given, it uses systems one,
+attributes:
+
+ * resolver, the IP of a resolver, if not given, it uses the system's one,
  * timeout, the time out of queries in seconds.
 
 ## loghub.processors.DateParser
@@ -130,7 +142,8 @@ Used to parse a date in a string and store the result in a `java.lang.Date` obje
 
 It's a field processor.
 
-beans:
+attributes:
+
  * timeZone, ensure the time zone of parsed value, if it can't be deduced from the string.
  * locale, use this locale for parsing, default to en.
  * patterns, an array of patterns to try until one matches. If not given, default to the named patterns in `java.time.format.DateTimeFormatter`.
@@ -148,7 +161,8 @@ It's used to resolve a integer as a syslog priority field.
 
 It's a field processor.
 
-beans:
+attributes:
+
  * resolve, does facility and severity numbers are resolver to string, default to true.
  * facilities, an ordered array of string to uses for facilites values, default to [ "kernel", "user-level" "mail", "daemon", "security/authorization", "syslogd", "line printer", "network news", "uucp", "clock", "security/authorization", "ftp", "ntp", "log audit", "log alert", "clock", "local0", "local1", "local2", "local3", "local4", "local5", "local6", "local7" ]
  * severities, an ordered array of string to uses for severities values, default to [ "emergency", "alert", "critical", "error", "warning", "notice", "informational", "debug"]
@@ -159,14 +173,16 @@ Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-p
 
 It's a field processor.
 
-beans:
+attributes:
+
  * cacheSize, the ehcache size to use.
 
 ## loghub.processors.VarExtractor
 
-It iterate other a field using a pattern to extract a set of name/value. The pattern is a common java regex that must define two named capturing group `name` and `value`. After the parsing, the content not matched is put back in the original field. If nothing left, it's destroyed.
+It iterate other a field using a pattern to extract a set of name/value. The pattern is a common java regex that must define two named capturing group `name` and `value`. After the parsing, the content not matched is put back in the original field. If nothing left, that field is destroyed.
 
 It's a field processor.
 
-beans:
+attributes:
+
  * parser, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?`that should match common case.

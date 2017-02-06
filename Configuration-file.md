@@ -51,17 +51,18 @@ Java like comments are used: `//` for full line and `/*...*/` for sections.
 
 ## Types
 
-Types allowed in a configuration file are either literal, object or array.
+Types allowed in a configuration file are either literal, object, array or map.
 
 ### Literal
+
 A literal is a raw type String, number, etc. written using the Java syntax and are resolver using a String constructor for that type. They maps to String, Integer, Double, Character or Boolean java Type.
 
 #### Object
 A object is written in the syntax :
 
-    class.name { bean: value, ...}
+    class.name { attribute: value, ...}
 
-The class name is a java class name that is resolved using a custom class loader. Bean is bean from this class, so the method class.name.setBean must exist with the right type. A bean value can be of any types: another object, a literal or an array.
+The class name is a java class name that is resolved using a custom class loader. Attribute is a bean from this class, so the method class.name.setBean must exist with the right type. A bean value can be of any types: another object, a literal, an array or a map.
 
 #### Array
 
@@ -77,7 +78,7 @@ A [Pipeline](#pipeline) contains many type of element that are chained together 
 
 ### Commands
 
-A pipeline can contains some specific commands. For the time now only `drop` is used, it will drop an event.
+A pipeline can contains some specific commands, like the keyword `drop` that drop the event.
 
 ### Event manipulation
 
@@ -102,10 +103,6 @@ A [Pipeline](#pipeline) can contains some test that are written as
 ### Sub pipeline
 
 For using mainly in test, a pipeline can contains another pipeline written as
-
-    ( element | element... )
-
-or as
 
     { element | element... }
 
