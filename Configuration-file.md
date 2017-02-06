@@ -72,6 +72,17 @@ An array is written as:
 
 Value can be on any allowed type.
 
+#### Event variable
+
+Many attributes  or attributes value are event variables. They are writing using the syntax `[path to key]`. As event value can contain path, this syntax define the path to sub-key. For example if the json serialization of an event is
+
+    {
+        ....
+        "a": {"b": 'c'}
+    }
+
+To reach the value `'c'`, the syntax will be [a b].
+
 ## Pipe elements
 
 A [Pipeline](#pipeline) contains many type of element that are chained together using the symbol `|`
@@ -176,9 +187,11 @@ Every property can be also given as a system properties, using the standard -D i
 In a pipeline, some keywords control the flow of events
 
 #### Drop
+
 The single keyword 'drop' an event
 
 #### Fire
+
 The keyword 'fire' can be used to fire a new event. It will be send at the beginning of the given pipeline.
 
 The syntax is
