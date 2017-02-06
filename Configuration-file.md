@@ -97,7 +97,7 @@ Simple changed can be done to an avent.
 
  * A field can be dropped, using the syntax `[field] -`.
  * A field can be renamed, using the syntax `[newfield] < [oldfield]`.
- * A field can be set to a value, using a groovy expression, using the syntax `[field] = expression`. This expression can call other field using the `[name]` syntax. For example `[sum] = [path v1] + [path v2]` will put the sum of the two field using their full path in field `sum`.
+ * A field can be set to a value, using a groovy expression, using the syntax `[field] = expression`. This expression can call other field using the event variabme (`[name]`) syntax. For example `[sum] = [path v1] + [path v2]` will put the sum of the two field using their full path in field `sum`.
 
 If the destination field is called `@timestamp`, it will be stored in the event timestamp, not a field called @timestamp.
 
@@ -182,9 +182,9 @@ The following properties can be used to control some Loghub components.
 Every property can be also given as a system properties, using the standard -D in command line. System properties will override values given in the configuration file.
 
 
-### Keywords
+### Commands
 
-In a pipeline, some keywords control the flow of events
+In a pipeline, some commands control the flow of events
 
 #### Drop
 
@@ -196,13 +196,13 @@ The keyword 'fire' can be used to fire a new event. It will be send at the begin
 
 The syntax is
 
-    fire | $piperef { [fieldname]: fieldvalue; ... }
+    fire { [fieldname]: fieldvalue; ... } > $piperef
 
-`fieldvalue` is a groovy expression. It can extract values from the current event using the syntax `[fieldname]`. For example, writting:
+`fieldvalue` is a groovy expression. It can extract values from the current event using the event variable syntax. For example, writting:
 
     pipeline[main] {
         ...
-        fire | $alert { [a] = 1 ; [b] = [count] * 3 }
+        fire { [a] = 1 ; [b] = [count] * 3 } > $alert
     }
 
 Will fire an event and send it to the pipeline `alert`. The new event will have too fields set, `a` with the value 1 and `b` with a value calculated from the field `count` of the current event.
@@ -216,4 +216,8 @@ The syntax is
     log ("message expression", LEVEL)
 
 The message expression is a groovy expression that is given the variable `event` that contains the current event. `LEVEL` is a log4j2 level. The message will be send to the logger called `loghub.eventlogger.<pipelinename>`.
- 
+    
+#### Merge
+
+LogHub can merge many events in one and then send the result. This command take a lot of arguments and is explained in [Merging events](Merging-events)
+
