@@ -192,3 +192,43 @@ It will add to the event the following informations:
     "verb":"DHCPREQUEST"
 }
 ```
+
+# Watching sudo
+
+```
+pipeline[syslog] {
+    ...
+    | [program] == "sudo" ? $sudo
+}
+
+pipeline[sudo] {
+    loghub.processors.Grok {
+        pattern: "%{WORD:user} : %{GREEDYDATA:message}",
+        if: [message] ==~ /.*TTY=.*/,
+    }
+    | loghub.processors.VarExtractor { 
+        parser: "(?<name>\\p{Alnum}+)=(?<value>.+?)(?:(?: ; )|$)",
+        path: "sudo",
+        field: ".message",
+        if: [user] != null
+    }
+}
+```
+
+For example, given the following syslog message:
+
+    nrpe : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/sbin/reboot
+
+It will add to the event the following informations:
+
+```
+{
+    "sudo":{
+        "COMMAND":"/sbin/reboot",
+        "PWD":"/",
+        "TTY":"unknown",
+        "USER":"root"
+    },
+    "user":"nrpe"
+}
+```
