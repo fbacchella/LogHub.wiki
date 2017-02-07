@@ -149,3 +149,46 @@ From the request
 ```
 [2016-08-12 21:16:09] 8.8.8.8 "www.loghub.com" "GET /process/?q1=someargs&q2=another HTTP/1.1" 2068691 200 - 11884 "https://github.com/fbacchella/LogHub" "Mozilla/5.0 (Windows NT 6.3; WOW64; rv:39.0) Gecko/20100101 Firefox/39.0"
 ```
+
+# Watching isc-dhcp
+
+```
+pipeline[syslog] {
+    ...
+    | [program] == "dhcpd" ? $dhcpd
+}
+
+pipeline [dhcpd] {
+    loghub.processors.Grok {
+        pattern: "(?<verb>DHCPACK|DHCPREQUEST|DHCPOFFER) (?:for|on) %{IP:ip} (?:from|to) %{MAC:src_mac}(?: \\(%{HOSTNAME:dhcp_client_name}\\))?(?:(?: via %{IP:dhcp_proxy})|(?: via %{WORD:dhcp_interface}))",
+        success: [message]-,
+    }
+    | loghub.processors.Grok {
+        pattern: "DHCPDISCOVER from %{MAC:src_mac}(?:(?: via %{IP:dhcp_proxy})|(?: via %{WORD:dhcp_interface}))",
+        success: {[message]- | [verb]="DHCPDISCOVER"},
+    }
+    | loghub.processors.Grok {
+        pattern: "PXE boot: 1:%{PXEMAC:src_mac}",
+        success: {[message]- | [verb]="PXE boot"},
+        customPatterns: {
+            "PXEMAC": "(?:[a-f0-9]{1,2}:){5}(?:[a-f0-9]{1,2})",
+        },
+    }
+}
+```
+
+For example, given the following syslog message:
+
+    DHCPREQUEST for 169.254.1.1 from 92:18:02:71:49:f8 (hostname) via bond0
+
+It will add to the event the following informations:
+
+```
+{
+    "dhcp_client_name":"hostname",
+    "dhcp_interface":"bond0",
+    "ip":"169.254.1.1",
+    "src_mac":"92:18:02:71:49:f8",
+    "verb":"DHCPREQUEST"
+}
+```
