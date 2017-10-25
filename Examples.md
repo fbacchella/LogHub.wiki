@@ -235,7 +235,10 @@ It will add to the event the following informations:
 
 # Listening for Netflow
 
-LogHub can decode for Netflow/IPFIX paquets. To use it with an UDP receiver, one can write:
+LogHub can decode Netflow/IPFIX paquets. Only versions 5,9 and 10 (IPFIX) are supported now.
+ 
+To use it with an UDP receiver, one can write:
+
 ```
 input {
     loghub.receivers.Udp { port: 2055, decoder: loghub.decoders.netflow.NetflowDecoder }
