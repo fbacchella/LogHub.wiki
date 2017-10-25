@@ -232,3 +232,42 @@ It will add to the event the following informations:
     "user":"nrpe"
 }
 ```
+
+# Listening for Netflow
+
+LogHub can decode for Netflow/IPFIX paquets. To use it with an UDP receiver, one can write:
+```
+input {
+    loghub.receivers.Udp { port: 2055, decoder: loghub.decoders.netflow.NetflowDecoder }
+} | $main
+```
+
+It will generate events like:
+```
+{
+  "sequenceNumber": 1140151,
+  "records": [
+    {
+      "destinationIPv4Address": "10.83.5.8",
+      "destinationTransportPort": 514,
+      "tcpControlBits": 0,
+      "_type": "Records",
+      "sourceIPv4Address": "192.168.86.11",
+      "ingressInterface": 2,
+      "ipClassOfService": 0,
+      "packetDeltaCount": 8,
+      "flowEndReason": 1,
+      "protocolIdentifier": 17,
+      "egressInterface": 65535,
+      "octetDeltaCount": 1968,
+      "ipNextHopIPv4Address": "0.0.0.0",
+      "sourceTransportPort": 8948,
+      "flowEndMilliseconds": "2017-10-25T16:05:04.447+0000",
+      "flowStartMilliseconds": "2017-10-25T16:04:56.616+0000"
+    }
+  ],
+  "host": "127.0.0.1",
+  "version": 10
+}
+```
+
