@@ -243,9 +243,14 @@ To use it with an UDP receiver, one can write:
 input {
     loghub.receivers.Udp { port: 2055, decoder: loghub.decoders.netflow.NetflowDecoder }
 } | $main
+
+pipeline[main] {
+    loghub.netflow.Processor
+    | [type]="NetFlow"
+}
 ```
 
-It will generate events like:
+The receiver will generate events like:
 ```
 {
   "sequenceNumber": 1140151,
@@ -274,3 +279,4 @@ It will generate events like:
 }
 ```
 
+The processor will split a Netflow/IPFIX message in set of event, one for the global head informations, and one for each record. They are like using an UUID.
