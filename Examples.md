@@ -50,6 +50,7 @@ It can be configured with
 <IfModule !log_net_module>
   LoadModule log_net_module   /usr/lib64/httpd/modules/mod_log_net.so
 </IfModule>
+```
 
 #SetEnvIf needed, setenv is evaluated too late
 SetEnvIf Request_URI . instance=webfront
@@ -250,28 +251,44 @@ pipeline[main] {
 }
 ```
 
+The processor will split a Netflow/IPFIX message in set of event, one for the global head informations, and one for each record. They are like using an UUID.
+
 The receiver will generate events like:
 ```
 {
-  "sequenceNumber": 1140151,
+  "sequenceNumber": 1250953,
   "records": [
     {
-      "destinationIPv4Address": "10.83.5.8",
-      "destinationTransportPort": 514,
-      "tcpControlBits": 0,
+      "destinationIPv4Address": "127.0.0.1",
+      "icmpTypeCodeIPv4": 771,
       "_type": "Records",
-      "sourceIPv4Address": "192.168.86.11",
-      "ingressInterface": 2,
-      "ipClassOfService": 0,
-      "packetDeltaCount": 8,
+      "sourceIPv4Address": "127.0.0.1",
+      "ingressInterface": 1,
+      "ipClassOfService": 192,
+      "packetDeltaCount": 9,
       "flowEndReason": 1,
-      "protocolIdentifier": 17,
+      "protocolIdentifier": 1,
       "egressInterface": 65535,
-      "octetDeltaCount": 1968,
+      "octetDeltaCount": 5184,
       "ipNextHopIPv4Address": "0.0.0.0",
-      "sourceTransportPort": 8948,
-      "flowEndMilliseconds": "2017-10-25T16:05:04.447+0000",
-      "flowStartMilliseconds": "2017-10-25T16:04:56.616+0000"
+      "flowEndMilliseconds": "2017-10-26T09:10:56.094+0000",
+      "flowStartMilliseconds": "2017-10-26T09:09:57.284+0000"
+    },
+    {
+      "destinationIPv4Address": "127.0.0.1",
+      "icmpTypeCodeIPv4": 771,
+      "_type": "Records",
+      "sourceIPv4Address": "127.0.0.1",
+      "ingressInterface": 65535,
+      "ipClassOfService": 192,
+      "packetDeltaCount": 9,
+      "flowEndReason": 1,
+      "protocolIdentifier": 1,
+      "egressInterface": 1,
+      "octetDeltaCount": 5184,
+      "ipNextHopIPv4Address": "0.0.0.0",
+      "flowEndMilliseconds": "2017-10-26T09:10:56.094+0000",
+      "flowStartMilliseconds": "2017-10-26T09:09:57.284+0000"
     }
   ],
   "host": "127.0.0.1",
@@ -279,4 +296,50 @@ The receiver will generate events like:
 }
 ```
 
-The processor will split a Netflow/IPFIX message in set of event, one for the global head informations, and one for each record. They are like using an UUID.
+The processor will flatten the content as 3 events:
+```
+{
+  "sequenceNumber": 1250953,
+  "host": "127.0.0.1",
+  "UUID": "c3f2812b-5224-48b5-b1a8-bb4ec241d01a",
+  "version": 10
+}
+{
+  "record": {
+    "destinationIPv4Address": "127.0.0.1",
+    "icmpTypeCodeIPv4": 771,
+    "sourceIPv4Address": "127.0.0.1",
+    "ingressInterface": 1,
+    "ipClassOfService": 192,
+    "packetDeltaCount": 9,
+    "flowEndReason": 1,
+    "protocolIdentifier": 1,
+    "egressInterface": 65535,
+    "octetDeltaCount": 5184,
+    "ipNextHopIPv4Address": "0.0.0.0",
+    "flowEndMilliseconds": "2017-10-26T09:10:56.094+0000",
+    "flowStartMilliseconds": "2017-10-26T09:09:57.284+0000"
+  },
+  "host": "127.0.0.1",
+  "msgUUID": "c3f2812b-5224-48b5-b1a8-bb4ec241d01a"
+}
+{
+  "record": {
+    "destinationIPv4Address": "127.0.0.1",
+    "icmpTypeCodeIPv4": 771,
+    "sourceIPv4Address": "127.0.0.1",
+    "ingressInterface": 65535,
+    "ipClassOfService": 192,
+    "packetDeltaCount": 9,
+    "flowEndReason": 1,
+    "protocolIdentifier": 1,
+    "egressInterface": 1,
+    "octetDeltaCount": 5184,
+    "ipNextHopIPv4Address": "0.0.0.0",
+    "flowEndMilliseconds": "2017-10-26T09:10:56.094+0000",
+    "flowStartMilliseconds": "2017-10-26T09:09:57.284+0000"
+  },
+  "host": "127.0.0.1",
+  "msgUUID": "c3f2812b-5224-48b5-b1a8-bb4ec241d01a"
+}
+```

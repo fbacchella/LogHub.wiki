@@ -155,6 +155,27 @@ Uses `com.fasterxml.jackson` for parsing a json string and encode the result in 
 
 It's a field processor.
 
+## loghub.processors.PrintBinary
+
+This processor parse a string or a number as a bits field. It can either out raw bits or generate an array of bits name.
+
+It's a field processor.
+
+attributes:
+
+ * bitsNames, an array of string, that give the name of individual bits. If not set, a raw binary values will be output.
+ 
+For example, for the following configuration:
+
+    loghub.processors.PrintBinary {
+        bitsNames: ["PF_PROT", "PF_WRITE", "PF_USER", "PF_RSVD", "PF_INSTR"],
+        field: "error_code",
+        destination: "errors"
+    }
+
+If given an event that contains the field `"field": 14`, it will put `["PF_RSVD","PF_USER","PF_WRITE"]` in `errors` because 14 resolve to 0x1110. Each bit is matched to the associated entry in the array, the first bit maps to first entry in the array and so one. Only bits set to 1 will keep the name.
+
+
 ## loghub.processors.SyslogPriority
 
 It's used to resolve a integer as a syslog priority field.
