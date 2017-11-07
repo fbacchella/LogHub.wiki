@@ -155,15 +155,18 @@ Uses `com.fasterxml.jackson` for parsing a json string and encode the result in 
 
 It's a field processor.
 
-## loghub.processors.PrintBinary
+## loghub.processors.ScanBinary
 
-This processor parse a string or a number as a bits field. It can either out raw bits or generate an array of bits name.
+This processor parse a string or a number as a bits field. It can manage single bit (flag) bits field or split it as sub value with variable length
+sub fields..
 
 It's a field processor.
 
 attributes:
 
- * bitsNames, an array of string, that give the name of individual bits. If not set, a raw binary values will be output.
+ * bitsNames, an array of string, that give the name of individual bits. It's mandatory.
+ * fieldsLength, an array of integer ; if given, the input value is splited as subfield of the given length.
+ * asMap, a boolean ; a flags bit field can either be returned as a array of set bits or a map of all flags with there value.
  
 For example, for the following configuration:
 
@@ -173,7 +176,8 @@ For example, for the following configuration:
         destination: "errors"
     }
 
-If given an event that contains the field `"field": 14`, it will put `["PF_RSVD","PF_USER","PF_WRITE"]` in `errors` because 14 resolve to 0x1110. Each bit is matched to the associated entry in the array, the first bit maps to first entry in the array and so one. Only bits set to 1 will keep the name.
+If given an event that contains the field `"field": 13`, it will put `["PF_PROT", "PF_USER", "PF_RSVD"]` in `errors` because 13 resolve to 0x1101. Each bit is matched to the associated entry in the array, the first bit maps to first entry in the array and so one. Only bits set to 1 will keep the name.
+If the attribute asMap is set to `true`, the processor will return a map of `{"PF_PROT": 1, "PF_WRITE": 0, "PF_USER": 1, "PF_RSVD": 1, "PF_INSTR": 0}`
 
 
 ## loghub.processors.SyslogPriority
