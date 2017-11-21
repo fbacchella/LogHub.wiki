@@ -3,7 +3,7 @@
 * `-XX:+PrintStringTableStatistics` to ensure that String.intern is not creating collisions.
 * `-Xloggc:.../gc.log -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps`, for gc debugging. And then inspects with [Universal GC Log Analyzer](http://gceasy.io/how-to-analyze-garbage-collection-log.jsp).
 * `-XX:AutoBoxCacheMax=20000`, sets java.lang.Integer.IntegerCache.high, that may help the parsing of many String to integer, and is used by snmpcodec.
-* `-XX:AggressiveOpts`: check usefulness with `java -XX:+PrintFlagsFinal -XX:±AggressiveOpts`
+* `-XX:+AggressiveOpts`: check usefulness with `java -XX:+PrintFlagsFinal -XX:±AggressiveOpts`
 
 On openjdk, version "1.8.0_151":
 
