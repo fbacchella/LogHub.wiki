@@ -17,7 +17,7 @@ beans:
 A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
 If headers are present, the are injected in an `headers` attribute.
 
- * brokers, an array of hostname(:port) ; port is optional.
+ * brokers, an array of `hostname(:port)` ; port is optional.
  * port, the default port to connect, defautl to 9092.
  * topic, the topic to subscribe ;
  * group, the group that subscriber is part of, default to `loghub`.
