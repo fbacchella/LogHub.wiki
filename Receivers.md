@@ -21,7 +21,7 @@ If headers are present, the are injected in an `headers` attribute.
  * port, the default port to connect, default to 9092.
  * topic, the topic to subscribe to.
  * group, the group that subscriber is part of, default to `loghub`.
- * keyDeserializer, a class that implements [Interface Deserializer<T>](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/Deserializer.html).
+ * keyDeserializer, a class that implements [Interface Deserializer<T>](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/Deserializer.html) ; default to [ByteArrayDeserializer](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/ByteArrayDeserializer.html)
 
 ## loghub.receivers.SnmpTrap
 
