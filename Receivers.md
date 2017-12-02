@@ -12,6 +12,17 @@ beans:
  * port
  * host
 
+## loghub.receivers.Kafka
+
+A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
+If headers are present, the are injected in an `headers` attribute.
+
+ * brokers, an array of hostname(:port) ; port is optional.
+ * port, the default port to connect, defautl to 9092.
+ * topic, the topic to subscribe ;
+ * group, the group that subscriber is part of, default to `loghub`.
+ * keyDeserializer, a class that implements [Interface Deserializer<T>](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/Deserializer.html).
+
 ## loghub.receivers.SnmpTrap
 
  * port
