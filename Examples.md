@@ -252,7 +252,7 @@ pipeline[main] {
 }
 ```
 
-The processor will split a Netflow/IPFIX message in set of event, one for the global head informations, and one for each record. They are like using an UUID.
+The processor will split a Netflow/IPFIX message in set of event, one for the global head informations, and one for each record. They are linked using a uniq UUID for message received.
 
 The receiver will generate events like:
 ```
