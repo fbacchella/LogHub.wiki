@@ -132,14 +132,18 @@ If the symbol used is `+` instead of `|`, a copy of this event will be send and 
 
 The pipeline `second` will receive a copy of all the event seen by the pipeline `main` that reach the calling step.
 
-If the symbol used is '>', the event will not be processed any more in the current pipeline but will be send to second
+If the symbol used is `>`, the event will not be processed any more in the current pipeline but will be send to second
 pipeline. It's generaly used in test condition, for example:
 
-    pipeline[main] { ... if sometest ? > $second}
+    pipeline[main] { ... sometest ? ( Object {...} > $second) }
     pipeline[second] { ... }
 
 The pipeline `second` will receive all the event seen by the pipeline `main` that reach the calling step.
- 
+
+For both `+` and `>`, if the destination is the single step, just prefix the destination with the good symbol:
+
+    sometest ? ( > $second) | othertest ? ( + $second )
+
 ### Processors
 
 Process are object derivated from `loghub.Processor` class. They take an inputs as an elements and process them. They can drop it, transform it or take any kind of action.
@@ -228,4 +232,3 @@ The message expression is a groovy expression that is given the variable `event`
 #### Merge
 
 LogHub can merge many events in one and then send the result. This command take a lot of arguments and is explained in [Merging events](Merging-events)
-
