@@ -105,7 +105,7 @@ If the destination field is called `@timestamp`, it will be stored in the event 
 
 A [Pipeline](#pipeline) can contains some test that are written as
 
-     expression : then : else
+     expression ? then : else
 
 `expression` is a groovy logical expression that must return a true or false values. Event fields are written enclose in square bracket: `[field]`.
 
@@ -115,7 +115,7 @@ A [Pipeline](#pipeline) can contains some test that are written as
 
 For using mainly in test, a pipeline can contains another pipeline written as
 
-    { element | element... }
+    ( element | element... )
 
 The event will go trough it and will be send back after being processed.
 
@@ -192,7 +192,6 @@ The following properties can be used to control some Loghub components.
  * plugins, a array of path or jar that will contains additional components.
 
 Every property can be also given as a system properties, using the standard -D in command line. System properties will override values given in the configuration file.
-
 
 ### Commands
 
