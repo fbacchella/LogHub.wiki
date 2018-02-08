@@ -125,12 +125,20 @@ Another pipeline can be used by refering to it's name. It a case of sub pipeline
 
     $pipename
 
-If the symbol used is `+` instead of `|`, a copy of this event will be send and the event will continue it's flow in the main pipeline, for example:
+If the symbol used is `+` instead of `|`, a copy of this event will be send and the event will continue it's flow in the new pipeline, for example:
 
     pipeline[main] { ... + $second | ...}
     pipeline[second] { ... }
 
 The pipeline `second` will receive a copy of all the event seen by the pipeline `main` that reach the calling step.
+
+If the symbol used is '>', the event will not be processed any more in the current pipeline but will be send to second
+pipeline. It's generaly used in test condition, for example:
+
+    pipeline[main] { ... if sometest ? > $second}
+    pipeline[second] { ... }
+
+The pipeline `second` will receive all the event seen by the pipeline `main` that reach the calling step.
  
 ### Processors
 
