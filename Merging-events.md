@@ -8,7 +8,7 @@ Some source can generate many events that needs to be correlated. Loghub can ide
             ...
         },
         forward: boolean,
-        timeout: integer,
+        expiration: integer,
         default: specialvalue,
         inPipeline: "a string"
     }
@@ -17,7 +17,7 @@ The field `if` define a groovy expression, if it return true, a merge will be tr
 
 The field `index` define how to identify correlated index. It's a string formatted using [Extended pattern](https://github.com/fbacchella/LogHub/wiki/Extended-pattern).
 
-The field `timeout` define the windows of time for merging events, in seconds.
+The field `expiration` define the windows of time for merging events, in seconds.
 
 The field `forward` define if events that matches the index are also forwarded, it default to false.
 
@@ -111,7 +111,7 @@ The examples lines will generate the following event:
             "proto": "ESMTP",
             "from": "<nagios@monitoring.example.com>",
             "nrcpts": "1",
-            "to": "<equipe@exalead.com>",
+            "to": "<equipe@example.com>",
             "class": "0",
             "xdelay": "00:00:00",
             "dsn": "2.0.0"
