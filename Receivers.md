@@ -6,11 +6,25 @@ beans:
 
  * clientInactivityTimeout
  * maxPayloadSize
+ * withSSL
+ * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
+ * SSLKeyAlias
 
 ## loghub.receivers.Http
 
  * port
  * host
+ * listenBacklog
+ * poller, Netty's poller.
+ * workerThreads
+ * jaasName
+ * decoder, default decoder, when no content type is given.
+ * useJwt
+ * user
+ * password
+ * withSSL
+ * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
+ * SSLKeyAlias
 
 ## loghub.receivers.Kafka
 
@@ -21,7 +35,7 @@ If headers are present, the are injected in an `headers` attribute.
  * port, the default port to connect, default to 9092.
  * topic, the topic to subscribe to.
  * group, the group that subscriber is part of, default to `loghub`.
- * keyDeserializer, a class that implements [Interface Deserializer<T>](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/Deserializer.html) ; default to [ByteArrayDeserializer](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/ByteArrayDeserializer.html)
+ * keyDeserializer, a class that implements [Interface Deserializer\<T\>](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/Deserializer.html) ; default to [ByteArrayDeserializer](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/ByteArrayDeserializer.html)
 
 ## loghub.receivers.SnmpTrap
 
@@ -29,18 +43,18 @@ If headers are present, the are injected in an `headers` attribute.
  * host
  * port
 
-
 ## loghub.receivers.TcpLinesStream
 
  * charset
  * field
  * maxLenght
-
+ * withSSL
+ * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
+ * SSLKeyAlias
 
 ## loghub.receivers.Udp
 
  * bufferSize
-
 
 ## loghub.receivers.ZMQ
 
