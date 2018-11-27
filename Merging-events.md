@@ -21,9 +21,13 @@ The field `expiration` define the windows of time for merging events, in seconds
 
 The field `forward` define if events that matches the index are also forwarded, it default to false.
 
-The pipeline `inPipeline` define to what pipeline the new merged event will be send.
+The string `inPipeline` define to what pipeline the new merged event will be send.
 
-The fields `seeds` and `default` defines how fields are merged ; `seeds` contains a set of attribute for the event and define how each of them will be merged and `default` defines the merge comportement for not given attributes.
+If non-null expression doFire will be tested against the constructed event. If it evaluate to true, the merged event will be sent to the pipeline `onFire` and then forwarded to `inPipeline`.
+
+The pipeline `onExpiration` if present is executed if the timeout is reached.
+
+The fields `seeds`, `default` and `defaultMeta` defines how fields are merged ; `seeds` contains a set of attribute for the event and define how each of them will be merged and `default` defines the merge comportement for not given attributes.
 
 The values possible for default and seeds attributes:
 
