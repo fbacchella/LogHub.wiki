@@ -24,4 +24,4 @@ Getter can be accessed using standard bean conventions: java.net.InetSocketAddre
 
 When SSL/TLS was used, the whole sessions settings can be access through `[ @context sslParameters]`
 
-If the connexion is authenticated, this context also provides authentication informations in a `java.security.Principal` object. Once again, bean conventions are used: `java.security.Principal#getName` is read using `[@context principal name]`
+If the connexion is authenticated, this context also provides authentication informations in a `java.security.Principal` object. Once again, bean conventions are used: `java.security.Principal#getName` is read using `[ @context principal name ]`
