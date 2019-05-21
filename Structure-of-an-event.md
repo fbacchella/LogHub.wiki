@@ -16,6 +16,12 @@ Values can be accessed in the DLS by prefixing the name value with a `#`: `[ #ke
 
 ### Context
 
-Each receiver create a custom context that stores specific informations for this receiver like IP address for network-based socket.
+Each receiver create a custom context that stores specific informations for this receiver like IP address for network-based socket. It's access using `[ @context ]`. The context is never serialised in senders.
 
-If the connexion is authenticated, this context also provides authentication informations in a `java.security.Principal` object.
+For example, if the receiver use a TCP socket, `[ @context localAddress ]` will return a `java.net.InetSocketAddress` for the local endpoint of the connexion. The remote part can be accessed throught `[ @context remoteAddress ]`.
+
+Getter can be accessed using standard bean conventions: java.net.InetSocketAddress#getAddress for the remote endpoint will be accessed using `[ @context remoteAddress address]`.
+
+When SSL/TLS was used, the whole sessions settings can be access through `[ @context sslParameters]`
+
+If the connexion is authenticated, this context also provides authentication informations in a `java.security.Principal` object. Once again, bean conventions are used: `java.security.Principal#getName` is read using [@context principal name]
