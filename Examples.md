@@ -344,3 +344,166 @@ The processor will flatten the content as 3 events:
   "msgUUID": "c3f2812b-5224-48b5-b1a8-bb4ec241d01a"
 }
 ```
+
+# Processing HAProxy syslogs.
+
+Configure HAProxy 1.5 with the following settings:
+
+```
+global
+    log loghost.prod.exalead.com:514 daemon
+    log-send-hostname
+    log-tag haproxy
+...
+defaults
+    log     global
+    option log-separate-errors
+    mode    http
+    option  httplog
+    option  dontlognull
+...
+```
+
+It will send syslog events than are more compliant than syslog format and easier to parse.
+
+LogHub comme with some default rules for parsing events. To use them, add the following rules:
+
+```
+pipeline[syslog] {
+    | [program] == "haproxy" ? $haproxy
+}
+...
+pipeline[haproxy] {
+    path [haproxy] (
+        loghub.processors.Grok {
+            pattern: "%{HAPROXYHTTPBASE}",
+            field: ".message",
+            success: (
+                [. message]- |
+                [haproxy_year]- | [haproxy_month]- | [haproxy_monthday]- | 
+                [haproxy_time]- | [haproxy_hour]- | [haproxy_minute]- | [haproxy_second]- | [haproxy_milliseconds]- | 
+                (java.lang.Integer) [time_backend_response] |
+                (java.lang.Integer) [time_queue] |
+                (java.lang.Integer) [client_port] |
+                (java.lang.Integer) [srvconn] |
+                (java.lang.Integer) [beconn] |
+                (java.lang.Integer) [feconn] |
+                (java.lang.Integer) [actconn] |
+                (java.lang.Integer) [http_status_code] |
+                (java.lang.Integer) [srv_queue] |
+                (java.lang.Integer) [bytes_read] |
+                (java.lang.Integer) [retries] |
+                (java.lang.Integer) [backend_queue] |
+                (java.lang.Integer) [time_request] |
+                (java.lang.Integer) [time_duration] |
+                (java.lang.Integer) [time_backend_connect] |
+                loghub.processors.DateParser {
+                    field: "accept_date",
+                    patterns: ["dd/MMM/YYYY:HH:mm:ss.SSS"],
+                    destination: "@timestamp",
+                    timezone : "CET",
+                    success: [accept_date]-,
+                } |
+                [client ip] < [client_ip] |
+                path[client] (
+                    loghub.processors.NettyNameResolver {
+                        field: "ip",
+                        destination: "name",
+                        resolver: "10.83.31.246",
+                        timeout: 10,
+                    }
+                ) |
+                loghub.processors.OnigurumaRegex {
+                    pattern: "^(?<file>[^?]*)(?:\\?(?<query>.*))?",
+                    field: "http_request",
+                    success: [http_request]-
+                } |
+                [query] != null ? (
+                    path[query_args] (
+                        [query] < [. haproxy query] |
+                        loghub.processors.VarExtractor {
+                            parser: "(?<name>[a-zA-Z_0-9\\.]+)(?:=(?<value>[^&]*))?&?",
+                            field: [query],
+                            success: [query]-
+                        }
+                    )
+                ) : [query]-
+            )
+        }
+    )
+}
+```
+
+You should also some mapping in syslog's indices. It's formatting as a yaml format, more readable that json.
+
+```
+      haproxy:
+        type: object
+        properties:
+            client:
+              type: object
+              properties:
+                ip:
+                  type: ip
+                name:
+                  type: keyword
+                  fields:
+                    parts:
+                      analyzer: "domain_name_analyzer"
+                      type: text
+            query_args:
+              type: object
+              enabled: false
+```
+
+This will generate such kinds of loghub events:
+```
+{
+    "pid": 11324,
+    "program": "haproxy",
+    "logsource": "haserver",
+    "@timestamp": "2019-09-01T15:27:46.627+0200",
+    "host": {
+      "ip": "10.1.1.1",
+      "name": "haserver.local.net"
+    },
+    "haproxy": {
+      "server_name": "server.local.net",
+      "srvconn": 15,
+      "time_backend_response": 1551,
+      "actconn": 375,
+      "query_args": {
+        "cgiarg1": "1",
+      },
+      "time_queue": 0,
+      "http_verb": "GET",
+      "client_port": 55150,
+      "file": "/status",
+      "backend_name": "backend_servers",
+      "beconn": 369,
+      "client": {
+        "ip": "192.168.1.1",
+        "name": "client.local.net"
+      },
+      "captured_response_cookie": "-",
+      "http_status_code": 200,
+      "captured_request_cookie": "-",
+      "termination_state": "----",
+      "feconn": 375,
+      "srv_queue": 0,
+      "http_version": "1.1",
+      "bytes_read": 63794,
+      "retries": 0,
+      "backend_queue": 0,
+      "time_request": 60,
+      "frontend_name": "localnodes",
+      "time_duration": 1611,
+      "time_backend_connect": 0
+    },
+    "syslog_pri": {
+      "severity": "informational",
+      "facility": "daemon"
+    }
+}
+```
+
