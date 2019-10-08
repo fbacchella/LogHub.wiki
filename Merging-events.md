@@ -21,9 +21,7 @@ The field `expiration` define the windows of time for merging events, in seconds
 
 The field `forward` define if events that matches the index are also forwarded, it default to false.
 
-The string `inPipeline` define to what pipeline the new merged event will be send.
-
-If non-null expression doFire will be tested against the constructed event. If it evaluate to true, the merged event will be sent to the pipeline `onFire` and then forwarded to `inPipeline`.
+If non-null expression doFire will be tested against the constructed event. If it evaluate to true, the merged event will be sent to the pipeline `onFire`.
 
 The pipeline `onExpiration` if present is executed if the timeout is reached.
 
@@ -47,7 +45,7 @@ The values possible for default and seeds attributes:
 For example, sendmail generate many lines of line for each message like:
 
     Jan 26 16:25:01 mailer sendmail[12097]: v0QFP1F2012097: from=<nagios@monitoring.example.com>, size=991, class=0, nrcpts=1, msgid=<201701261525.v0QFP1Oa038905@monitoring.example.com>, proto=ESMTP, daemon=MTA, relay=monitoring.example.com [10.0.0.1]
-    Jan 26 16:25:01 mailer sendmail[12099]: v0QFP1F2012097: to=<equipe@exalead.com>, delay=00:00:00, xdelay=00:00:00, mailer=esmtp, pri=120991, relay= mailhostext.example.com. [10.0.0.2], dsn=2.0.0, stat=Sent (<201701261525.v0QFP1Oa038905@monitoring.example.com> [InternalId=179728146] Queued mail for delivery)
+    Jan 26 16:25:01 mailer sendmail[12099]: v0QFP1F2012097: to=<equipe@example.com>, delay=00:00:00, xdelay=00:00:00, mailer=esmtp, pri=120991, relay= mailhostext.example.com. [10.0.0.2], dsn=2.0.0, stat=Sent (<201701261525.v0QFP1Oa038905@monitoring.example.com> [InternalId=179728146] Queued mail for delivery)
  
 So following a mail can be hard.  An example configuration for that can be
 
