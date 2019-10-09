@@ -10,8 +10,9 @@ Some source can generate many events that needs to be correlated. Loghub can ide
         forward: boolean,
         expiration: integer,
         default: specialvalue,
-        inPipeline: "a string"
     }
+
+Metadata fields are not merged.
 
 The field `if` define a groovy expression, if it return true, a merge will be tried. If missing, all events passing to that step will be merged.
 
