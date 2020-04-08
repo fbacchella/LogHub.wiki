@@ -167,7 +167,7 @@ pipeline [dhcpd] {
     }
     | loghub.processors.Grok {
         pattern: "DHCPDISCOVER from %{MAC:src_mac}(?:(?: via %{IP:dhcp_proxy})|(?: via %{WORD:dhcp_interface}))",
-        success: {[message]- | [verb]="DHCPDISCOVER"},
+        success: ([message]- | [verb]="DHCPDISCOVER"),
     }
     | loghub.processors.Grok {
         pattern: "PXE boot: 1:%{PXEMAC:src_mac}",
