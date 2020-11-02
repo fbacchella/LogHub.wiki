@@ -149,6 +149,62 @@ attributes:
  * patterns, an array of patterns to try until one matches. If not given, default to the named patterns in `java.time.format.DateTimeFormatter`.
  * pattern, a single pattern to use for parsing.
 
+## loghub.processors.ParseCef
+
+CEF (Common Event Format) is a syslog-like message format defined by ArcSight, current version is [25](https://community.microfocus.com/t5/ArcSight-Connectors/ArcSight-Common-Event-Format-CEF-Implementation-Standard/ta-p/1645557)
+
+At this message is quite strange, parsing it using a regex is not easy, and a dedicated parser is provided. This parse only resolve the message part. So from a message being:
+
+    Sep 19 08:26:10 host CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232
+
+It's used to resolve the message `CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232`, so any transport or source format can be used, it just needs to be cleaned. The standar header will be resolved in the field `cef_fields, and the extensions in `cef_extensions`. This parser don't try to be smart and resolve values type, it must be explicitely handled.
+
+A standard usage, that implements [Elastic Common Schema](https://www.elastic.co/guide/en/ecs/current/index.html) could be:
+
+```
+pipeline[cef] {
+    loghub.processors.Grok {
+        pattern: "%{TIMESTAMP:cef_timestamp} %{WORD:cef_host} %{CEFDATA:cef_message}",
+        customPatterns: {
+            "TIMESTAMP": "%{MONTH} %{MONTHDAY} (%{YEAR} )?%{TIME}",
+            "CEFDATA": "CEF:%{GREEDYDATA}",
+        },
+        success: (
+            loghub.processors.ParseCef {
+                field: "cef_message",
+                success: (
+                    [cef_message]- |
+                    [cef_fields device_vendor] == "vendor1" ? path[cef_extensions] ($vendor1) |
+                    [cef_fields device_vendor] == "vendor2" ? path[cef_extensions] ($vendor2) |
+                    path[cef_fields](
+                        [. cef version] < [version] |
+                        [. event code] < [device_event_class_id] |
+                        [. observer vendor] < [device_vendor] |
+                        [. observer product] < [device_product] |
+                        [. observer version] < [device_version] |
+                        [. message] < [name] |
+                        [. event severity] < [severity]
+                    ) |
+                    path[cef_extensions](
+                        [. message] < [msg] |
+                        [. source interface alias] < [deviceInboundInterface] |
+                        [. destination interface alias] < [deviceOutboundInterface] |
+                        [. destination mac] < [smac] |
+                        [. source mac] < [dmac] |
+                        [. destination bytes] < [out] |
+                        [. source bytes] < [in] |
+                        (java.lang.Integer) [spt] | [. source port] < [spt] |
+                        (java.lang.Integer) [dpt] | [. destination port] < [dpt]
+                    ) |
+                    [cef extensions] < [cef_extensions] |
+                    [observer hostname] < [cef_host]
+                )
+            }
+        ),
+    }
+}
+```
+
 ## loghub.processors.ParseJson
 
 Uses `com.fasterxml.jackson` for parsing a json string and encode the result in the field.
