@@ -174,8 +174,14 @@ pipeline[cef] {
                 field: "cef_message",
                 success: (
                     [cef_message]- |
+                    [message]- |
                     [cef_fields device_vendor] == "vendor1" ? path[cef_extensions] ($vendor1) |
                     [cef_fields device_vendor] == "vendor2" ? path[cef_extensions] ($vendor2) |
+                    loghub.processors.DateParser {
+                        field: [cef_timestamp],
+                        patterns: ["MMM dd YYYY HH:mm:ss"],
+                    } |
+                    [cef timestamp] < [cef_timestamp] |
                     path[cef_fields](
                         [. cef version] < [version] |
                         [. event code] < [device_event_class_id] |
