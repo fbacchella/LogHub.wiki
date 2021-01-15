@@ -112,12 +112,16 @@ kern.emerg,daemon.emerg                               :omusrmsg:*
 ```
 
 Attributes:
+ * port
+ * host
+ * listenBacklog
+ * poller, Netty's poller.
  * useJwt
  * user
  * password
  * jaasName, incompatible with `user` and `password`, needs that the property `jaasConfig` provides the path to a [jaasConfig](https://docs.oracle.com/en/java/javase/11/security/java-authentication-and-authorization-service-jaas-reference-guide.html) file.
  * withSSL
- * SSLClientAuthentication
+ * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
  * SSLKeyAlias
 
 
