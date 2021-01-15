@@ -28,6 +28,99 @@ beans:
 
 ## loghub.receivers.Journald
 
+Journal is an improved logging system used by systemd. It can handle specific log events, syslog events and process kernel messages.
+
+They can be send to a remote server using systemd-journal-upload.service. Lohgub can be configured to receive such events with the following setup:
+
+```
+/***********************
+ * The journald source *
+ ***********************/
+input {
+    // HTTP
+    loghub.receivers.Journald {
+        port: 1522,
+    },
+} | $prejournald
+pipeline[prejournald] {
+    $hostresolver |
+    [#source] = "journald"
+} | $main
+```
+
+In this case, journald should be configured to intercept all syslog and kernel messages. Default journald configuration is to store it in memory, so it's discarded at reboot. But as systemd-journal-upload keep a cursor, it's interesting to keep a small buffer on disk, to keep more informations. The configuration of journald is done in `/etc/systemd/journald.conf`.
+
+```
+[Journal]
+Storage=persistent
+SystemMaxUse=16M
+RuntimeMaxUse=16M
+```
+
+The directory `/var/log/journal` must have been created, with `root:systemd-journal` owner and permissions 2755.
+
+The configuration of systemd-journal-upload is done in unit configuration file, in `/etc/systemd/system/systemd-journal-upload.service.d/loghub.conf`:
+```
+[Service]
+ExecStart=/usr/lib/systemd/systemd-journal-upload --save-state -u http://loghub:1522 -m --follow --save-state=/var/lib/systemd/journal-upload/state.loghub
+Restart=always
+RestartSec=5s
+StartLimitBurst=100
+StartLimitInterval=500s
+```
+ 
+
+When installing systemd-journal-upload, the cursor must be reset, to avoid mixing of events and possible dual dispatch. The following scripts does that:
+```
+#!/usr/bin/bash
+# push the loghub cursor to the current point, we don't want to roleback in time
+STATE_FILE="/var/lib/systemd/journal-upload/state.loghub"
+# eval is to get ride of "" around the cursor
+eval "CURSOR=$(journalctl -o json -n1 | jq .__CURSOR)"
+mkdir -p $(dirname "$STATE_FILE")
+printf "LAST_CURSOR=$CURSOR\n" > "$STATE_FILE"
+chown systemd-journal-upload:systemd-journal-upload $(dirname "$STATE_FILE") "$STATE_FILE"
+```
+
+With a full configuration, rsyslog configuration is optional. It should not listen on the standard `/dev/log` socket or kernel logging. It's only keep for compatibility and safe guard of logs in `/var/log/messages` and old logs settings.
+
+It's configuration should now be:
+```
+#### MODULES ####
+$ModLoad imuxsock.so
+$SystemLogSocketName /run/systemd/journal/syslog
+ 
+#### GLOBAL DIRECTIVES ####
+# Use default timestamp format
+$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+$SystemLogRateLimitInterval 10
+$SystemLogRateLimitBurst 2000
+# Log all kernel messages to the console.
+# Logging much else clutters up the screen.
+kern.warn                                             /dev/console
+# Log anything (except mail) of level info or higher.
+# Don't log private authentication messages!
+*.info;mail.none;authpriv.none;cron.none              /var/log/messages
+# The authpriv file has restricted access.
+authpriv.*                                            /var/log/secure
+# Log all the mail messages in one place.
+mail.*                                                -/var/log/maillog
+# Log cron stuff
+cron.*                                                /var/log/cron
+# Everybody gets emergency messages
+kern.emerg,daemon.emerg                               :omusrmsg:*
+```
+
+Attributes:
+ * useJwt
+ * user
+ * password
+ * jaasName, incompatible with `user` and `password`, needs that the property `jaasConfig` provides the path to a [jaasConfig](https://docs.oracle.com/en/java/javase/11/security/java-authentication-and-authorization-service-jaas-reference-guide.html) file.
+ * withSSL
+ * SSLClientAuthentication
+ * SSLKeyAlias
+
+
 ## loghub.receivers.Kafka
 
 A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
