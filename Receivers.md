@@ -15,7 +15,7 @@ beans:
  * port
  * host
  * listenBacklog
- * poller, Netty's poller.
+ * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
  * workerThreads
  * jaasName
  * decoder, default decoder, when no content type is given.
@@ -115,7 +115,7 @@ Attributes:
  * port
  * host
  * listenBacklog
- * poller, Netty's poller.
+ * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
  * useJwt
  * user
  * password
@@ -147,6 +147,7 @@ If headers are present, the are injected in an `headers` attribute.
  * charset
  * field
  * maxLenght
+ * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
  * withSSL
  * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
  * SSLKeyAlias
@@ -154,6 +155,7 @@ If headers are present, the are injected in an `headers` attribute.
 ## loghub.receivers.Udp
 
  * bufferSize
+ * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
 
 ## loghub.receivers.ZMQ
 
