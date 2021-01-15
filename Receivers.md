@@ -26,6 +26,8 @@ beans:
  * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
  * SSLKeyAlias
 
+## loghub.receivers.Journald
+
 ## loghub.receivers.Kafka
 
 A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
