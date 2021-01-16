@@ -135,6 +135,9 @@ attributes:
 
  * resolver, the IP of a resolver, if not given, it uses the system's one,
  * timeout, the time out of queries in seconds.
+ * cacheSize, the entry cache size.
+ * poller, the Netty poller to use.
+ * queueDepth, the number of simultaneous request allowed; -1 default to the `queueDepth` property, 0 means no restrictions.
 
 ## loghub.processors.DateParser
 
