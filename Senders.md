@@ -19,6 +19,7 @@
     * MIGRATING means the old _type is still used, but the parameter `include_type_name=true` is added when needed.
     * DEPRECATED means that no `_type` is used, in template handling or bulk send. So both `type` and `typeX` settings will be ignored.
 
+It neither type or typeX is defined, the type of document default to `_doc`, unless of course if `typeHandling` is defined to `DEPRECATED`, in which case it's ignored.
 
 ## loghub.senders.File
 
