@@ -39,3 +39,21 @@ plugins: "path/to/plugins"
 
 All the jar in that folder will be used.
 
+# High performance UDP
+
+As UDP is asynchronous, extra care must be taken to ensure that no packet will be dropped.
+
+First step is to ensure that UDP receiver is correctly tuned:
+
+    loghub.receivers.Udp {
+        poller: "EPOLL",
+        rcvBuf: 1048576,
+    }
+
+By setting an high value in `rcvBuf`, it reduce the possibility that packet are dropped during GC pauses.
+
+One Linux, two sysctl settings can be tuned:
+- `net.core.rmem_max`, it should be twice the value of rcvBuf.
+- `net.ipv4.udp_mem`, it defines the maximum number of 4 KB pages than can be used by UDP. It's usually high enough, but if a lot of UDP listener are used, it must be checked.
+
+The settings can be checked using the command `ss -lumnep`
