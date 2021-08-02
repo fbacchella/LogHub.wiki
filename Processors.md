@@ -86,9 +86,36 @@ It uses GeoIP2 API and database (.mmdb). The path to the database is given in th
 It's a field processor.
 
 attributes:
-
+ * geoipdb, the path to the GeoIP db. Default to the value of the global property `geoip2data`. Or it will search for `GeoLite2-City.mmd` in the class path.
  * types, an array of value to extract from the database, can take the values country, registredcountry, representedcountry, city, location, continent, postal and subdivision.
  * locale, GeoIP2 databases contains many locale names, this indicate which one to use, default to "en".
+
+The `destination` attribute will define where a map will store the possible resolved values. Fully resolved, it will be filled with the following structure:
+
+    country:
+       code:
+       name:
+    represented_country:
+       code:
+       name:
+    registred_country:
+       code:
+       name:
+    city:
+    location:
+        latitude:
+        longitude:
+        timezone:
+        accuray_radius:
+        metro_code:
+        average_income:
+        population_density:
+    continent:
+    postal:
+    subdivisions:
+        -   code:
+            name:
+        ...
 
 ## loghub.processors.Grok
 
