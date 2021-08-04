@@ -137,7 +137,7 @@ The following types are supported:
  * datetime, date
  * string, text
 
-It the type is `datetime` or `date`, it can be following by a date pattern matching the rules from [DateTimeFormatter](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html), for example: %{HTTPDATE:timestamp;date;dd/MMM/yyyy:HH:mm:ss Z}`.
+It the type is `datetime` or `date`, it can be following by a date pattern matching the rules from [DateTimeFormatter](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html), for example: `%{HTTPDATE:timestamp;date;dd/MMM/yyyy:HH:mm:ss Z}`.
 
 If in a pattern, the destination name is `.`, it will be put back in the original field. It allows to write a
 expression like
