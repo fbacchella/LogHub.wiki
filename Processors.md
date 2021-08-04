@@ -119,7 +119,11 @@ The `destination` attribute will define where a map will store the possible reso
 
 ## loghub.processors.Grok
 
-Uses Grok to parse a field. All pattern are found inside the `patterns` folder of the class path. So it can be stored under the `plugins` property of the configuration file.
+Uses Grok to parse a field. It uses [Java Grok](https://github.com/thekrakken/java-grok)
+
+All pattern are found inside the `patterns` folder of the class path. So it can be stored under the `plugins` property of the configuration file.
+
+The destination can be a full LogHub path like `%{PATTERN:my.path}` or `%{PATTERN:.event.code}`
 
 If in a pattern, the destination name is `.`, it will be put back in the original field. It allows to write a
 expression like
