@@ -32,7 +32,10 @@ plugins: [
 ]
 ```
 
-But when talking to a TLS 1.3 server, it needs it's own TrustManager, with the non default algorithm PKIX. So the configuration become:
+But when talking to a TLS 1.3 server, it needs it's own TrustManager, with the non default algorithm PKIX.
+Otherwise, it fails with the message `java.security.cert.CertificateException: Unknown authType: GENERIC`.
+
+So the configuration become:
 ```
 ssl.context: "TLSv1.3"
 ssl.providerclass: "org.conscrypt.OpenSSLProvider"
