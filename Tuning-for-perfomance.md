@@ -32,6 +32,13 @@ plugins: [
 ]
 ```
 
+But when talking to a TLS 1.3 server, it needs it's own TrustManager, with the non default algorithm PKIX. So the configuration become:
+```
+ssl.context: "TLSv1.3"
+ssl.providerclass: "org.conscrypt.OpenSSLProvider"
+ssl.trustmanageralgorithm: "PKIX"
+```
+
 A more simple way to define the plugins path can also be:
 ```
 plugins: "path/to/plugins"
