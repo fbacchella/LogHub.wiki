@@ -232,3 +232,30 @@ The message expression is a groovy expression that is given the variable `event`
 #### Merge
 
 LogHub can merge many events in one and then send the result. This command take a lot of arguments and is explained in [Merging events](Merging-events)
+
+## Storing secrets
+
+Some one might want to store some secrets outside of configuration files, like HTTP authentication password.
+
+A private secret store can be used for that. Each secret is given an alias that will be resolved to the actual value when parsing configuration file. A secret alias is identified by the symbol *.
+
+For example:
+
+    secrets.source: "path/to/secret.jceks"
+
+    output $sender | {
+        loghub.senders.ElasticSearch {
+            login: "loghub",
+            password: *espassword,
+        }
+    }
+
+
+To create the secret store:
+
+     java -jar target/loghub-0.0.1-SNAPSHOT.jar secrets --create -s path/to/secret.jceks
+
+And to add a secret:
+
+     echo "Secr3tP4ssw0rd" | java -jar target/loghub-0.0.1-SNAPSHOT.jar secrets --add -s path/to/secret.jceks -a espassword -i
+    
