@@ -253,9 +253,14 @@ For example:
 
 To create the secret store:
 
-     java -jar target/loghub-0.0.1-SNAPSHOT.jar secrets --create -s path/to/secret.jceks
+     java -jar target/loghub-0.0.1-SNAPSHOT.jar secrets --create -s path/to/secrets
 
 And to add a secret:
 
-     echo "Secr3tP4ssw0rd" | java -jar target/loghub-0.0.1-SNAPSHOT.jar secrets --add -s path/to/secret.jceks -a espassword -i
+     echo "Secr3tP4ssw0rd" | java -jar target/loghub-0.0.1-SNAPSHOT.jar secrets --add -s path/to/secrets -a espassword -i
+
+The secrets file is a jceks keystore file, so it can be inspected with a tool like [KeyStore Explorer](https://keystore-explorer.org).
+
+The path to the secret store file can be an URL, but then the command `--create` might easily fails.
+
     
