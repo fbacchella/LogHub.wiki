@@ -186,7 +186,9 @@ attributes:
 
 ## loghub.processors.DateParser
 
-Used to parse a date in a string and store the result in a `java.lang.Date` object. It uses `java.time.format.DateTimeFormatter` for parsing. If the destination field `@timestamp` is used, the event's timestamp will be changed.
+Used to parse a date in a string and store the result as a `java.time.Instant` object. It uses[Axibas patterns](https://axibase.com/docs/atsd/shared/time-pattern.html#date-and-time-patterns) for parsing. If the destination field is `@timestamp`, the event's timestamp will be changed.
+
+It can also parse numerical value, using unix epoch as a reference. If the pattern is `seconds`, it can be an integer or floating number of seconds. If it’s `milliseconds`, it’s an integer number of milliseconds.
 
 It's a field processor.
 
