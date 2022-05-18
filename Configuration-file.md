@@ -206,6 +206,11 @@ sources:
   }
 ```
 
+The can be used in pipelines with the mapping construct, that transform the content of an attribute using a map:
+```
+map [...] %sourcename
+```
+
 The only currently supported source is a CSV file:
 ```
 loghub.sources.FileMap {
