@@ -150,7 +150,7 @@ Process are object derivated from `loghub.Processor` class. They take an inputs 
 
 ### Top level elements
 
-A configuration file contains any number of inputs, output, pipelines and properties.
+A configuration file contains any number of inputs, output, pipelines, properties and sources.
 
 #### Pipeline
 
@@ -193,6 +193,28 @@ The following properties can be used to control some Loghub components.
  * `includes`, a array or a string that gives folder where additional configuration files are given ; a glob like `path/*.conf` can be given 
 
 Every property can be also given as a system properties, using the standard -D in command line. System properties will override values given in the configuration file.
+
+#### Sources
+
+The mapping syntax can take a source to resolve values:
+
+```
+sources:
+  asource: SourceObject {
+    bean: value
+    ...
+  }
+```
+
+The only currently supported source is a CSV file:
+```
+loghub.sources.FileMap {
+    mappingFile: "somefile.csv",
+    keyName: "ElementID",
+    valueName: "Name"
+}
+```    
+where `keyName` and `valueName` are the columns to use.
 
 ### Commands
 
