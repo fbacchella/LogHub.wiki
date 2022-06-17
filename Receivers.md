@@ -4,35 +4,37 @@ To handle [back-pressure](https://medium.com/@jayphelps/backpressure-explained-t
 
 It's used to receive events from [Elastic's Beats](https://www.elastic.co/products/beats).
 
-beans:
+### Attributes
 
- * clientInactivityTimeout
- * maxPayloadSize
- * withSSL
- * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
- * SSLKeyAlias
+ * `clientInactivityTimeout`
+ * `maxPayloadSize`
+ * `withSSL`
+ * `SSLClientAuthentication`, can take the values `REQUIRED`, `WANTED`, `NOTNEEDED`, `NONE`.
+ * `SSLKeyAlias`
 
 ## loghub.receivers.Http
 
- * port
- * host
- * listenBacklog
- * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
- * workerThreads
- * jaasName
- * decoder, default decoder, when no content type is given.
- * useJwt
- * user
- * password
- * withSSL
- * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
- * SSLKeyAlias
+### Attributes
+
+ * `port`
+ * `host`
+ * `listenBacklog`
+ * `poller`, Netty's poller. Can take the value `NIO`, `EPOLL`, `OIO`.
+ * `workerThreads`
+ * `jaasName`
+ * `decoder`, default decoder, when no content type is given.
+ * `useJwt`
+ * `user`
+ * `password`
+ * `withSSL`
+ * `SSLClientAuthentication`, can take the values `REQUIRED`, `WANTED`, `NOTNEEDED`, `NONE`.
+ * `SSLKeyAlias`
 
 ## loghub.receivers.Journald
 
 Journal is an improved logging system used by systemd. It can handle specific log events, syslog events and process kernel messages.
 
-They can be send to a remote server using systemd-journal-upload.service. Lohgub can be configured to receive such events with the following setup:
+They can be sent to a remote server using systemd-journal-upload.service. Lohgub can be configured to receive such events with the following setup:
 
 ```
 /***********************
@@ -70,7 +72,6 @@ RestartSec=5s
 StartLimitBurst=100
 StartLimitInterval=500s
 ```
- 
 
 When installing systemd-journal-upload, the cursor must be reset, to avoid mixing of events and possible dual dispatch. The following scripts does that:
 ```
@@ -84,7 +85,7 @@ printf "LAST_CURSOR=$CURSOR\n" > "$STATE_FILE"
 chown systemd-journal-upload:systemd-journal-upload $(dirname "$STATE_FILE") "$STATE_FILE"
 ```
 
-With a full configuration, rsyslog configuration is optional. It should not listen on the standard `/dev/log` socket or kernel logging. It's only keep for compatibility and safe guard of logs in `/var/log/messages` and old logs settings.
+With a full configuration, rsyslog configuration is optional. It should not listen on the standard `/dev/log` socket or kernel logging. It's only keep for compatibility and safeguard of logs in `/var/log/messages` and old logs settings.
 
 It's configuration should now be:
 ```
@@ -113,18 +114,19 @@ cron.*                                                /var/log/cron
 kern.emerg,daemon.emerg                               :omusrmsg:*
 ```
 
-Attributes:
- * port
- * host
- * listenBacklog
- * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
- * useJwt
- * user
- * password
- * jaasName, incompatible with `user` and `password`, needs that the property `jaasConfig` provides the path to a [jaasConfig](https://docs.oracle.com/en/java/javase/11/security/java-authentication-and-authorization-service-jaas-reference-guide.html) file.
- * withSSL
- * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
- * SSLKeyAlias
+###Attributes
+
+ * `port`
+ * `host`
+ * `listenBacklog`
+ * `poller`, Netty's poller. Can take the value NIO, EPOLL, OIO.
+ * `useJwt`
+ * `user`
+ * `password`
+ * `jaasName`, incompatible with `user` and `password`, needs that the property `jaasConfig` provides the path to a [jaasConfig](https://docs.oracle.com/en/java/javase/11/security/java-authentication-and-authorization-service-jaas-reference-guide.html) file.
+ * `withSSL`
+ * `SSLClientAuthentication`, can take the values `REQUIRED`, `WANTED`, `NOTNEEDED`, `NONE`
+ * `SSLKeyAlias`
 
 
 ## loghub.receivers.Kafka
@@ -132,36 +134,47 @@ Attributes:
 A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
 If headers are present, the are injected in an `headers` attribute.
 
- * brokers, an array of `hostname(:port)` ; port is optional.
- * port, the default port to connect, default to 9092.
- * topic, the topic to subscribe to.
- * group, the group that subscriber is part of, default to `loghub`.
- * keyDeserializer, a class that implements [Interface Deserializer\<T\>](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/Deserializer.html) ; default to [ByteArrayDeserializer](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/ByteArrayDeserializer.html)
+###Attributes
+
+ * `brokers`, an array of `hostname(:port)` ; port is optional.
+ * `port`, the default port to connect, default to 9092.
+ * `topic`, the topic to subscribe to.
+ * `group`, the group that subscriber is part of, default to `loghub`.
+ * `keyDeserializer`, a class that implements [Interface Deserializer\<T\>](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/Deserializer.html) ; default to [ByteArrayDeserializer](https://kafka.apache.org/10/javadoc/org/apache/kafka/common/serialization/ByteArrayDeserializer.html)
 
 ## loghub.receivers.SnmpTrap
 
- * port
- * host
- * port
+###Attributes
+
+ * `port`
+ * `host`
 
 ## loghub.receivers.TcpLinesStream
 
- * charset
- * field
- * maxLenght
- * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
- * withSSL
- * SSLClientAuthentication, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
- * SSLKeyAlias
+###Attributes
+
+ * `charset`
+ * `field`
+ * `maxLenght`
+ * `poller`, Netty's poller. Can take the value NIO, EPOLL, OIO.
+ * `withSSL`
+ * `SSLClientAuthentication`, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
+ * `SSLKeyAlias`
 
 ## loghub.receivers.Udp
 
- * bufferSize
- * poller, Netty's poller. Can take the value NIO, EPOLL, OIO.
+###Attributes
+
+ * `bufferSize`
+ * `poller`, Netty's poller. Can take the value NIO, EPOLL, OIO.
+
+## loghub.receivers.TimeSerie
 
 ## loghub.receivers.ZMQ
 
- * hwm
- * listen
- * method
- * type
+###Attributes
+
+ * `hwm`
+ * `listen`
+ * `method`
+ * `type`
