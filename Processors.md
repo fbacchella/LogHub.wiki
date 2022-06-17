@@ -1,6 +1,6 @@
 # Processors
 
-Processors are the main worker of loghub. They takes events and transform them.
+Processors are the main worker of loghub. They take events and transform them.
 
 They are defined using the syntax:
 
@@ -9,7 +9,7 @@ They are defined using the syntax:
         ...
     }
 
-Many of them needs operate on a specific field. For those kind of field processors, there is a few shortcuts that allow easier management.
+Many of them needs to operate on a specific field. For those kinds of field processors, there is a few shortcuts that allow easier management.
 
 The first use case is simply the declaration:
 
@@ -41,13 +41,13 @@ For example:
 
 This processor will works on the fields `message` and `query.param`.
 
-The result will be stored in the same field by default. It someone want a copy instead it can use the bean `destination`. A pattern can be used that will be have access to the `field` variable.
+The result will be stored in the same field by default. If someone wants a copy instead it can use the bean `destination`. A pattern can be used that will be have access to the `field` variable.
 
 ## Conditions.
 
-The processing status can be managed using 4 attributes.
+The processing execution can be managed using 4 attributes.
 
-The attribute `if` can be used to control execution of a processor. It's a groovy expression. If it return false, this processor will not be executed.
+The attribute `if` can be used to control execution of a processor. It's an expression. If it returns false, this processor will not be executed.
 
 The attribute `success` refers to pipe element that will be executed if the processor succeeded.
 
@@ -55,40 +55,98 @@ The attribute `failure` refers to pipe element that will be executed if the proc
 
 The attribute `exception ` refers to pipe element that will be executed if the processor failed throwing a ProcessorException.
 
-Unmanaged exceptions can't be handled, they are stored in the JMX bean `loghub:type=stats/Exceptions` and the event is dropped.
+Unmanaged exceptions can’t be handled, they are stored in the JMX bean `loghub:type=stats/Exceptions` and the event is dropped.
 
+## Processor as pipe clause
+
+Some processors are not be used directly, but are directly parsed using custom construct. For example, to drop a single event, instead of writing
+
+```
+    | loghub.processors.Drop {}
+```
+
+it’s easyer to write it as
+
+```
+    | drop
+```
 # Processors list
 
 ## loghub.processors.Convert
 
 A processor that take a String field and transform it to any object that can take a String as a constructor.
 
-It's a field processor.
+### Clause
+```
+(java.class.Name) [field path]
+```
 
-attributes:
+## loghub.processors.Crlf
 
- * className
+Used to transform a multi line field in a single line one, needed when the event will be sent using a line-separated sender, like Syslog on TCP or CSV.
+
+It can also be used to unify line separator to a unique one, with or without escaping it.
+
+It’s a field processor.
+
+### Attributes
+
+* `format`, what format to used, from the values `CRLF`, `CR`, `LF`, `KEEP`; default to KEEP.
+* `escape`, to ensure that line feed are indeed escaped.
+
+## loghub.processors.DateParser
+
+Used to parse a date in a string and store the result as a `java.time.Instant` object. It uses [Axibas patterns](https://axibase.com/docs/atsd/shared/time-pattern.html#date-and-time-patterns) for parsing. If the destination field is `@timestamp`, the event's timestamp will be changed.
+
+It can also parse numerical value, using unix epoch as a reference. If the pattern is `seconds`, it can be an integer or floating number of seconds. If it’s `milliseconds`, it’s an integer number of milliseconds.
+
+It’s a field processor.
+
+### Attributes
+
+* `timeZone`, ensue the time zone of parsed value, if it can't be deduced from the string.
+* `locale`, use this locale for parsing, default to en.
+* `patterns`, an array of patterns to try until one matches. If not given, default to the named patterns in `java.time.format.DateTimeFormatter`.
+* `pattern`, a single pattern to use for parsing.
 
 ## loghub.processors.DecodeUrl
 
 Used to decode string encoded for URL
 It's a field processor.
 
-attributes:
+### Attributes
 
- * encoding, the encoding used for the decoding, default to "UTF-8".
- * loop, loop until no more decoded is done, default to false.
+ * `encoding`, the encoding used for the decoding, default to "UTF-8".
+ * `loop`, loop until no more decoded is done, default to false.
+
+## loghub.processors.Drop
+
+Drop a single event.
+
+### Clause
+```
+drop
+```
+
+## loghub.processors.Encoder
+
+## loghub.processors.Forker
+
+## loghub.processors.Forwarder
 
 ## loghub.processors.Geoip2
 
-It uses GeoIP2 API and database (.mmdb). The path to the database is given in the global `geoip2data` property, so all the possible instances will use the same.
+It uses GeoIP2 API and database (`.mmdb`). The path to the database can be given in the global `geoip2data` property, so all the possible instances uses the same, or defined for each instance.
 
 It's a field processor.
 
-attributes:
- * geoipdb, the path to the GeoIP db. Default to the value of the global property `geoip2data`. Or it will search for `GeoLite2-City.mmd` in the class path.
- * types, an array of value to extract from the database, can take the values country, registredcountry, representedcountry, city, location, continent, postal and subdivision.
- * locale, GeoIP2 databases contains many locale names, this indicate which one to use, default to "en".
+### Attributes:
+ * `geoipdb`, the path to the GeoIP db. Default to the value of the global property `geoip2data`. Or it will search for `GeoLite2-City.mmd` in the class path. It can be loaded any valid URL, using for example `file`or `https` schema.
+ * `types`, an array of value to extract from the database, can take the values country, registredcountry, representedcountry, city, location, continent, postal and subdivision.
+ * `locale`, GeoIP2 databases contains many locale names, this indicates which one to use, default to "en".
+ * `cacheSize`, the size of the cache used by the Maxmind library.
+ * `refresh`, who often to refresh the loaded database ; defined using a duration patten, as define in ISO-8601 duration, as format PnDTnHnMn.nS.
+
 
 The `destination` attribute will define where a map will store the possible resolved values. Fully resolved, it will be filled with the following structure:
 
@@ -116,6 +174,20 @@ The `destination` attribute will define where a map will store the possible reso
         -   code:
             name:
         ...
+
+Custom build mmdb can also be used, content will be directly transform to events.
+
+Some example of duration (copied from javadoc):
+```
+    "PT20.345S" -- parses as "20.345 seconds"
+    "PT15M"     -- parses as "15 minutes" (where a minute is 60 seconds)
+    "PT10H"     -- parses as "10 hours" (where an hour is 3600 seconds)
+    "P2D"       -- parses as "2 days" (where a day is 24 hours or 86400 seconds)
+    "P2DT3H4M"  -- parses as "2 days, 3 hours and 4 minutes"
+    "PT-6H3M"    -- parses as "-6 hours and +3 minutes"
+    "-PT6H3M"    -- parses as "-6 hours and -3 minutes"
+    "-PT-6H+3M"  -- parses as "+6 hours and -3 minutes"
+```
 
 ## loghub.processors.Grok
 
@@ -147,15 +219,27 @@ expression like
           fields: ["remote_address", "host", "local_address"],
        }
 
-This will remove ".mydomain.com" from each fields `remote_address`, `host`, `local_address` only if it contains it and keep the hostname part.
+This will remove `.mydomain.com` from each fields `remote_address`, `host`, `local_address` only if it contains it and keep the hostname part.
 
 Patterns can be tested in command line. If run with the argument `-g` or `--grok`, it specifies the pattern folder. It then read stdin. The first line is the pattern to check (the `pattern` bean) and then each following lines is checked against it. If the parsing failed, the line is printed back prefixed with `** failing ** `. If succeeded, the found properties are printed.
 
 It's a field processor.
 
-attributes:
+### Attributes
 
- * grok: grok pattern to use.
+ * `grok`: grok pattern to use.
+
+## loghub.processors.Groovy
+
+## loghub.processors.Log
+
+## loghub.processors.Log4Extract
+
+## loghub.processors.Mapper
+
+## loghub.processors.Merge
+
+## loghub.processors.NamedSubPipeline
 
 ## loghub.processors.NameResolver
 
@@ -163,12 +247,12 @@ Used to resolve names from a field. It uses JNDI for that. Results are cached us
 
 It's a field processor.
 
-attributes:
+### Attributes
 
- * ttl, the TTL for queries in the ehcache,
- * cacheSize, the ehcache size,
- * resolver, the IP of a resolver, if not given, it uses systems one,
- * timeout, the time out of queries in seconds.
+ * `ttl`, the TTL for queries in the ehcache,
+ * `cacheSize`, the ehcache size,
+ * `resolver`, the IP of a resolver, if not given, it uses systems one,
+ * `timeout`, the time out of queries in seconds.
 
 ## loghub.processors.NettyNameResolver
 
@@ -176,38 +260,25 @@ Used to resolve names from a field. It uses Netty asynchronous resolver. It allo
 
 It's a field processor.
 
-attributes:
+### Attributes
 
- * resolver, the IP of a resolver, if not given, it uses the system's one,
- * timeout, the time out of queries in seconds.
- * cacheSize, the entry cache size.
- * poller, the Netty poller to use.
- * queueDepth, the number of simultaneous request allowed; -1 default to the `queueDepth` property, 0 means no restrictions.
+ * `resolver`, the IP of a resolver, if not given, it uses the system's one,
+ * `timeout`, the time out of queries in seconds.
+ * `cacheSize`, the entry cache size.
+ * `poller`, the Netty poller to use.
+ * `queueDepth`, the number of simultaneous request allowed; -1 default to the `queueDepth` property, 0 means no restrictions.
 
-## loghub.processors.DateParser
-
-Used to parse a date in a string and store the result as a `java.time.Instant` object. It uses [Axibas patterns](https://axibase.com/docs/atsd/shared/time-pattern.html#date-and-time-patterns) for parsing. If the destination field is `@timestamp`, the event's timestamp will be changed.
-
-It can also parse numerical value, using unix epoch as a reference. If the pattern is `seconds`, it can be an integer or floating number of seconds. If it’s `milliseconds`, it’s an integer number of milliseconds.
-
-It’s a field processor.
-
-attributes:
-
- * timeZone, ensure the time zone of parsed value, if it can't be deduced from the string.
- * locale, use this locale for parsing, default to en.
- * patterns, an array of patterns to try until one matches. If not given, default to the named patterns in `java.time.format.DateTimeFormatter`.
- * pattern, a single pattern to use for parsing.
+## loghub.processors.OnigurumaRegex
 
 ## loghub.processors.ParseCef
 
 CEF (Common Event Format) is a syslog-like message format defined by ArcSight, current version is [25](https://community.microfocus.com/t5/ArcSight-Connectors/ArcSight-Common-Event-Format-CEF-Implementation-Standard/ta-p/1645557)
 
-At this message is quite strange, parsing it using a regex is not easy, and a dedicated parser is provided. This parse only resolve the message part. So from a message being:
+At this message is quite strange, parsing it using a regex is not really possible, and a dedicated parser is provided. This parse only resolve the message part. So from a message being:
 
     Sep 19 08:26:10 host CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232
 
-It's used to resolve the message `CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232`, so any transport or source format can be used, it just needs to be cleaned. The standar header will be resolved in the field `cef_fields, and the extensions in `cef_extensions`. This parser don't try to be smart and resolve values type, it must be explicitely handled.
+it will be used to resolve the message `CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232`, so any transport or source format can be used, it just needs to be cleaned. The standard header will be resolved in the field `cef_fields`, and the extensions in `cef_extensions`. This parser doesn't try to be smart and resolve values type, it must be explicitly handled.
 
 A standard usage, that implements [Elastic Common Schema](https://www.elastic.co/guide/en/ecs/current/index.html) could be:
 
@@ -261,6 +332,8 @@ pipeline[cef] {
 }
 ```
 
+## loghub.processors.ParseCsv
+
 ## loghub.processors.ParseJson
 
 Uses `com.fasterxml.jackson` for parsing a json string and encode the result in the field.
@@ -270,15 +343,15 @@ It's a field processor.
 ## loghub.processors.ScanBinary
 
 This processor parse a string or a number as a bits field. It can manage single bit (flag) bits field or split it as sub value with variable length
-sub fields..
+sub fields.
 
 It's a field processor.
 
-attributes:
+### Attributes
 
- * bitsNames, an array of string, that give the name of individual bits. It's mandatory.
- * fieldsLength, an array of integer ; if given, the input value is splited as subfield of the given length.
- * asMap, a boolean ; a flags bit field can either be returned as a array of set bits or a map of all flags with there value.
+ * `bitsNames`, an array of string, that give the name of individual bits. It's mandatory.
+ * `fieldsLength`, an array of integer ; if given, the input value is splited as subfield of the given length.
+ * `asMap`, a boolean ; a flags bit field can either be returned as a array of set bits or a map of all flags with there value.
  
 For example, for the following configuration:
 
@@ -291,6 +364,9 @@ For example, for the following configuration:
 If given an event that contains the field `"field": 13`, it will put `["PF_PROT", "PF_USER", "PF_RSVD"]` in `errors` because 13 resolve to 0x1101. Each bit is matched to the associated entry in the array, the first bit maps to first entry in the array and so one. Only bits set to 1 will keep the name.
 If the attribute asMap is set to `true`, the processor will return a map of `{"PF_PROT": 1, "PF_WRITE": 0, "PF_USER": 1, "PF_RSVD": 1, "PF_INSTR": 0}`
 
+## loghub.processors.Script
+
+## loghub.processors.Split
 
 ## loghub.processors.SyslogPriority
 
@@ -298,21 +374,31 @@ It's used to resolve a integer as a syslog priority field.
 
 It's a field processor.
 
-attributes:
+### Attributes
 
- * resolve, does facility and severity numbers are resolver to string, default to true.
- * facilities, an ordered array of string to uses for facilites values, default to [ "kernel", "user-level" "mail", "daemon", "security/authorization", "syslogd", "line printer", "network news", "uucp", "clock", "security/authorization", "ftp", "ntp", "log audit", "log alert", "clock", "local0", "local1", "local2", "local3", "local4", "local5", "local6", "local7" ]
- * severities, an ordered array of string to uses for severities values, default to [ "emergency", "alert", "critical", "error", "warning", "notice", "informational", "debug"]
+ * `resolve`, does facility and severity numbers are resolver to string, default to true.
+ * `facilities`, an ordered array of string to uses for facilites values, default to [ "kernel", "user-level" "mail", "daemon", "security/authorization", "syslogd", "line printer", "network news", "uucp", "clock", "security/authorization", "ftp", "ntp", "log audit", "log alert", "clock", "local0", "local1", "local2", "local3", "local4", "local5", "local6", "local7" ]
+ * `severities`, an ordered array of string to uses for severities values, default to [ "emergency", "alert", "critical", "error", "warning", "notice", "informational", "debug"]
+
+## loghub.processors.Test
+
+Used to write tests and dependending of the value, it can process a true or false clause.
+
+### Clause
+
+```
+test ? trueClause: falseClause
+```
 
 ## loghub.processors.UserAgent
 
-Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-parser/uap-java) library and yaml files extracted from [ua-parser/uap-core](https://github.com/ua-parser/uap-core). It look for the file `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached using a ehcache.
+Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-parser/uap-java) library and yaml files extracted from [ua-parser/uap-core](https://github.com/ua-parser/uap-core). It look for the file `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached.
 
 It's a field processor.
 
-attributes:
+### Attributes
 
- * cacheSize, the ehcache size to use.
+ * `cacheSize`, the cache size to use.
 
 ## loghub.processors.VarExtractor
 
@@ -320,6 +406,6 @@ It iterate other a field using a pattern to extract a set of name/value. The pat
 
 It's a field processor.
 
-attributes:
+### Attributes
 
- * parser, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?`that should match common case.
+ * `parser`, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?`that should match common case.
