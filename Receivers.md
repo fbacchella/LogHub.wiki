@@ -1,4 +1,7 @@
-To handle [back-pressure](https://medium.com/@jayphelps/backpressure-explained-the-flow-of-data-through-software-2350b3e77ce7), many connection-oriented receivers are blocking. If processing queue is full, it stops handling new event, so the sender can detect it and react appropriately. That is not always a desired effect, so all receivers can take a bean called `blocking` that disable that feature, as some sender doesn’t handle back-pressure very well. 
+To handle [back-pressure](https://medium.com/@jayphelps/backpressure-explained-the-flow-of-data-through-software-2350b3e77ce7),
+many connection-oriented receivers are blocking. If processing queue is full, it stops handling new event, so the sender
+can detect it and react appropriately. That is not always a desired effect, so all receivers can take a bean called `blocking`
+that disable that feature, as some senders don’t handle back-pressure very well. 
 
 ## loghub.receivers.Beats
 

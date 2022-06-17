@@ -43,7 +43,7 @@ This processor will works on the fields `message` and `query.param`.
 
 The result will be stored in the same field by default. If someone wants a copy instead it can use the bean `destination`. A pattern can be used that will be have access to the `field` variable.
 
-## Conditions.
+## Conditions
 
 The processing execution can be managed using 4 attributes.
 
@@ -140,7 +140,8 @@ It uses GeoIP2 API and database (`.mmdb`). The path to the database can be given
 
 It's a field processor.
 
-### Attributes:
+### Attributes
+
  * `geoipdb`, the path to the GeoIP db. Default to the value of the global property `geoip2data`. Or it will search for `GeoLite2-City.mmd` in the class path. It can be loaded any valid URL, using for example `file`or `https` schema.
  * `types`, an array of value to extract from the database, can take the values country, registredcountry, representedcountry, city, location, continent, postal and subdivision.
  * `locale`, GeoIP2 databases contains many locale names, this indicates which one to use, default to "en".
