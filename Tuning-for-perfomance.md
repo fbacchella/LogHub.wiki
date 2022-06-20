@@ -1,6 +1,6 @@
 # Tunning the JVM
 
-* `-XX:+UseStringDeduplication`, useful for Grok, other objects (events) might not live long enough to be usefull. Check with `-XX:+PrintStringDeduplicationStatistics`, needs `-XX:+UseG1GC` and gc logging.
+* `-XX:+UseStringDeduplication`, useful for Grok, other objects (events) might not live long enough to be useful. Check with `-XX:+PrintStringDeduplicationStatistics`, needs `-XX:+UseG1GC` and gc logging.
 * `-XX:+UseTransparentHugePages`, see [JVM Anatomy Park #2: Transparent Huge Pages](https://shipilev.net/jvm-anatomy-park/2-transparent-huge-pages/)
 * `-XX:+PrintStringTableStatistics` to ensure that String.intern is not creating collisions.
 * `-Xloggc:.../gc.log -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps`, for gc debugging. And then inspects with [Universal GC Log Analyzer](http://gceasy.io/how-to-analyze-garbage-collection-log.jsp).
@@ -18,10 +18,10 @@ On openjdk, version "1.8.0_151":
 
 Each event is processed in a single thread, and usually few IO are necessary, so memory locality is more important that disk caching. On Linux, `vm.zone_reclaim_mode` should be set to 2
 
-# High perfomance SSL
+# High performance SSL
 
 The google library [Conscrypt](https://github.com/google/conscrypt/) can be used to provide native code for TLS encryption. It's not
-provided, as it uses native code, and should be download manually. Once done, one can add in the configuration file:
+provided, as it uses native code, and should be downloaded manually. Once done, one can add in the configuration file:
 
 ```
 ssl.context: "TLSv1.2"
@@ -32,7 +32,7 @@ plugins: [
 ]
 ```
 
-But when talking to a TLS 1.3 server, it needs it's own TrustManager, with the non default algorithm PKIX.
+But when talking to a TLS 1.3 server, it needs its own TrustManager, with the non default algorithm PKIX.
 Otherwise, it fails with the message `java.security.cert.CertificateException: Unknown authType: GENERIC`.
 
 So the configuration become:
@@ -60,7 +60,7 @@ First step is to ensure that UDP receiver is correctly tuned:
         rcvBuf: 1048576,
     }
 
-By setting an high value in `rcvBuf`, it reduce the possibility that packet are dropped during GC pauses.
+By setting a high value in `rcvBuf`, it reduce the possibility that packets are dropped during GC pauses.
 
 One Linux, two sysctl settings can be tuned:
 - `net.core.rmem_max`, it should be twice the value of rcvBuf.

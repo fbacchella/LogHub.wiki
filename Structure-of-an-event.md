@@ -2,7 +2,7 @@ An event is essentially a Map, but with added elements to better fit LogHub usag
 
 ### Values
 
-Any map entry can be access in LogHub's DSL using `[ key ]`. If the value is a map, keys can be chained, using a very simple syntax: `[ key1 key2 ]`. 
+Any map entry can be access in LogHub's DSL using `[key]`. If the value is a map, keys can be chained, using a very simple syntax: `[key1 key2]`. 
 
 ### Timestamp
 

@@ -1,6 +1,7 @@
-Loghub uses extended pattern. They use the same format than standard printf pattern, but used in a slightly different way.
+Loghub uses extended pattern. They use the same format as standard printf pattern, but used in a slightly different way.
 
-A pattern is usually writter in the format ${variable%format:locale}. `variable` is a variable. Depending on the use case, it can by a field in an event or any other variable, it should be detailed in the documentation. `format` is an printf format, it not given, it default to %s and will apply the .toString() to any object given ; the date format (%t or %T) can take a time zone in a pair of <...>. An optional locale can also be given, and apply to every locale dependant variation of the result.
+A pattern is usually writer in the format ${variable%format:locale}. `variable` is a variable. Depending on the use case,
+it can be a field in an event or any other variable, it should be detailed in the documentation. `format` is a printf format, it is not given, it defaults to %s and will apply the .toString() to any object given ; the date format (%t or %T) can take a time zone in a pair of <...>. An optional locale can also be given, and apply to every locale dependant variation of the result.
 
 The date formatting use the following conversion from [java.util.Formatter](https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html) :
 
@@ -44,7 +45,6 @@ The following conversion characters are used for formatting common date/time com
 * %tD, date formatted as "%tm/%td/%ty".
 * %tF, ISO 8601 complete date formatted as "%tY-%tm-%td".
 * %tc, date and time formatted as "%ta %tb %td %tT %tZ %tY", e.g. "Sun Jul 20 16:17:00 EDT 1969".
-
 
 Some example formatting :
 
