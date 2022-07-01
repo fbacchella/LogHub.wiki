@@ -22,7 +22,7 @@ It's used to receive events from [Elastic's Beats](https://www.elastic.co/produc
  * `port`
  * `host`
  * `listenBacklog`
- * `poller`, Netty's poller. Can take the value `NIO`, `EPOLL`, `OIO`.
+ * `poller`, Netty's poller. Can take the value `NIO`, `EPOLL`, `OIO`, `KPOLL` or `EPOLL`.
  * `workerThreads`
  * `jaasName`
  * `decoder`, default decoder, when no content type is given.
@@ -91,6 +91,7 @@ chown systemd-journal-upload:systemd-journal-upload $(dirname "$STATE_FILE") "$S
 With a full configuration, rsyslog configuration is optional. It should not listen on the standard `/dev/log` socket or kernel logging. It's only keep for compatibility and safeguard of logs in `/var/log/messages` and old logs settings.
 
 It's configuration should now be:
+
 ```
 #### MODULES ####
 $ModLoad imuxsock.so
@@ -154,14 +155,17 @@ If headers are present, the are injected in an `headers` attribute.
 
 ## loghub.receivers.TcpLinesStream
 
+Handle a continuous stream of events using a line fine as a separator.
+
 ###Attributes
 
  * `charset`
  * `field`
  * `maxLenght`
- * `poller`, Netty's poller. Can take the value NIO, EPOLL, OIO.
+ * `poller`, Netty's poller. It can take the value `NIO`, `EPOLL`, `OIO`, `KPOLL` or `EPOLL`.
+ * `transport`, a Netty’s transport. It can take the value `TCP` (the default value) or `UNIX_STREAM`.
  * `withSSL`
- * `SSLClientAuthentication`, can take the values REQUIRED, WANTED, NOTNEEDED, NONE
+ * `SSLClientAuthentication`, can take the values `REQUIRED`, `WANTED`, `NOTNEEDED`, `NONE`
  * `SSLKeyAlias`
 
 ## loghub.receivers.Udp
@@ -169,7 +173,8 @@ If headers are present, the are injected in an `headers` attribute.
 ###Attributes
 
  * `bufferSize`
- * `poller`, Netty's poller. Can take the value NIO, EPOLL, OIO.
+ * `poller`, Netty's poller. It can take the value `NIO`, `EPOLL`, `OIO`, `KPOLL` or `EPOLL`.
+ * `transport`, a Netty’s transport. It can take the value `UDP` (the default value), `UNIX_DGRAM` or `SCTP`.
 
 ## loghub.receivers.TimeSerie
 

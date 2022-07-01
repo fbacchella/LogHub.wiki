@@ -16,12 +16,13 @@ On openjdk, version "1.8.0_151":
 
 # Tuning the system
 
-Each event is processed in a single thread, and usually few IO are necessary, so memory locality is more important that disk caching. On Linux, `vm.zone_reclaim_mode` should be set to 2
+Each event is processed in a single thread, and usually few IO are necessary, so memory locality is more important that disk caching. 
+On Linux, `vm.zone_reclaim_mode` should be set to 2
 
 # High performance SSL
 
-The google library [Conscrypt](https://github.com/google/conscrypt/) can be used to provide native code for TLS encryption. It's not
-provided, as it uses native code, and should be downloaded manually. Once done, one can add in the configuration file:
+The google library [Conscrypt](https://github.com/google/conscrypt/) can be used to provide native code for TLS encryption.
+It's not provided, as it uses native code, and should be downloaded manually. Once done, one can add in the configuration file:
 
 ```
 ssl.context: "TLSv1.2"

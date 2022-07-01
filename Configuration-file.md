@@ -86,6 +86,8 @@ An array is written as:
 
 Value can be of any allowed type.
 
+To avoid confusion with event variable, single element array can be written as `[value,]`
+
 #### Expression
 
 Expression are construct that are evaluated and return a value. The following operators are handled:
@@ -130,7 +132,7 @@ The special value `[@timestamp]` return the timestamp of the event.
 value is `[@context principal]` that contains the Java [Principal](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/security/Principal.html)
 used to  connect on authenticated receivers. Another one is `[@context remoteAddress address]` that contains the 
 [SocketAddress](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/net/SocketAddress.html) of the remote 
-end of the connexion ; `[@context remoteAddress address hostName()]` should not be used, at will do a synchronous name
+end of the connexion ; `[@context remoteAddress address hostName]` should not be used, at will do a synchronous name
 resolution that will hang the event.
 
 ## Pipe elements
@@ -302,7 +304,7 @@ The following properties can be used to control some Loghub components.
  * `jmx.proto`, the protocol to be used to listen on jmx, can be "rmi" or "jmxmp".
  * `jmx.port`, the listening port for jmx management.
  * `jmx.listen`, the jmx IP that jmx management bind to.
- * `log4j.configFile`, the path to a log4j2 configuration file.
+ * `log4j.configFile`, the path or the URL to a log4j2 configuration file.
  * `locale`, the default locale that will be used for output, any string that [Locale.forLanguageTag](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-) can take.
  * `timezone` the default timezone that will be used for output, any string that [TimeZone.getTimeZone](https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html#getTimeZone-java.lang.String-) can take.
  * `plugins`, a array of path or jar that will contains additional components.

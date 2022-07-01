@@ -6,7 +6,6 @@ Running loghub with the argument :
 
 Will just parse the configuration for syntax error and then stop.
 
-
 # Testing pattern
 
 Run loghub with the argument :
@@ -22,7 +21,7 @@ For example:
     <1>Jan 15 03:24:22 localhost sendmail[46758]: v0F2OMVc046757: to=me@example.com, delay=00:00:00, xdelay=00:00:00, mailer=esmtp, pri=31637, relay=mx.example.com. [169.254.1.1], dsn=2.0.0, stat=Sent (<201701150224.v0F2OM3E025099@host.example.com> [InternalId=177872597] Queued mail for delivery)
     __EOF__
 
-will outout on standard output:
+will output on standard output:
 
     {pid=46758, program=sendmail, logsource=localhost, message=v0F2OMVc046757: to=me@example.com, delay=00:00:00, xdelay=00:00:00, mailer=esmtp, pri=31637, relay=mx.example.com. [169.254.1.1], dsn=2.0.0, stat=Sent (<201701150224.v0F2OM3E025099@host.example.com> [InternalId=177872597] Queued mail for delivery), syslog_pri=1, timestamp=Jan 15 03:24:22}
 
@@ -64,5 +63,3 @@ One can launch:
 will output on standard output:
 
     [Jan 15 03:24:22 CET 2017]{pid=46758, program=sendmail, message=v0F2OMVc046757: to=me@example.com, delay=00:00:00, xdelay=00:00:00, mailer=esmtp, pri=31637, relay=mx.example.com. [169.254.1.1], dsn=2.0.0, stat=Sent (<201701150224.v0F2OM3E025099@host.example.com> [InternalId=177872597] Queued mail for delivery), type=ngsyslog, logsource=localhost, syslog_pri={severity=alert, facility=kernel}}
-
-

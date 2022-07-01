@@ -76,9 +76,12 @@ it’s easyer to write it as
 
 A processor that take a String field and transform it to any object that can take a String as a constructor.
 
+It’s to be using using the compact syntax:
+
 ### Clause
+
 ```
-(java.class.Name) [field path]
+(java.class.Name) [variable path]
 ```
 
 ## loghub.processors.Crlf
@@ -96,9 +99,11 @@ It’s a field processor.
 
 ## loghub.processors.DateParser
 
-Used to parse a date in a string and store the result as a `java.time.Instant` object. It uses [Axibas patterns](https://axibase.com/docs/atsd/shared/time-pattern.html#date-and-time-patterns) for parsing. If the destination field is `@timestamp`, the event's timestamp will be changed.
+Used to parse a date in a string and store the result as a `java.time.Instant` object. It uses [Axibas patterns](https://axibase.com/docs/atsd/shared/time-pattern.html#date-and-time-patterns) for parsing.
+If the destination field is `@timestamp`, the event's timestamp will be changed.
 
-It can also parse numerical value, using unix epoch as a reference. If the pattern is `seconds`, it can be an integer or floating number of seconds. If it’s `milliseconds`, it’s an integer number of milliseconds.
+It can also parse numerical value, using unix epoch as a reference. If the pattern is `seconds`, it can be an integer or
+floating number of seconds. If it’s `milliseconds`, it’s an integer number of milliseconds.
 
 It’s a field processor.
 
@@ -124,6 +129,7 @@ It's a field processor.
 Drop a single event.
 
 ### Clause
+
 ```
 drop
 ```
@@ -132,11 +138,17 @@ drop
 
 ## loghub.processors.Forker
 
+### Clause
+```
++$destinationpipe
+```
+
 ## loghub.processors.Forwarder
 
 ## loghub.processors.Geoip2
 
-It uses GeoIP2 API and database (`.mmdb`). The path to the database can be given in the global `geoip2data` property, so all the possible instances uses the same, or defined for each instance.
+It uses GeoIP2 API and database (`.mmdb`). The path to the database can be given in the global `geoip2data` property, so
+all the possible instances uses the same, or defined for each instance.
 
 It's a field processor.
 
@@ -147,7 +159,6 @@ It's a field processor.
  * `locale`, GeoIP2 databases contains many locale names, this indicates which one to use, default to "en".
  * `cacheSize`, the size of the cache used by the Maxmind library.
  * `refresh`, who often to refresh the loaded database ; defined using a duration patten, as define in ISO-8601 duration, as format PnDTnHnMn.nS.
-
 
 The `destination` attribute will define where a map will store the possible resolved values. Fully resolved, it will be filled with the following structure:
 
@@ -176,7 +187,7 @@ The `destination` attribute will define where a map will store the possible reso
             name:
         ...
 
-Custom build mmdb can also be used, content will be directly transform to events.
+Custom build mmdb can also be used, content will be directly added to the event.
 
 Some example of duration (copied from javadoc):
 ```
@@ -194,13 +205,15 @@ Some example of duration (copied from javadoc):
 
 Uses Grok to parse a field. It uses [Java Grok](https://github.com/thekrakken/java-grok)
 
-All pattern are found inside the `patterns` folder of the class path. So it can be stored under the `plugins` property of the configuration file.
+All pattern are found inside the `patterns` folder of the class path. So it can be stored under the `plugins` property of
+the configuration file.
 
 The destination can be a full LogHub path like `%{PATTERN:my.path}` or `%{PATTERN:.event.code}`
 
 Automatic typing can also used with the syntax: %{PATTERN:destination:type}. The separator can either be a `:` or a `;`.
 
 The following types are supported:
+
  * byte
  * boolean
  * short
@@ -220,9 +233,12 @@ expression like
           fields: ["remote_address", "host", "local_address"],
        }
 
-This will remove `.mydomain.com` from each fields `remote_address`, `host`, `local_address` only if it contains it and keep the hostname part.
+This will remove `.mydomain.com` from each fields `remote_address`, `host`, `local_address` only if it contains it and keep
+the hostname part.
 
-Patterns can be tested in command line. If run with the argument `-g` or `--grok`, it specifies the pattern folder. It then read stdin. The first line is the pattern to check (the `pattern` bean) and then each following lines is checked against it. If the parsing failed, the line is printed back prefixed with `** failing ** `. If succeeded, the found properties are printed.
+Patterns can be tested in command line. If run with the argument `-g` or `--grok`, it specifies the pattern folder. It then
+read stdin. The first line is the pattern to check (the `pattern` bean) and then each following lines is checked against it.
+If the parsing failed, the line is printed back prefixed with `** failing ** `. If succeeded, the found properties are printed.
 
 It's a field processor.
 
@@ -244,7 +260,7 @@ It's a field processor.
 
 ## loghub.processors.NameResolver
 
-Used to resolve names from a field. It uses JNDI for that. Results are cached using ehcache.
+Used to resolve names from a field. It uses JNDI for that.
 
 It's a field processor.
 
@@ -257,13 +273,14 @@ It's a field processor.
 
 ## loghub.processors.NettyNameResolver
 
-Used to resolve names from a field. It uses Netty asynchronous resolver. It allows waiting requests to don't hold a processor thread.
+Used to resolve names from a field. It uses Netty asynchronous resolver. It allows waiting requests to don’t hold a processor
+thread.
 
-It's a field processor.
+It’s a field processor.
 
 ### Attributes
 
- * `resolver`, the IP of a resolver, if not given, it uses the system's one,
+ * `resolver`, the IP of a resolver, if not given, it uses the system’s one,
  * `timeout`, the time out of queries in seconds.
  * `cacheSize`, the entry cache size.
  * `poller`, the Netty poller to use.
@@ -275,11 +292,15 @@ It's a field processor.
 
 CEF (Common Event Format) is a syslog-like message format defined by ArcSight, current version is [25](https://community.microfocus.com/t5/ArcSight-Connectors/ArcSight-Common-Event-Format-CEF-Implementation-Standard/ta-p/1645557)
 
-At this message is quite strange, parsing it using a regex is not really possible, and a dedicated parser is provided. This parse only resolve the message part. So from a message being:
+At this message is quite strange, parsing it using a regex is not really possible, and a dedicated parser is provided.
+This parse only resolve the message part. So from a message being:
 
     Sep 19 08:26:10 host CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232
 
-it will be used to resolve the message `CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232`, so any transport or source format can be used, it just needs to be cleaned. The standard header will be resolved in the field `cef_fields`, and the extensions in `cef_extensions`. This parser doesn't try to be smart and resolve values type, it must be explicitly handled.
+it will be used to resolve the message `CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232`, 
+so any transport or source format can be used, it just needs to be cleaned. The standard header will be resolved in the 
+field `cef_fields`, and the extensions in `cef_extensions`. This parser doesn't try to be smart and resolve values type,
+it must be explicitly handled.
 
 A standard usage, that implements [Elastic Common Schema](https://www.elastic.co/guide/en/ecs/current/index.html) could be:
 
@@ -343,8 +364,8 @@ It's a field processor.
 
 ## loghub.processors.ScanBinary
 
-This processor parse a string or a number as a bits field. It can manage single bit (flag) bits field or split it as sub value with variable length
-sub fields.
+This processor parse a string or a number as a bits field. It can manage single bit (flag) bits field or split it as sub
+value with variable length sub fields.
 
 It's a field processor.
 
@@ -362,7 +383,9 @@ For example, for the following configuration:
         destination: "errors"
     }
 
-If given an event that contains the field `"field": 13`, it will put `["PF_PROT", "PF_USER", "PF_RSVD"]` in `errors` because 13 resolve to 0x1101. Each bit is matched to the associated entry in the array, the first bit maps to first entry in the array and so one. Only bits set to 1 will keep the name.
+If given an event that contains the field `"field": 13`, it will put `["PF_PROT", "PF_USER", "PF_RSVD"]` in `errors` because
+13 resolve to 0x1101. Each bit is matched to the associated entry in the array, the first bit maps to first entry in the
+array and so on. Only bits set to 1 will keep the name.
 If the attribute asMap is set to `true`, the processor will return a map of `{"PF_PROT": 1, "PF_WRITE": 0, "PF_USER": 1, "PF_RSVD": 1, "PF_INSTR": 0}`
 
 ## loghub.processors.Script
@@ -371,7 +394,7 @@ If the attribute asMap is set to `true`, the processor will return a map of `{"P
 
 ## loghub.processors.SyslogPriority
 
-It's used to resolve a integer as a syslog priority field.
+It's used to resolve an integer as a syslog priority field.
 
 It's a field processor.
 
@@ -383,7 +406,7 @@ It's a field processor.
 
 ## loghub.processors.Test
 
-Used to write tests and dependending of the value, it can process a true or false clause.
+Used to write tests and dependent of the value, it can process a true or false clause.
 
 ### Clause
 
@@ -395,7 +418,7 @@ test ? trueClause: falseClause
 
 Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-parser/uap-java) library and yaml files extracted from [ua-parser/uap-core](https://github.com/ua-parser/uap-core). It look for the file `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached.
 
-It's a field processor.
+It’s a field processor.
 
 ### Attributes
 
@@ -403,10 +426,12 @@ It's a field processor.
 
 ## loghub.processors.VarExtractor
 
-It iterate other a field using a pattern to extract a set of name/value. The pattern is a common java regex that must define two named capturing group `name` and `value`. After the parsing, the content not matched is put back in the original field. If nothing left, that field is destroyed.
+It iterates other a field using a pattern to extract a set of name/value. The pattern is a common java regex that must define
+two named capturing group `name` and `value`. After the parsing, the content not matched is put back in the original field.
+If nothing left, that field is destroyed.
 
 It's a field processor.
 
 ### Attributes
 
- * `parser`, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?`that should match common case.
+ * `parser`, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?` that should match common case.
