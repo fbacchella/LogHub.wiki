@@ -26,7 +26,7 @@ integer, `1.0` is as a double, `true` or `false` are boolean values.
 
     pipeline[apache] { loghub.processors.Geoip { datfilepath:"/user/local/share/GeoIP/GeoIP.dat", locationfield:"location", threads:4 } } | $main
     pipeline[main] {
-        loghub.processors.Log4Extract { 
+        loghub.processors.Log4JExtract { 
             if: [objectClass]=="org.apache.log4j.spi.LoggingEvent"
             source: "message",
             success: { [objectClass]- | [log4] = true },

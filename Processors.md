@@ -250,7 +250,7 @@ It's a field processor.
 
 ## loghub.processors.Log
 
-## loghub.processors.Log4Extract
+## loghub.processors.Log4JExtract
 
 ## loghub.processors.Mapper
 
