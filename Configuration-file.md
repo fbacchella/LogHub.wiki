@@ -313,6 +313,16 @@ The following properties can be used to control some Loghub components.
  * `plugins`, a array of path or jar that will contains additional components.
  * `queueDepth`
  * `queueWeight
+ * `ssl.ephemeralDHKeySize`, default to 2048.
+ * `ssl.rejectClientInitiatedRenegotiation`, default to true.
+ * `ssl.context`, default to TLSv1.2.
+ * `ssl.issuers`, the accepted issuers for client certificates.
+ * `ssl.providername`
+ * `ssl.providerclass`
+ * `ssl.keymanageralgorithm`
+ * `ssl.trustmanageralgorithm`
+ * `ssl.securerandom`
+ * `ssl.trusts`
  * `timezone` the default timezone that will be used for output, any string that [TimeZone.getTimeZone]
 (https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html#getTimeZone-java.lang.String-) can take.
  * `zmq.keystore`
