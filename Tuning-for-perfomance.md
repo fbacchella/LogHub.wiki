@@ -35,6 +35,7 @@ plugins: [
 
 But when talking to a TLS 1.3 server, it needs its own TrustManager, with the non default algorithm PKIX.
 Otherwise, it fails with the message `java.security.cert.CertificateException: Unknown authType: GENERIC`.
+The bug status is found at [Conscrypt's SSLContext fails when given a SunJSSE TrustManager.](https://github.com/google/conscrypt/issues/1033)
 
 So the configuration become:
 ```
