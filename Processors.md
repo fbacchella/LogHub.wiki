@@ -109,7 +109,7 @@ It’s a field processor.
 
 ### Attributes
 
-* `timeZone`, ensure the time zone of parsed value, if it can't be deduced from the string.
+* `timezone`, ensure the time zone of parsed value, if it can't be deduced from the string.
 * `locale`, use this locale for parsing, default to en.
 * `patterns`, an array of patterns to try until one matches. If not given, default to the named patterns in `java.time.format.DateTimeFormatter`.
 * `pattern`, a single pattern to use for parsing.
