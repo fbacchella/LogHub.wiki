@@ -102,9 +102,9 @@ It can be used using the compact syntax:
 
 If used as a explicit processor, some fields can be used:
 
-`className`, the expected type to use, default to `java.lang.String`.
-`charset`, the charset to use if a byte array is to be converted to a String, default to UTF-8.
-`byteOrder`, the byte array order, from `BIG_ENDIAN`, `LITTLE_ENDIAN ; default to native order.
+ * `className`, the expected type to use, default to `java.lang.String`.
+ * `charset`, the charset to use if a byte array is to be converted to a String, default to UTF-8.
+ * `byteOrder`, the byte array order, from `BIG_ENDIAN`, `LITTLE_ENDIAN ; default to native order.
 
 ## loghub.processors.Crlf
 
