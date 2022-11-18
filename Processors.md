@@ -76,13 +76,35 @@ it’s easyer to write it as
 
 A processor that take a String field and transform it to any object that can take a String as a constructor.
 
-It’s to be using using the compact syntax:
+It can also be used to parse IP address given a byte array or a String to a `java.net.InetAddress`.
+
+It can also parse byte array to the following types:
+
+ * `java.lang.Character`
+ * `java.lang.Byte`
+ * `java.lang.Short`
+ * `java.lang.Integer`
+ * `java.lang.Long`
+ * `java.lang.Float`
+ * `java.lang.Double`
+
+It’s a field processor.
 
 ### Clause
+
+It can be used using the compact syntax:
 
 ```
 (java.class.Name) [variable path]
 ```
+
+### Attributes
+
+If used as a explicit processor, some fields can be used:
+
+`className`, the expected type to use, default to `java.lang.String`.
+`charset`, the charset to use if a byte array is to be converted to a String, default to UTF-8.
+`byteOrder`, the byte array order, from `BIG_ENDIAN`, `LITTLE_ENDIAN ; default to native order.
 
 ## loghub.processors.Crlf
 
