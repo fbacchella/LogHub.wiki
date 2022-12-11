@@ -9,7 +9,8 @@ They are defined using the syntax:
         ...
     }
 
-Many of them needs to operate on a specific field. For those kinds of field processors, there is a few shortcuts that allow easier management.
+## Fields processor
+Many of the processors transform a single field and return a value. For those kinds of field processors, there is a few shortcuts that allow easier management.
 
 The first use case is simply the declaration:
 
@@ -18,7 +19,7 @@ The first use case is simply the declaration:
         ...
     }
 
-But also, many fields can be given using an array. It this case, glob are used. For more details, see [Pattern Matching Notation](http://pubs.opengroup.org/onlinepubs/009695399/utilities/xcu_chap02.html#tag_02_13_01). For each field repeated, a instance of the processor is created.
+But also, many fields can be given using an array. It this case, glob are used. For more details, see [Pattern Matching Notation](http://pubs.opengroup.org/onlinepubs/009695399/utilities/xcu_chap02.html#tag_02_13_01). For each field repeated, a processing step is added, using the same processor instance.
 
 For example:
 
@@ -42,6 +43,27 @@ For example:
 This processor will works on the fields `message` and `query.param`.
 
 The result will be stored in the same field by default. If someone wants a copy instead it can use the bean `destination`. A pattern can be used that will be have access to the `field` variable.
+
+Some fields processor generator a new hash of values. For example, the processor [loghub.processors.SyslogPriority](#loghubprocessorssyslogpriority) transform a single numerical value to a hash of serverity and facility. The default option is to transform the field and replace it with the hash. But if attribute `inPlace` is set to true, it will keep the field and and the hash items to the event.
+
+For example the configuration:
+
+    loghub.processors.SyslogPriority {
+         field: [syslog_pri],
+         resolve: false,
+     }
+
+while transform the event containing the value `{syslog_pri: 38}` to `{syslog_pri: {severity: 6, facility: 4}}`
+
+The configuration 
+
+    loghub.processors.SyslogPriority {
+         field: [syslog_pri],
+         resolve: false,
+         inPlace: true,
+     }
+
+The event will be transformed to `{syslog_pri: 38, severity: 6, facility: 4}`
 
 ## Conditions
 
@@ -420,11 +442,32 @@ It's used to resolve an integer as a syslog priority field.
 
 It's a field processor.
 
+The storing fields used depends on the value of the fields `ecs`, `resolve` and `inPlace`.
+
+The default configuration output two attributes `[facility]` and `[severity]` that contains the decoded priority as string value, or numerical value if `resolve` is set to false.
+
+If `ecs` is set to true. The priority is decoded and put in specific attributes, the field `resolve` is ignored.
+
+ * `[. log syslog severity name]` for the severity name ;
+ * `[. log syslog severity code]` for the severity numerical value ;
+ * `[. log syslog facility name]` for the facility name ;
+ * `[. log syslog facility code]` for the facility numerical value.
+
+If both `ecs` and `inPlace` are set to true, the following fields are added to the current event:
+
+ * `[severity name]` for the severity name ;
+ * `[severity code]` for the severity numerical value ;
+ * `[facility name]` for the facility name ;
+ * `[facility code]` for the facility numerical value.
+
+
 ### Attributes
 
+ * `ecs`, use the [Elastic common schema](https://www.elastic.co/guide/en/ecs/current/ecs-log.html) field to store the resulting fields.
  * `resolve`, does facility and severity numbers are resolver to string, default to true.
  * `facilities`, an ordered array of string to uses for facilites values, default to [ "kernel", "user-level" "mail", "daemon", "security/authorization", "syslogd", "line printer", "network news", "uucp", "clock", "security/authorization", "ftp", "ntp", "log audit", "log alert", "clock", "local0", "local1", "local2", "local3", "local4", "local5", "local6", "local7" ]
  * `severities`, an ordered array of string to uses for severities values, default to [ "emergency", "alert", "critical", "error", "warning", "notice", "informational", "debug"]
+ * `inPlace`, if set to `true, store the result in the event, not the original field
 
 ## loghub.processors.Test
 
@@ -436,6 +479,26 @@ Used to write tests and dependent of the value, it can process a true or false c
 test ? trueClause: falseClause
 ```
 
+## loghub.processors.UrlParser
+
+Parse a field as an URL and extract the different parts. The following fields can be generated if they are resolved:
+
+ * `scheme`;
+ * `user`;
+ * `password`;
+ * `domain`;
+ * `port`;
+ * `path`;
+ * `query`;
+ * `fragment`;
+
+It’s a field processor.
+
+### Attributes
+
+ * `reference`, if the field is not absolute, it will be resolved again the given URL.
+ * `inPlace`, if set to `true, store the result in the event, not the original field
+
 ## loghub.processors.UserAgent
 
 Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-parser/uap-java) library and yaml files extracted from [ua-parser/uap-core](https://github.com/ua-parser/uap-core). It look for the file `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached.
@@ -445,6 +508,7 @@ It’s a field processor.
 ### Attributes
 
  * `cacheSize`, the cache size to use.
+ * `inPlace`, if set to `true, store the result in the event, not the original field
 
 ## loghub.processors.VarExtractor
 
