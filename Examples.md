@@ -43,7 +43,7 @@ pipeline[syslog] {
 ```
 # Processing Apache logs
 
-This pattern uses a binary logger for apache, [mod_log_net](https://github.com/fbacchella/mod_log_net) than encode request informations in a msgpack’ed UDP message.
+This pattern uses a binary logger for apache, [mod_log_net](https://github.com/fbacchella/mod_log_net) than encode request information in a msgpack’ed UDP message.
 
 It can be configured with
 ```
@@ -183,7 +183,7 @@ For example, given the following syslog message:
 
     DHCPREQUEST for 169.254.1.1 from 92:18:02:71:49:f8 (hostname) via bond0
 
-It will add to the event the following informations:
+It will add to the event the following information:
 
 ```
 {
@@ -221,7 +221,7 @@ For example, given the following syslog message:
 
     nrpe : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/sbin/reboot
 
-It will add to the event the following informations:
+It will add to the event the following information:
 
 ```
 {
@@ -252,7 +252,7 @@ pipeline[main] {
 }
 ```
 
-The processor will split a Netflow/IPFIX message in set of event, one for the global head informations, and one for each record. They are linked using a uniq UUID for each message received.
+The processor will split a Netflow/IPFIX message in set of event, one for the global head information, and one for each record. They are linked using a unique UUID for each message received.
 
 The receiver will generate events like:
 ```
@@ -506,4 +506,3 @@ This will generate such kinds of loghub events:
     }
 }
 ```
-

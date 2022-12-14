@@ -12,9 +12,9 @@ attributes:
 * `separator`, the character used as field separator.
 * `lineSeparator`, the string used to separate records
 * `nullValue`, how to encode a null values.
-* `dateFormat`, if date valure are found, how to encode them.
+* `dateFormat`, if date value are found, how to encode them.
 * `zoneId`, the time zone used to format date if not provided.
-* `locale`, locale used to formate date.
+* `locale`, locale used to format date.
 * `charset`, the charset used to transform the CSV lines to bytes.
 
 ## loghub.encoders.EvalExpression

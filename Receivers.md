@@ -37,7 +37,7 @@ It's used to receive events from [Elastic's Beats](https://www.elastic.co/produc
 
 Journal is an improved logging system used by systemd. It can handle specific log events, syslog events and process kernel messages.
 
-They can be sent to a remote server using systemd-journal-upload.service. Lohgub can be configured to receive such events with the following setup:
+They can be sent to a remote server using systemd-journal-upload.service. LogHub can be configured to receive such events with the following setup:
 
 ```
 /***********************
@@ -136,7 +136,7 @@ kern.emerg,daemon.emerg                               :omusrmsg:*
 ## loghub.receivers.Kafka
 
 A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
-If headers are present, the are injected in an `headers` attribute.
+If headers are present, they are injected in an `headers` attribute.
 
 ###Attributes
 

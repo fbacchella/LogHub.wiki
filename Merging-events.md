@@ -14,15 +14,15 @@ Some source can generate many events that needs to be correlated. Loghub can ide
 
 Metadata fields are not merged.
 
-The field `if` define a groovy expression, if it return true, a merge will be tried. If missing, all events passing to that step will be merged.
+The field `if` define a groovy expression, if it returns true, a merge will be tried. If missing, all events passing to that step will be merged.
 
 The field `index` define how to identify correlated index. It's a string formatted using [Extended pattern](https://github.com/fbacchella/LogHub/wiki/Extended-pattern).
 
 The field `expiration` define the windows of time for merging events, in seconds.
 
-The field `forward` define if events that matches the index are also forwarded, it default to false.
+The field `forward` define if events that matches the index are also forwarded, it defaults to false.
 
-If non-null expression doFire will be tested against the constructed event. If it evaluate to true, the merged event will be sent to the pipeline `onFire`.
+If non-null expression doFire will be tested against the constructed event. If it evaluates to true, the merged event will be sent to the pipeline `onFire`.
 
 The pipeline `onExpiration` if present is executed if the timeout is reached.
 
@@ -40,7 +40,7 @@ The values possible for default and seeds attributes:
 * `0.0` values will be added together as double
 * `1.0` values will be multiplied as double
 * `[]` values will be added in a list
-* `{}` values that are maps will be merged in a unique map; in case of multiple occurence of a key, they will be merged in a list
+* `{}` values that are maps will be merged in a unique map; in case of multiple occurrence of a key, they will be merged in a list
 * "anystring" values will be merged as a string using the given string as a separator ; it can be empty
 
 For example, sendmail generate many lines of line for each message like:

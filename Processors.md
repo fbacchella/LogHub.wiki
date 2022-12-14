@@ -40,7 +40,7 @@ For example:
         ...
     }
 
-This processor will works on the fields `message` and `query.param`.
+This processor will work on the fields `message` and `query.param`.
 
 The result will be stored in the same field by default. If someone wants a copy instead it can use the bean `destination`. A pattern can be used that will be have access to the `field` variable.
 
@@ -114,7 +114,7 @@ It’s a field processor.
 
 ### Clause
 
-It can be used using the compact syntax:
+It can be used with the compact syntax:
 
 ```
 (java.class.Name) [variable path]
@@ -199,7 +199,7 @@ It's a field processor.
 ### Attributes
 
  * `geoipdb`, the path to the GeoIP db. Default to the value of the global property `geoip2data`. Or it will search for `GeoLite2-City.mmd` in the class path. It can be loaded any valid URL, using for example `file`or `https` schema.
- * `types`, an array of value to extract from the database, can take the values country, registredcountry, representedcountry, city, location, continent, postal and subdivision.
+ * `types`, an array of value to extract from the database, can take the values `country`, `registredcountry`, `representedcountry`, city, location, continent, postal and subdivision.
  * `locale`, GeoIP2 databases contains many locale names, this indicates which one to use, default to "en".
  * `cacheSize`, the size of the cache used by the Maxmind library.
  * `refresh`, who often to refresh the loaded database ; defined using a duration patten, as define in ISO-8601 duration, as format PnDTnHnMn.nS.
@@ -277,7 +277,7 @@ expression like
           fields: ["remote_address", "host", "local_address"],
        }
 
-This will remove `.mydomain.com` from each fields `remote_address`, `host`, `local_address` only if it contains it and keep
+This will remove `.mydomain.com` from each field `remote_address`, `host`, `local_address` only if it contains it and keep
 the hostname part.
 
 Patterns can be tested in command line. If run with the argument `-g` or `--grok`, it specifies the pattern folder. It then
@@ -409,15 +409,15 @@ It's a field processor.
 ## loghub.processors.ScanBinary
 
 This processor parse a string or a number as a bits field. It can manage single bit (flag) bits field or split it as sub
-value with variable length sub fields.
+value with variable length subfields.
 
 It's a field processor.
 
 ### Attributes
 
  * `bitsNames`, an array of string, that give the name of individual bits. It's mandatory.
- * `fieldsLength`, an array of integer ; if given, the input value is splited as subfield of the given length.
- * `asMap`, a boolean ; a flags bit field can either be returned as a array of set bits or a map of all flags with there value.
+ * `fieldsLength`, an array of integer ; if given, the input value is split as subfield of the given length.
+ * `asMap`, a boolean ; a flags bit field can either be returned as an array of set bits or a map of all flags with there value.
  
 For example, for the following configuration:
 

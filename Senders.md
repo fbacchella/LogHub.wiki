@@ -28,7 +28,7 @@ It can batch.
     * MIGRATING means the old `_type` is still used, but the parameter `include_type_name=true` is added when needed.
     * DEPRECATED means that no `_type` is used, in template handling or bulk send. So both `type` and `typeX` settings will be ignored.
  * `ilm`, activate the index lifecycle management (ILM) feature; if true, index existence will be checked, and it’s missing, 
-   a new index with the name `indexname-000001` will be created, and a an alias to `indexname` will be added.
+   a new index with the name `indexname-000001` will be created, and an alias to `indexname` will be added.
 
 It neither `type` or `typeX` is defined, the type of document default to `_doc`, unless of course if `typeHandling` is defined to `DEPRECATED`, in which case it's ignored.
 

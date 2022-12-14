@@ -62,4 +62,4 @@ If the field indicator (being a variable or a index) is missing or is the symbol
 
 They are compiled, so they are much faster than usual printf formatting and can be used in tight loop very efficiently.
 
-The implementation don't use other components of LogHub so it can be used alone. It can be find at https://github.com/fbacchella/LogHub/blob/master/src/main/java/loghub/VarFormatter.java.
+The implementation don't use other components of LogHub, so it can be used alone. It can be found at https://github.com/fbacchella/LogHub/blob/master/src/main/java/loghub/VarFormatter.java.

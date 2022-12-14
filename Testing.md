@@ -1,6 +1,6 @@
 # Testing configuration
 
-Running loghub with the argument :
+Running LogHub with the argument :
 
     java -jar .../loghub.jar --test|-t --config|-c  .../loghub.conf
 
@@ -8,7 +8,7 @@ Will just parse the configuration for syntax error and then stop.
 
 # Testing pattern
 
-Run loghub with the argument :
+Run LogHub with the argument :
 
     java -jar .../loghub.jar --grok|-g $PATTERNDIR
 
@@ -27,7 +27,7 @@ will output on standard output:
 
 # Testing events
 
-Run loghub with the argument :
+Run LogHub with the argument :
 
     java -jar .../loghub.jar --pipeline|-p $PIPELINENAME --config|-c .../loghub.conf
 

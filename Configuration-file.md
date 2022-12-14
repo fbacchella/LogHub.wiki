@@ -1,7 +1,7 @@
 #
 
 For configuration, Loghub uses a [DSL](https://en.wikipedia.org/wiki/Domain-specific_language "Domain specific langage")
-generated using [antlr](http://www.antlr.org "ANother Tool for Language Recognition"). It's syntax is a custom mix of 
+generated using [antlr](http://www.antlr.org "ANother Tool for Language Recognition"). Its syntax is a custom mix of 
 logstash configuration files, java and a small taste of groovy. The exact grammar can be found at https://github.com/fbacchella/LogHub/blob/master/src/main/antlr4/loghub/Route.g4.
 
 The configuration components are strongly typed, so string must be wrapped with a `"..."`, a lone `1` will be seen as an 
@@ -160,7 +160,7 @@ If the destination field is `@timestamp`, it will be stored in the event timesta
 
 ### Tests
 
-A [Pipeline](#pipeline) can contains some test that are written as
+A [Pipeline](#pipeline) can contain some test that are written as
 
      expression ? then : else
 
@@ -178,7 +178,7 @@ The event will go through it and will be sent back after being processed.
 
 ### A named pipeline
 
-Another pipeline can be used by referring to it's name. It a case of sub pipeline. It's written as
+Another pipeline can be used by referring to its name. It a case of sub pipeline. It's written as
 
     $pipename
 
@@ -204,7 +204,7 @@ For both `+` and `>`, if the destination is the single step, just prefix the des
 
 ### Processors
 
-Process are object derivated from `loghub.Processor` class. They take an inputs as an elements and process them. They can
+Process are object derivative from `loghub.Processor` class. They take an inputs as an elements and process them. They can
 drop it, transform it or take any kind of action.
 
 ### Commands
@@ -242,7 +242,7 @@ The syntax is
     log ("message expression", LEVEL)
 
 The message expression is a groovy expression that is given the variable `event` that contains the current event. `LEVEL`
-is a log4j2 level. The message will be send to the logger called `loghub.eventlogger.<pipelinename>`.
+is a log4j2 level. The message will be sent to the logger called `loghub.eventlogger.<pipelinename>`.
 
 #### Merge
 
@@ -301,7 +301,7 @@ The following properties can be used to control some Loghub components.
  * `http.port`, the listening port for the internal http dashboard, default to -1 (inactive).
  * `maxSteps`, the maximum number of processing step an event can go through before being dropped.
  * `numWorkers`, the number of processing threads.
- * `includes`, a array or a string that gives folder where additional configuration files are given ; a glob like `path/*.conf` can be given
+ * `includes`, an array or a string that gives folder where additional configuration files are given ; a glob like `path/*.conf` can be given
  * `jmx.proto`, the protocol to be used to listen on jmx, can be "rmi" or "jmxmp".
  * `jmx.port`, the listening port for jmx management.
  * `jmx.listen`, the jmx IP that jmx management bind to.
@@ -310,7 +310,7 @@ The following properties can be used to control some Loghub components.
  * `locale`, the default locale that will be used for output, any string that [Locale.forLanguageTag](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-) can take.
  * `log4j.configFile`, the path or the URL to a log4j2 configuration file.
  * `log4j.defaultlevel`
- * `plugins`, a array of path or jar that will contains additional components.
+ * `plugins`, an array of path or jar that will contain additional components.
  * `queueDepth`
  * `queueWeight
  * `ssl.ephemeralDHKeySize`, default to 2048.
