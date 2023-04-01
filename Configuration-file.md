@@ -105,6 +105,8 @@ Expression are construct that are evaluated and return a value. The following op
  * `trim`, `capitalize`, `uncapitalize`,`isBlank`,`normalize` are String functions
  * `now` return the current time as an [Instant](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Instant.html)
  * `isEmpty` as a generic function.
+ * `set(expressionsList)`, return the given expressions as a set.
+ * `list(expressionsList)`, return the given expressions as a list.
 
 Usually the operators or functions are _fail-safe_. If they can’t be applied, they do nothing.
 
