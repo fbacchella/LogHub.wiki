@@ -100,7 +100,7 @@ Expression are construct that are evaluated and return a value. The following op
  * `**`, `*`, `/`, `*`, `+`, `-`, `<<`, `>>`, `>>>`, `<=>` as numerical binary operators
  * `.&`, `.^` `.|` as numerical binary operators, that acts like the more common numerical `&` (and), `^` (xor), `|` (or)
  * `<`, `<=`, `>`, `>=`, `in`, `!in`, `instanceof`, `!instanceof`, `==`, `!=`, `===`, `!==`, `&&`, `||` as logical binary operator
- * `(` `)` to group an expression
+ * `(` `)` to group an expression for priority.
  * `[x]` as postfix unary operators that return the x-th element of an array
  * `trim`, `capitalize`, `uncapitalize`,`isBlank`,`normalize` are String functions
  * `now` return the current time as an [Instant](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Instant.html)
