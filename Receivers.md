@@ -170,7 +170,7 @@ Handle a continuous stream of events using a line fine as a separator.
 
 ## loghub.receivers.Udp
 
-###Attributes
+### Attributes
 
  * `bufferSize`
  * `poller`, Netty's poller. It can take the value `NIO`, `EPOLL`, `OIO`, `KPOLL` or `EPOLL`.
@@ -180,9 +180,15 @@ Handle a continuous stream of events using a line fine as a separator.
 
 ## loghub.receivers.ZMQ
 
-###Attributes
+### Attributes
 
+
+ * `type`, a ZMQ socket type.
  * `hwm`
- * `listen`
- * `method`
- * `type`
+ * `listen`, a ZMQ URL.
+ * `method`, can be `BIND` or `CONNECT`.
+ * `serverKey`
+ * `security`, can be `NULL`, `PLAIN`, `CURVE`.
+ * `topic`, a ZMQ topic if type is `PUB`
+ * `zapHandler`, can be `ALLOW`, `DENY`, `STRICT`, `METADATA`.
+
