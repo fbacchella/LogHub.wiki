@@ -118,7 +118,7 @@ cron.*                                                /var/log/cron
 kern.emerg,daemon.emerg                               :omusrmsg:*
 ```
 
-###Attributes
+### Attributes
 
  * `port`
  * `host`
@@ -138,7 +138,7 @@ kern.emerg,daemon.emerg                               :omusrmsg:*
 A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
 If headers are present, they are injected in an `headers` attribute.
 
-###Attributes
+### Attributes
 
  * `brokers`, an array of `hostname(:port)` ; port is optional.
  * `port`, the default port to connect, default to 9092.
@@ -148,7 +148,7 @@ If headers are present, they are injected in an `headers` attribute.
 
 ## loghub.receivers.SnmpTrap
 
-###Attributes
+### Attributes
 
  * `port`
  * `host`
@@ -157,7 +157,7 @@ If headers are present, they are injected in an `headers` attribute.
 
 Handle a continuous stream of events using a line fine as a separator.
 
-###Attributes
+### Attributes
 
  * `charset`
  * `field`
@@ -181,7 +181,6 @@ Handle a continuous stream of events using a line fine as a separator.
 ## loghub.receivers.ZMQ
 
 ### Attributes
-
 
  * `type`, a ZMQ socket type.
  * `hwm`
