@@ -6,11 +6,15 @@ Many output can batch events for improved performance. A batching output will us
  * `workers`, the number of concurrent batches can be flushed at the same time
  * `flushInterval`, how often to flush a batch, even if not full.
 
+## Encoding
+
+Some senders do there own encoding, the other needs an explicited encoder, whose setup is provided in the `encoder` attribute.
+
 # Outputs list
 
 ## loghub.senders.ElasticSearch
 
-It can batch.
+It can batch and does not needs an encoder.
 
  * `timeout`
  * `protocol`, http or https.
@@ -45,6 +49,8 @@ until a batch is totally committed to disk.
 
 ## loghub.senders.Nsca
 
+It does not need an encoder.
+
 ## loghub.senders.Null
 
 ## loghub.senders.Stdout
@@ -62,3 +68,14 @@ It can batch. When batching, each batch will use a dedicated socket, to the same
 ## loghub.senders.ZMQ
 
 It can batch.
+
+### Attributes
+
+ * `type`, a ZMQ socket type.
+ * `hwm`
+ * `destination`, a ZMQ URL.
+ * `method`, can be `BIND` or `CONNECT`.
+ * `serverKey`
+ * `security`, can be `NULL`, `PLAIN`, `CURVE`.
+ * `zapHandler`, can be `ALLOW`, `DENY`, `STRICT`, `METADATA`.
+
