@@ -508,7 +508,7 @@ It’s a field processor.
 ### Attributes
 
  * `cacheSize`, the cache size to use.
- * `inPlace`, if set to `true, store the result in the event, not the original field
+ * `inPlace`, if set to `true`, store the result in the event, not the original field
 
 ## loghub.processors.VarExtractor
 
