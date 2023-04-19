@@ -481,22 +481,25 @@ test ? trueClause: falseClause
 
 ## loghub.processors.UrlParser
 
-Parse a field as an URL and extract the different parts. The following fields can be generated if they are resolved:
+Parse a field as an URI and extract the different parts. The following fields can be generated if they are resolved:
 
  * `scheme`;
- * `user`;
+ * `user_info`;
+ * `username`;
  * `password`;
  * `domain`;
  * `port`;
  * `path`;
+ * `extension`;
  * `query`;
  * `fragment`;
+ * `specific`, for opaque URI;
 
 It’s a field processor.
 
 ### Attributes
 
- * `reference`, if the field is not absolute, it will be resolved again the given URL.
+ * `reference`, if the URI is not absolute, it will be resolved again the given URI.
  * `inPlace`, if set to `true, store the result in the event, not the original field
 
 ## loghub.processors.UserAgent

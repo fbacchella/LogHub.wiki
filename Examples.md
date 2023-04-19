@@ -434,7 +434,7 @@ pipeline[haproxy] {
 }
 ```
 
-You should also some mapping in syslog's indices. It's formatting as a yaml format, more readable that json.
+You should also define some mapping in syslog's indices. It's formatting as a yaml format, more readable that json.
 
 ```
       haproxy:
@@ -457,6 +457,7 @@ You should also some mapping in syslog's indices. It's formatting as a yaml form
 ```
 
 This will generate such kinds of loghub events:
+
 ```
 {
     "pid": 11324,

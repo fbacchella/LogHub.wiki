@@ -16,7 +16,7 @@ Metadata fields are not merged.
 
 The field `if` define a groovy expression, if it returns true, a merge will be tried. If missing, all events passing to that step will be merged.
 
-The field `index` define how to identify correlated index. It's a string formatted using [Extended pattern](https://github.com/fbacchella/LogHub/wiki/Extended-pattern).
+The field `index` define how to identify correlated index. It's a string formatted using [Extended pattern](Extended-pattern).
 
 The field `expiration` define the windows of time for merging events, in seconds.
 
