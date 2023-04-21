@@ -292,6 +292,16 @@ It's a field processor.
 
 ## loghub.processors.Groovy
 
+## loghub.processors.Hierarchical
+
+Transform a set of attributes written as flat values into a hiearchical struct. For example, it will tranform `{"a.b": 1}`
+to `{"a": {"b":1}}`.
+
+### Attributes
+
+ * `destination`: a path where to store the extracted variables, default to current level.
+ * `fields`: an array of glob to filter the fields to extract.
+
 ## loghub.processors.Log
 
 ## loghub.processors.Log4JExtract
