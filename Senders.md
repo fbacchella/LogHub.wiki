@@ -8,19 +8,19 @@ Many output can batch events for improved performance. A batching output will us
 
 ## Encoding
 
-Some senders do there own encoding, the other needs an explicited encoder, whose setup is provided in the `encoder` attribute.
+Some senders do their own encoding, the other needs an explicit encoder, whose setup is provided in the `encoder` attribute.
 
 # Outputs list
 
 ## loghub.senders.ElasticSearch
 
-It can batch and does not needs an encoder.
+It can batch and does not need an encoder.
 
  * `timeout`
  * `protocol`, http or https.
  * `destinations`, an array of Elastic servers.
  * `index`, an expression for the index name
- * `dateformat`, a date format p`ttern, that can be used to generate index name; used only if index expression is not defined.
+ * `dateformat`, a date format pattern, that can be used to generate index name; used only if index expression is not defined.
  * `type`, an expression for the `_type` value
  * `templatePath`
  * `templateName`
@@ -78,4 +78,3 @@ It can batch.
  * `serverKey`
  * `security`, can be `NULL`, `PLAIN`, `CURVE`.
  * `zapHandler`, can be `ALLOW`, `DENY`, `STRICT`, `METADATA`.
-

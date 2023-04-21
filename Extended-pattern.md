@@ -55,7 +55,7 @@ It can also format list of arguments, then `variable` will be a position in the 
 
     ${#1%s}
 
-If the field indicator (being a variable or a index) is missing or is the symbol '`.`', it formats the whole arguments, what ever it's type is:
+If the field indicator (being a variable or an index) is missing or is the symbol '`.`', it formats the whole arguments, what ever it's type is:
 
     ${.%s}
     ${%s}

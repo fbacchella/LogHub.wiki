@@ -1,4 +1,4 @@
-# Tunning the JVM
+# Tuning the JVM
 
 * `-XX:+UseStringDeduplication`, useful for Grok, other objects (events) might not live long enough to be useful. Check with `-XX:+PrintStringDeduplicationStatistics`, needs `-XX:+UseG1GC` and gc logging.
 * `-XX:+UseTransparentHugePages`, see [JVM Anatomy Park #2: Transparent Huge Pages](https://shipilev.net/jvm-anatomy-park/2-transparent-huge-pages/)
@@ -9,10 +9,10 @@
 
 On openjdk, version "1.8.0_151":
 
-|   | -AggressiveOpts  | +AggressiveOpts  |
-|---|---|---|
-| AutoBoxCacheMax | 128  | 20000  | 
-| BiasedLockingStartupDelay  | 4000  | 500  | 
+|                           | -AggressiveOpts | +AggressiveOpts |
+|---------------------------|-----------------|-----------------|
+| AutoBoxCacheMax           | 128             | 20000           | 
+| BiasedLockingStartupDelay | 4000            | 500             | 
 
 # Tuning the system
 
@@ -21,7 +21,7 @@ On Linux, `vm.zone_reclaim_mode` should be set to 2
 
 # High performance SSL
 
-The google library [Conscrypt](https://github.com/google/conscrypt/) can be used to provide native code for TLS encryption.
+The Google library [Conscrypt](https://github.com/google/conscrypt/) can be used to provide native code for TLS encryption.
 It's not provided, as it uses native code, and should be downloaded manually. Once done, one can add in the configuration file:
 
 ```

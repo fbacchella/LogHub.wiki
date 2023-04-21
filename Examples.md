@@ -103,7 +103,7 @@ pipeline[http] {
 } | $main
 ```
 
-It will ouput events likes:
+It will output events likes:
 
 ```
 {
@@ -239,7 +239,7 @@ It will add to the event the following information:
 
 LogHub can decode Netflow/IPFIX paquets. Only versions 5,9 and 10 (IPFIX) are supported now.
  
-To use it with an UDP receiver, one can write:
+To use it with a UDP receiver, one can write:
 
 ```
 input {

@@ -42,9 +42,9 @@ For example:
 
 This processor will work on the fields `message` and `query.param`.
 
-The result will be stored in the same field by default. If someone wants a copy instead it can use the bean `destination`. A pattern can be used that will be have access to the `field` variable.
+The result will be stored in the same field by default. If someone wants a copy instead it can use the bean `destination`. A pattern can be used that will have access to the `field` variable.
 
-Some fields processor generator a new hash of values. For example, the processor [loghub.processors.SyslogPriority](#loghubprocessorssyslogpriority) transform a single numerical value to a hash of serverity and facility. The default option is to transform the field and replace it with the hash. But if attribute `inPlace` is set to true, it will keep the field and and the hash items to the event.
+Some fields processor generator a new hash of values. For example, the processor [loghub.processors.SyslogPriority](#loghubprocessorssyslogpriority) transform a single numerical value to a hash of severity and facility. The default option is to transform the field and replace it with the hash. But if attribute `inPlace` is set to true, it will keep the field and the hash items to the event.
 
 For example the configuration:
 
@@ -87,7 +87,7 @@ Some processors are not be used directly, but are directly parsed using custom c
     | loghub.processors.Drop {}
 ```
 
-it’s easyer to write it as
+it’s easier to write it as
 
 ```
     | drop
@@ -122,7 +122,7 @@ It can be used with the compact syntax:
 
 ### Attributes
 
-If used as a explicit processor, some fields can be used:
+If used as an explicit processor, some fields can be used:
 
  * `className`, the expected type to use, default to `java.lang.String`.
  * `charset`, the charset to use if a byte array is to be converted to a String, default to UTF-8.
@@ -254,7 +254,7 @@ the configuration file.
 
 The destination can be a full LogHub path like `%{PATTERN:my.path}` or `%{PATTERN:.event.code}`
 
-Automatic typing can also used with the syntax: %{PATTERN:destination:type}. The separator can either be a `:` or a `;`.
+Automatic typing can also be used with the syntax: %{PATTERN:destination:type}. The separator can either be a `:` or a `;`.
 
 The following types are supported:
 
@@ -269,7 +269,7 @@ The following types are supported:
 
 It the type is `datetime` or `date`, it can be following by a date pattern matching the rules from [DateTimeFormatter](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html), for example: `%{HTTPDATE:timestamp;date;dd/MMM/yyyy:HH:mm:ss Z}`.
 
-If in a pattern, the destination name is `.`, it will be put back in the original field. It allows to write a
+If in a pattern, the destination name is `.`, it will be put back in the original field. It allows to write an
 expression like
 
        | loghub.processors.Grok {
@@ -514,7 +514,7 @@ It’s a field processor.
 
 ## loghub.processors.UserAgent
 
-Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-parser/uap-java) library and yaml files extracted from [ua-parser/uap-core](https://github.com/ua-parser/uap-core). It look for the file `ua_parser/regexes.yaml` in the class path, so a alternate file can be given. Results are cached.
+Parse a user agent field, using the [ua-parser/uap-java](https://github.com/ua-parser/uap-java) library and yaml files extracted from [ua-parser/uap-core](https://github.com/ua-parser/uap-core). It looks for the file `ua_parser/regexes.yaml` in the class path, so an alternate file can be given. Results are cached.
 
 It’s a field processor.
 

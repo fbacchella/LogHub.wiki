@@ -1,6 +1,6 @@
 # Encoders
 
-Encoders are used by senders to transform events to bytes that will be send.
+Encoders are used by senders to transform events to bytes that will be sent.
 
 # Encoders list
 

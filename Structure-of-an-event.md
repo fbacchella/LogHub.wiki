@@ -18,7 +18,7 @@ Values can be accessed in the DLS by prefixing the name value with a `#`: `[#key
 
 Each receiver create a custom context that stores specific information for this receiver like IP address for network-based socket. It's access using `[@context]`. The context is never serialised in senders.
 
-For example, if the receiver use a TCP socket, `[@context localAddress]` will return a `java.net.InetSocketAddress` for the local endpoint of the connexion. The remote part can be accessed throught `[@context remoteAddress `.
+For example, if the receiver use a TCP socket, `[@context localAddress]` will return a `java.net.InetSocketAddress` for the local endpoint of the connexion. The remote part can be accessed through `[@context remoteAddress `.
 
 Getter can be accessed using standard bean conventions: java.net.InetSocketAddress#getAddress for the remote endpoint will be accessed using `[@context remoteAddress address]`.
 
