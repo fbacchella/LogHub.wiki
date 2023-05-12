@@ -185,7 +185,7 @@ Handle a continuous stream of events using a line fine as a separator.
  * `type`, a ZMQ socket type, see [org.zeromq.SocketType](https://javadoc.io/doc/org.zeromq/jeromq/latest/org/zeromq/SocketType.html) for the supported types.
  * `hwm`, the ZMQ High water mark.
  * `method`, can be `BIND` or `CONNECT`.
- * `listen`, a ZMQ URL. Will be the listening endpoint if `method` is `BIND`, and the peer connection if `method` is `CONNECT`.
+ * `listen`, a ZMQ URL. Will be the listening endpoint if `method` is `BIND`, and the peer connection if `method` is `CONNECT`. It can be something like `tcp://0.0.0.0:0` to listen using TCP transport, on all IP, with a random port.
  * `serverKey`, the peer public key, in the format `Curve <ENCODEBASE64 key>`.
  * `security`, can be `NULL`, `PLAIN`, `CURVE`.
  * `topic`, a ZMQ topic if type is `PUB`.
