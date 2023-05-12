@@ -182,11 +182,11 @@ Handle a continuous stream of events using a line fine as a separator.
 
 ### Attributes
 
- * `type`, a ZMQ socket type.
- * `hwm`
+ * `type`, a ZMQ socket type, see [org.zeromq.SocketType](https://javadoc.io/doc/org.zeromq/jeromq/latest/org/zeromq/SocketType.html) for the supported types.
+ * `hwm`, the ZMQ High water mark,
  * `listen`, a ZMQ URL.
  * `method`, can be `BIND` or `CONNECT`.
- * `serverKey`
+ * `serverKey`, the peer public key, in the format `Curve <ENCODEBASE64 key>`
  * `security`, can be `NULL`, `PLAIN`, `CURVE`.
  * `topic`, a ZMQ topic if type is `PUB`
  * `zapHandler`, can be `ALLOW`, `DENY`, `STRICT`, `METADATA`.
