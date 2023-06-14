@@ -505,6 +505,19 @@ Parse a field as an URI and extract the different parts. The following fields ca
  * `fragment`;
  * `specific`, for opaque URI;
 
+If the URL fails to parse, it will return a failure, that can be handled for specific processing.
+For example, and to be compliant with [Elastic common schema](https://www.elastic.co/guide/en/ecs/current/ecs-url.html)
+
+```
+path[url] (
+    loghub.processors.UrlParser {
+        field: [original],
+        inPlace: true,
+        failure: [#badurl] = true,
+    }
+)
+```
+
 It’s a field processor.
 
 ### Attributes
