@@ -137,6 +137,9 @@ used to  connect on authenticated receivers. Another one is `[@context remoteAdd
 end of the connexion ; `[@context remoteAddress address hostName]` should not be used, at will do a synchronous name
 resolution that will hang the event.
 
+The special value `[@lastException]`, should only be used inside a `exception` pipeline of a processor. If this processor
+failed with a `ProcessorException`, it will contain the error message.
+
 ## Pipe elements
 
 A [Pipeline](#pipeline) contains many type of element that are chained together using the symbol `|`

@@ -100,6 +100,8 @@ A processor that take a String field and transform it to any object that can tak
 
 It can also be used to parse IP address given a byte array or a String to a `java.net.InetAddress`.
 
+A custom type `loghub.types.MacAddress` can be used to normalize MAC address using the EUI-48/64 format, e.g. 01:23:45:67:89:AB
+
 It can also parse byte array to the following types:
 
  * `java.lang.Character`
@@ -288,7 +290,9 @@ It's a field processor.
 
 ### Attributes
 
- * `grok`: grok pattern to use.
+ * `pattern`: grok pattern to use.
+ * `patterns`: an array of patterns to try; will stop at the first valid.
+ * `customPatterns`: some patterns to add to the default set.
 
 ## loghub.processors.Groovy
 
@@ -491,7 +495,7 @@ test ? trueClause: falseClause
 
 ## loghub.processors.UrlParser
 
-Parse a field as an URI and extract the different parts. The following fields can be generated if they are resolved:
+Parse a field as a URI and extract the different parts. The following fields can be generated if they are resolved:
 
  * `scheme`;
  * `user_info`;
@@ -547,3 +551,5 @@ It's a field processor.
 ### Attributes
 
  * `parser`, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?` that should match common case.
+ * `collision`, how to handle multiple occurrence of the same key; `KEEP_FIRST` keeps the first value, `KEEP_LAST` keep the last one and `AS_LIST` transform the value as
+   a list and add the new value.
