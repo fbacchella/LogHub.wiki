@@ -103,10 +103,12 @@ Expression are construct that are evaluated and return a value. The following op
  * `(` `)` to group an expression for priority.
  * `[x]` as postfix unary operators that return the x-th element of an array or list; if negative, it counts from the end.
  * `trim`, `capitalize`, `uncapitalize`,`isBlank`,`normalize`, `uppercase`, `lowercase` are String functions.
+ * `join` join any iterable element using the first argument and return a string.
+ * `split` split the secong argument  using the first one as a regex pattern.
  * `now` return the current time as an [Instant](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Instant.html)
  * `isEmpty` as a generic function.
- * `set(expressionsList)`, return the given expressions as a set.
- * `list(expressionsList)`, return the given expressions as a list.
+ * `set(expressionsList)`, return the given expressions as a set (a [LinkedHashSet](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashSet.html).
+ * `list(expressionsList)`, return the given expressions as a list (an [ArrayList](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ArrayList.html).
 
 Usually the operators or functions are _fail-safe_. If they can’t be applied, they do nothing.
 

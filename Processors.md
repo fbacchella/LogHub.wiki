@@ -63,7 +63,10 @@ The configuration
          inPlace: true,
      }
 
-The event will be transformed to `{syslog_pri: 38, severity: 6, facility: 4}`
+The event will be transformed to `{syslog_pri: 38, severity: 6, facility: 4}`.
+
+If the field to be processed is iterable (an array or a Collection), each of it’s element will be processed individually
+unless the attribute `iterate` is set to `false`.
 
 ## Conditions
 
@@ -96,7 +99,8 @@ it’s easier to write it as
 
 ## loghub.processors.Convert
 
-A processor that take a String field and transform it to any object that can take a String as a constructor.
+A processor that take a String field and transform it to any object that can take a String as a constructor. Empty strings
+are ignored.
 
 It can also be used to parse IP address given a byte array or a String to a `java.net.InetAddress`.
 
@@ -356,57 +360,65 @@ This parse only resolve the message part. So from a message being:
     Sep 19 08:26:10 host CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232
 
 it will be used to resolve the message `CEF:0|Security|threatmanager|1.0|100|worm successfully stopped|10|src=10.0.0.1 dst=2.1.2.2 spt=1232`, 
-so any transport or source format can be used, it just needs to be cleaned. The standard header will be resolved in the 
-field `cef_fields`, and the extensions in `cef_extensions`. This parser doesn't try to be smart and resolve values type,
-it must be explicitly handled.
+so any transport or source format can be used, it just needs to be cleaned. The fields are extracted and put in the following
+event fields :
+
+ * `version`
+ * `device_vendor`
+ * `device_product`
+ * `device_version`
+ * `device_event_class_id`
+ * `name`
+ * `severity`
+ * `extensions`
 
 A standard usage, that implements [Elastic Common Schema](https://www.elastic.co/guide/en/ecs/current/index.html) could be:
 
 ```
 pipeline[cef] {
     loghub.processors.Grok {
-        pattern: "%{TIMESTAMP:cef_timestamp} %{WORD:cef_host} %{CEFDATA:cef_message}",
+        pattern: "%{TIMESTAMP:timestamp} %{WORD:host.hostname} %{CEFDATA:cef.message}",
+        source: [message],
         customPatterns: {
             "TIMESTAMP": "%{MONTH} %{MONTHDAY} (%{YEAR} )?%{TIME}",
             "CEFDATA": "CEF:%{GREEDYDATA}",
         },
         success: (
-            loghub.processors.ParseCef {
-                field: "cef_message",
-                success: (
-                    [cef_message]- |
-                    [message]- |
-                    [cef_fields device_vendor] == "vendor1" ? path[cef_extensions] ($vendor1) |
-                    [cef_fields device_vendor] == "vendor2" ? path[cef_extensions] ($vendor2) |
-                    loghub.processors.DateParser {
-                        field: [cef_timestamp],
-                        patterns: ["MMM dd YYYY HH:mm:ss"],
-                    } |
-                    [cef timestamp] < [cef_timestamp] |
-                    path[cef_fields](
-                        [. cef version] < [version] |
-                        [. event code] < [device_event_class_id] |
-                        [. observer vendor] < [device_vendor] |
-                        [. observer product] < [device_product] |
-                        [. observer version] < [device_version] |
-                        [. message] < [name] |
-                        [. event severity] < [severity]
-                    ) |
-                    path[cef_extensions](
-                        [. message] < [msg] |
-                        [. source interface alias] < [deviceInboundInterface] |
-                        [. destination interface alias] < [deviceOutboundInterface] |
-                        [. destination mac] < [smac] |
-                        [. source mac] < [dmac] |
-                        [. destination bytes] < [out] |
-                        [. source bytes] < [in] |
-                        (java.lang.Integer) [spt] | [. source port] < [spt] |
-                        (java.lang.Integer) [dpt] | [. destination port] < [dpt]
-                    ) |
-                    [cef extensions] < [cef_extensions] |
-                    [observer hostname] < [cef_host]
-                )
-            }
+            [event original]< [message] |
+            loghub.processors.DateParser {
+                field: [timestamp],
+                destination: [@timestamp],
+                patterns: ["MMM dd YYYY HH:mm:ss"],
+                success: [timestamp]-,
+            } |
+            path[cef] (
+                loghub.processors.ParseCef {
+                    field: [message],
+                    success: (
+                        [message]- |
+                        [device_vendor] == "vendor1" ? path[extensions] ($vendor1) |
+                        [device_vendor] == "vendor2" ? path[extensions] ($vendor2) |
+                            [. event code] < [device_event_class_id] |
+                            [. observer vendor] < [device_vendor] |
+                            [. observer product] < [device_product] |
+                            [. observer version] < [device_version] |
+                            [. message] < [name] |
+                            [. event severity] < [severity]
+                        ) |
+                        path[extensions] (
+                            [. message] < [msg] |
+                            [. source interface alias] < [deviceInboundInterface] |
+                            [. destination interface alias] < [deviceOutboundInterface] |
+                            [. destination mac] < [smac] |
+                            [. source mac] < [dmac] |
+                            [. destination bytes] < [out] |
+                            [. source bytes] < [in] |
+                            (java.lang.Integer) [spt] | [. source port] < [spt] |
+                            (java.lang.Integer) [dpt] | [. destination port] < [dpt]
+                        )
+                    )
+                }
+            )
         ),
     }
 }
