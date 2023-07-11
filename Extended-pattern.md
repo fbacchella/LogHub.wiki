@@ -1,7 +1,10 @@
 Loghub uses extended pattern. They use the same format as standard printf pattern, but used in a slightly different way.
 
 A pattern is usually writer in the format ${variable%format:locale}. `variable` is a variable. Depending on the use case,
-it can be a field in an event or any other variable, it should be detailed in the documentation. `format` is a printf format, it is not given, it defaults to %s and will apply the .toString() to any object given ; the date format (%t or %T) can take a time zone in a pair of <...>. An optional locale can also be given, and apply to every locale dependant variation of the result.
+it can be a field in an event or any other variable, it should be detailed in the documentation. `format` is a printf format,
+it is not given, it defaults to %s and will apply the .toString() to any object given ; the date format (%t or %T) can take
+a time zone in a pair of <...>. An optional locale can also be given, and apply to every locale dependant variation of the result.
+It also defines the custom `%j` format that output the argument as a json object.
 
 The date formatting use the following conversion from [java.util.Formatter](https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html) :
 
