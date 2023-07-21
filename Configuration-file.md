@@ -157,7 +157,7 @@ Simple changed can be done to an event.
  * A field can be dropped, using the syntax `[field] -`.
  * A field can be renamed, using the syntax `[newfield] < [oldfield]`.
  * A value can be appended to a field, detecting its type: `[a] =+ Expression` will  append add an element to an array, a list or a set.
-   If a doesn’t exist, it will be created as list containing one or zero value, depending on the result of the evaluation
+   If a does not exist, it will be created as list containing one or zero value, depending on the result of the evaluation
    of the expression, i.e. `[a] =+ null` will create an empty list if `a` was not present in the event.
  * A field can be assigned to a value, using a groovy expression, using the syntax `[field] = expression`. This expression can
    call other field using the event variable (`[name]`) syntax. For example `[sum] = [path v1] + [path v2]` will put the 

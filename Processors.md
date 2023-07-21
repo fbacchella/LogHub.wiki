@@ -97,6 +97,22 @@ it’s easier to write it as
 ```
 # Processors list
 
+## loghub.processors.AnsiClean
+
+### Attributes
+
+ * `remplacement` a string that can be used to replace ANSI formatting
+
+## loghub.processors.Cidr
+
+Given an IP or hostname, it can identify to which previously listed network it belongs. Network are enumerated as a CIDR notation.
+
+It’s a field processor.
+
+### Attributes
+
+ * `networks` an array of CIDR masks, using the notation IP/mask length
+
 ## loghub.processors.Convert
 
 A processor that take a String field and transform it to any object that can take a String as a constructor. Empty strings
@@ -104,7 +120,7 @@ are ignored.
 
 It can also be used to parse IP address given a byte array or a String to a `java.net.InetAddress`.
 
-A custom type `loghub.types.MacAddress` can be used to normalize MAC address using the EUI-48/64 format, e.g. 01:23:45:67:89:AB
+A custom type `loghub.types.MacAddress` can be used to normalize MAC address using the EUI-48/64 format, e.g. 01-23-45-67-89-AB
 
 It can also parse byte array to the following types:
 
@@ -173,6 +189,38 @@ It's a field processor.
 
  * `encoding`, the encoding used for the decoding, default to "UTF-8".
  * `loop`, loop until no more decoded is done, default to false.
+
+## loghub.processors.Dissect
+
+An implementation of the dissect specification from Elastic, describe at [Dissect specification](https://github.com/elastic/dissect-specification).
+
+It adds an automatic type casting when requested, similar to Grok, using the :typename syntax, that must follow
+the key name and be declared before modifiers.
+
+### Attributes
+
+ * `pattern` a dissect pattern.
+ * `appendSeparator`, the format used to join appended keys.
+ * `inPlace`, the default is to return a map of values that will be stored in the destination field. It set to
+   true, keys can use the path syntax (a.b or #meta) and the value wil be stored at the provided path
+
+### Example
+
+The examples given in the specification link apply directly. For new features, the pattern `%{#a:int}` will parse the string `1`
+as an int value and stored in the meta `a` if inPlace is set to `true`
+
+### Type resolvers
+
+The manager types resolvers for key are
+
+ * `byte`
+ * `boolean`
+ * `short`
+ * `int`, or `integer`
+ * `long`
+ * `float`
+ * `double`
+ * `ip`
 
 ## loghub.processors.Drop
 
