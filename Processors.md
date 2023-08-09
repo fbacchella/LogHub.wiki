@@ -346,7 +346,6 @@ It's a field processor.
  * `patterns`: an array of patterns to try; will stop at the first valid.
  * `customPatterns`: some patterns to add to the default set.
 
-## loghub.processors.Groovy
 
 ## loghub.processors.Hierarchical
 
@@ -505,8 +504,6 @@ If given an event that contains the field `"field": 13`, it will put `["PF_PROT"
 13 resolve to 0x1101. Each bit is matched to the associated entry in the array, the first bit maps to first entry in the
 array and so on. Only bits set to 1 will keep the name.
 If the attribute asMap is set to `true`, the processor will return a map of `{"PF_PROT": 1, "PF_WRITE": 0, "PF_USER": 1, "PF_RSVD": 1, "PF_INSTR": 0}`
-
-## loghub.processors.Script
 
 ## loghub.processors.Split
 

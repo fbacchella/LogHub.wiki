@@ -107,8 +107,8 @@ Expression are construct that are evaluated and return a value. The following op
  * `split` split the secong argument  using the first one as a regex pattern.
  * `now` return the current time as an [Instant](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Instant.html)
  * `isEmpty` as a generic function.
- * `set(expressionsList)`, return the given expressions as a set (a [LinkedHashSet](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashSet.html).
- * `list(expressionsList)`, return the given expressions as a list (an [ArrayList](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ArrayList.html).
+ * `set(expressionsList)`, return the given expressions as a set (a [LinkedHashSet](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashSet.html)).
+ * `list(expressionsList)`, return the given expressions as a list (an [ArrayList](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ArrayList.html)).
 
 Usually the operators or functions are _fail-safe_. If they can’t be applied, they do nothing.
 
@@ -116,6 +116,11 @@ The syntax, evaluation and precedence of operators are deeply inspired by Groovy
 
 The function `isEmpty` can be used on a wide type of object, and check for null value, or emptiness of collections. 
 Pay attention that `" "` is not empty as it’s size is 1, but it’s a blank string, so the expression `isEmpty(" ") == isBlank(" ")` is false.
+It can’t be used to check for the existence of an attribute.
+
+The special construct `[...] == *` returns true if the event variable is defined. For example, `[a b] = false | [a b] == * ? [c] = true` will set the
+attribute `c` to true because the variable is defined, and, `[a b]- | [a b] != * ? [c] = true` will set `c` to true for
+the opposite reason, it’s missing.
 
 #### Event variable
 
