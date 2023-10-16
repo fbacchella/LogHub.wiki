@@ -70,6 +70,12 @@ that type. They map to String, Integer, Double, Character or Boolean java Type, 
  * `1.0` is a Double
  * `true` or `false` are Boolean.
 
+### Pattern
+
+Some operators expect a pattern as an argument, which should be written in either the form `/pattern/` or `"""pattern"""`.
+This pattern follows the regular expression syntax used in Java. If the pattern involves line separators, they must be 
+appropriately escaped.
+
 #### Object
 An object is written in the syntax :
 
@@ -100,11 +106,15 @@ Expression are construct that are evaluated and return a value. The following op
  * `**`, `*`, `/`, `*`, `+`, `-`, `<<`, `>>`, `>>>`, `<=>` as numerical binary operators
  * `.&`, `.^` `.|` as numerical binary operators, that acts like the more common numerical `&` (and), `^` (xor), `|` (or)
  * `<`, `<=`, `>`, `>=`, `in`, `!in`, `instanceof`, `!instanceof`, `==`, `!=`, `===`, `!==`, `&&`, `||` as logical binary operator
+ * `=~` compare an value to a pattern and return a array with all the groups given in the pattern.
+ * `==~` return true if the first argument matches the second argument given as a pattern
  * `(` `)` to group an expression for priority.
  * `[x]` as postfix unary operators that return the x-th element of an array or list; if negative, it counts from the end.
  * `trim`, `capitalize`, `uncapitalize`,`isBlank`,`normalize`, `uppercase`, `lowercase` are String functions.
- * `join` join any iterable element using the first argument and return a string.
- * `split` split the secong argument  using the first one as a regex pattern.
+ * `join` join any iterable element using the first argument given as a `String` and return a `String`.
+ * `split` split the secong argument  using the first one given as a regex pattern.
+ * `gsub` does a string substitution of the first argument, using the second argument given as a pattern and replace
+   by the third argument, given as a `String`
  * `now` return the current time as an [Instant](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Instant.html)
  * `isEmpty` as a generic function.
  * `set(expressionsList)`, return the given expressions as a set (a [LinkedHashSet](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashSet.html)).

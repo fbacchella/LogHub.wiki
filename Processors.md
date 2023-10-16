@@ -120,7 +120,9 @@ are ignored.
 
 It can also be used to parse IP address given a byte array or a String to a `java.net.InetAddress`.
 
-A custom type `loghub.types.MacAddress` can be used to normalize MAC address using the EUI-48/64 format, e.g. 01-23-45-67-89-AB
+A custom type `loghub.types.MacAddress` can be used to normalize MAC address using the EUI-48/64 format, e.g. 01-23-45-67-89-AB.
+
+A custom type `loghub.types.Dn` can be used to normalize DN, by removing superfluous spaces. 
 
 It can also parse byte array to the following types:
 
@@ -161,7 +163,7 @@ It’s a field processor.
 ### Attributes
 
 * `format`, what format to used, from the values `CRLF`, `CR`, `LF`, `KEEP`; default to KEEP.
-* `escape`, to ensure that line feed are indeed escaped.
+* `escape`, a boolean to ensure that line feed are indeed escaped.
 
 ## loghub.processors.DateParser
 
@@ -389,11 +391,18 @@ It’s a field processor.
 
 ### Attributes
 
- * `resolver`, the IP of a resolver, if not given, it uses the system’s one,
+ * `resolver`, the IP of a resolver, if not given, it uses the system’s one.
+ * `resolvers`, an array of IP or hostname of a resolver, if not given, it uses the system’s one.
+ * `resolutionMode`, when multiple resolvers are found, how to resolve them, can be `SEQUENTIAL`or `PARALLEL`.
  * `timeout`, the time out of queries in seconds.
  * `cacheSize`, the entry cache size.
  * `poller`, the Netty poller to use.
  * `queueDepth`, the number of simultaneous request allowed; -1 default to the `queueDepth` property, 0 means no restrictions.
+ * `failureCaching`, how long the failed queries are cached, in seconds.
+
+The purpose of `resolutionMode` is to increase reliability of name resolution when the load is high. It ensures that DNS cache is 
+always hot to improve performance when it’s restarted. And as DNS resolution always uses UDP, it also helps protect against
+packet loss.
 
 ## loghub.processors.OnigurumaRegex
 
