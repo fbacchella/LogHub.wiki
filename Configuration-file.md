@@ -334,7 +334,7 @@ The following properties can be used to control some Loghub components.
  * `log4j.defaultlevel`
  * `plugins`, an array of path or jar that will contain additional components.
  * `queueDepth`
- * `queueWeight
+ * `queueWeight`
  * `ssl.ephemeralDHKeySize`, default to 2048.
  * `ssl.rejectClientInitiatedRenegotiation`, default to true.
  * `ssl.context`, default to TLSv1.2.
