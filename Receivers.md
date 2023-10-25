@@ -33,6 +33,15 @@ It's used to receive events from [Elastic's Beats](https://www.elastic.co/produc
  * `SSLClientAuthentication`, can take the values `REQUIRED`, `WANTED`, `NOTNEEDED`, `NONE`.
  * `SSLKeyAlias`
 
+## loghub.receivers.Jfr
+
+A receiver that can parse Java Flight Recorder files.
+
+### Attributes
+ * `jfrFile`, the JFR file to read.
+ * `periodUnit`, how period are converted. If not defined, it’s kept as a `java.time.Duration` object ; if defined, it
+    returns a `long` in the corresponding `java.time.temporal.ChronoUnit` provided.
+
 ## loghub.receivers.Journald
 
 Journal is an improved logging system used by systemd. It can handle specific log events, syslog events and process kernel messages.
@@ -135,7 +144,7 @@ kern.emerg,daemon.emerg                               :omusrmsg:*
 
 ## loghub.receivers.Kafka
 
-A [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
+An [Apache Kafka](https://kafka.apache.org) consumer that extracts events from a Kafka cluster and inject it for processing.
 If headers are present, they are injected in an `headers` attribute.
 
 ### Attributes
@@ -190,4 +199,3 @@ Handle a continuous stream of events using a line fine as a separator.
  * `security`, can be `NULL`, `PLAIN`, `CURVE`.
  * `topic`, a ZMQ topic if type is `PUB`.
  * `zapHandler`, can be `ALLOW`, `DENY`, `STRICT`, `METADATA`.
-
