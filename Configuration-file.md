@@ -106,7 +106,7 @@ Expression are construct that are evaluated and return a value. The following op
  * `**`, `*`, `/`, `*`, `+`, `-`, `<<`, `>>`, `>>>`, `<=>` as numerical binary operators
  * `.&`, `.^` `.|` as numerical binary operators, that acts like the more common numerical `&` (and), `^` (xor), `|` (or)
  * `<`, `<=`, `>`, `>=`, `in`, `!in`, `instanceof`, `!instanceof`, `==`, `!=`, `===`, `!==`, `&&`, `||` as logical binary operator
- * `=~` compare an value to a pattern and return a array with all the groups given in the pattern.
+ * `=~` compare a value to a pattern and return an array with all the groups given in the pattern.
  * `==~` return true if the first argument matches the second argument given as a pattern
  * `(` `)` to group an expression for priority.
  * `[x]` as postfix unary operators that return the x-th element of an array or list; if negative, it counts from the end.

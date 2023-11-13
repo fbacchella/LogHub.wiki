@@ -39,8 +39,10 @@ A receiver that can parse Java Flight Recorder files.
 
 ### Attributes
  * `jfrFile`, the JFR file to read.
- * `periodUnit`, how period are converted. If not defined, it’s kept as a `java.time.Duration` object ; if defined, it
-    returns a `long` in the corresponding `java.time.temporal.ChronoUnit` provided.
+ * `periodUnit`, how period are converted. If not defined, it’s kept as a `java.time.Duration` object ; if defined it must
+    be one of one the following values: `KEEP`, the default value, `NANOS`, `MICROS`, `MILLIS`, `SECONDS` or `SECONDS_FLOAT`.
+    `SECONDS` return the duration as a `long` number of seconds, with the nanoseconds part discared. `SECONDS_FLOAT` return
+    the duration as a floating, keeping the nanoseconds.
 
 ## loghub.receivers.Journald
 
@@ -132,6 +134,8 @@ kern.emerg,daemon.emerg                               :omusrmsg:*
  * `port`
  * `host`
  * `listenBacklog`
+ * `maxWaitingEvents` how many events can be published in a single post from journald-upload. If that limit is reached,
+   old events will start to be dropped.
  * `poller`, Netty's poller. Can take the value NIO, EPOLL, OIO.
  * `useJwt`
  * `user`
