@@ -25,7 +25,7 @@ It can batch and does not need an encoder.
  * `templatePath`
  * `templateName`
  * `withTemplate`, `false` disable any template handling from LogHub.
- * `login`
+ * `user`
  * `password`
  * `typeHandling`, can take the values USING, MIGRATING, DEPRECATED
     * USING means the old `_type` field is still used.
