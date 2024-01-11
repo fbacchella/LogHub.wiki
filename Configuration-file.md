@@ -320,6 +320,7 @@ from `loghub.Encoder` ; it takes a `loghub.Event` and serialise it to a `byte[]`
 
 The following properties can be used to control some Loghub components.
 
+ * `hprofDumpPath`, the path to a hprof file to dump in case of critical failure.
  * `http.port`, the listening port for the internal http dashboard, default to -1 (inactive).
  * `maxSteps`, the maximum number of processing step an event can go through before being dropped.
  * `numWorkers`, the number of processing threads.
