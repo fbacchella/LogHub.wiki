@@ -1,7 +1,7 @@
 # Tuning the JVM
 
 * `-XX:+UseStringDeduplication`, useful for Grok, other objects (events) might not live long enough to be useful. Check with `-XX:+PrintStringDeduplicationStatistics`, needs `-XX:+UseG1GC` and gc logging.
-* `-XX:+UseTransparentHugePages`, see [JVM Anatomy Park #2: Transparent Huge Pages](https://shipilev.net/jvm-anatomy-park/2-transparent-huge-pages/)
+* `-XX:+UseTransparentHugePages` and `-XX:+AlwaysPreTouch`, see [JVM Anatomy Park #2: Transparent Huge Pages](https://shipilev.net/jvm-anatomy-park/2-transparent-huge-pages/)
 * `-XX:+PrintStringTableStatistics` to ensure that `String.intern` is not creating collisions.
 * `-Xloggc:.../gc.log -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps`, for gc debugging. And then inspects with [Universal GC Log Analyzer](http://gceasy.io/how-to-analyze-garbage-collection-log.jsp).
 * `-XX:AutoBoxCacheMax=20000`, sets java.lang.Integer.IntegerCache.high, that may help the parsing of many strings to integer, and is used by snmpcodec.
