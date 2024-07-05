@@ -255,6 +255,7 @@ It's a field processor.
 ### Attributes
 
  * `geoipdb`, the path to the GeoIP db. Default to the value of the global property `geoip2data`. Or it will search for `GeoLite2-City.mmd` in the class path. It can be loaded any valid URL, using for example `file`or `https` schema.
+ * `required`, if false, the processor will not fails at startup and will retry again at `refresh` interval.
  * `types`, an array of value to extract from the database, can take the values `country`, `registredcountry`, `representedcountry`, city, location, continent, postal and subdivision.
  * `locale`, GeoIP2 databases contains many locale names, this indicates which one to use, default to "en".
  * `cacheSize`, the size of the cache used by the Maxmind library.
