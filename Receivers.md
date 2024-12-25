@@ -163,8 +163,10 @@ If headers are present, they are injected in an `headers` attribute.
 
 ### Attributes
 
- * `port`
- * `host`
+ * `port`.
+ * `listen`.
+ * `protocol`.
+ * `rcvBuf`.
 
 ## loghub.receivers.TcpLinesStream
 

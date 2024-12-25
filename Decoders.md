@@ -6,6 +6,13 @@
 ## loghub.decoders.SerializedObject
 ## loghub.decoders.StringCodec
 
+## loghub.decoders.XmlDom
+
+A decoder that take an XML document and will parse it to generate a DOM object.
+
+attributes:
+* `nameSpaceAware` does the parsing keeps the name space
+
 ## loghub.decoders.XmlXslt
 
 A decoder that take an XML document and will transform it using a given XSLT. The default, found in the class path using
@@ -13,3 +20,4 @@ the name `xml2json.xsl`, is take from [Convert XML to JSON using XSLT](https://w
 
 attributes:
  * `xslt` the path or the URL to an XSLT document that will be used to transform the XML 
+ * `nameSpaceAware` does the parsing keeps the name space

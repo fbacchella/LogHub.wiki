@@ -170,8 +170,24 @@ It’s a field processor.
 Used to parse a date in a string and store the result as a `java.time.Instant` object. It uses [Axibas patterns](https://axibase.com/docs/atsd/shared/time-pattern.html#date-and-time-patterns) for parsing.
 If the destination field is `@timestamp`, the event's timestamp will be changed.
 
+Some predefined named patterns are defined, comparison is case-insensitive.
+
+* ISO
+* ISO_DATE_TIME
+* ISO_INSTANT
+* RFC_822_WEEK_DAY
+* RFC_822_SHORT
+* RFC_3164
+* NANOSECONDS
+* MILLISECONDS
+* SECONDS
+* ISO8601
+* UNIX
+* UNIX_MS
+* UNIX_NS
+
 It can also parse numerical value, using unix epoch as a reference. If the pattern is `seconds`, it can be an integer or
-floating number of seconds. If it’s `milliseconds`, it’s an integer number of milliseconds.
+floating number of seconds. If it’s `milliseconds`, it’s an integer number of milliseconds. If it’s `nanoseconds`, it’s an integer number of nanoseconds.
 
 It’s a field processor.
 
@@ -179,7 +195,7 @@ It’s a field processor.
 
 * `timezone`, ensure the time zone of parsed value, if it can't be deduced from the string.
 * `locale`, use this locale for parsing, default to en.
-* `patterns`, an array of patterns to try until one matches. If not given, default to the named patterns in `java.time.format.DateTimeFormatter`.
+* `patterns`, an array of patterns to try until one matches, Default to `ISO`, `RFC_822_WEEK_DAY`, `RFC_822_SHORT`, `RFC_3164`, `MILLISECONDS`.
 * `pattern`, a single pattern to use for parsing.
 
 ## loghub.processors.DecodeUrl
@@ -398,12 +414,15 @@ It’s a field processor.
  * `timeout`, the time out of queries in seconds.
  * `cacheSize`, the entry cache size.
  * `poller`, the Netty poller to use.
+ * `rcvBuf`, the UDP socket receiver buffer.
+ * `sndBuf`, the UDP socket send buffer.
  * `queueDepth`, the number of simultaneous request allowed; -1 default to the `queueDepth` property, 0 means no restrictions.
  * `failureCaching`, how long the failed queries are cached, in seconds.
 
 The purpose of `resolutionMode` is to increase reliability of name resolution when the load is high. It ensures that DNS cache is 
 always hot to improve performance when it’s restarted. And as DNS resolution always uses UDP, it also helps protect against
 packet loss.
+The TCP socket buffers size is not configurable, it relies on TCP autotune.
 
 ## loghub.processors.OnigurumaRegex
 
@@ -486,6 +505,15 @@ pipeline[cef] {
 ## loghub.processors.ParseJson
 
 Uses `com.fasterxml.jackson` for parsing a json string and encode the result in the field.
+
+It's a field processor.
+
+## loghub.processors.ParseXml
+
+Transform a field that contains bytes or a String to a DOM object. If it’s already a DOM node, it’s left untouched.
+
+### attributes:
+* `nameSpaceAware` does the parsing keeps the name space
 
 It's a field processor.
 
@@ -620,3 +648,10 @@ It's a field processor.
  * `parser`, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?` that should match common case.
  * `collision`, how to handle multiple occurrence of the same key; `KEEP_FIRST` keeps the first value, `KEEP_LAST` keep the last one and `AS_LIST` transform the value as
    a list and add the new value.
+
+## loghub.processors.XPathExtractor
+
+Apply an XPath to an already parsed DOM field.
+
+### attributes:
+* `xpath`, the xpath to apply.
