@@ -169,7 +169,7 @@ A pipeline can contain some specific commands, like the keyword `drop` that drop
 
 Simple changed can be done to an event.
 
- * A field can be dropped, using the syntax `[field] -`.
+ * A field can be dropped, using the syntax `[field]-`.
  * A field can be renamed, using the syntax `[newfield] < [oldfield]`.
  * A value can be appended to a field, detecting its type: `[a] =+ Expression` will  append add an element to an array, a list or a set.
    If a does not exist, it will be created as list containing one or zero value, depending on the result of the evaluation
@@ -321,21 +321,48 @@ from `loghub.Encoder` ; it takes a `loghub.Event` and serialise it to a `byte[]`
 The following properties can be used to control some Loghub components.
 
  * `hprofDumpPath`, the path to a hprof file to dump in case of critical failure.
- * `http.port`, the listening port for the internal http dashboard, default to -1 (inactive).
+ * `includes`, an array or a string that gives folder where additional configuration files are given ; a glob like `path/*.conf` can be provided
+ * `jaasConfig`
+ * `locale`, the default locale that will be used for output, any string that [Locale.forLanguageTag](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-) can take.
  * `maxSteps`, the maximum number of processing step an event can go through before being dropped.
  * `numWorkers`, the number of processing threads.
- * `includes`, an array or a string that gives folder where additional configuration files are given ; a glob like `path/*.conf` can be given
- * `jmx.proto`, the protocol to be used to listen on jmx, can be "rmi" or "jmxmp".
- * `jmx.port`, the listening port for jmx management.
- * `jmx.listen`, the jmx IP that jmx management bind to.
- * `jwt.secret`
- * `jwt.alg`
- * `locale`, the default locale that will be used for output, any string that [Locale.forLanguageTag](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#forLanguageTag-java.lang.String-) can take.
- * `log4j.configFile`, the path or the URL to a log4j2 configuration file.
- * `log4j.defaultlevel`
  * `plugins`, an array of path or jar that will contain additional components.
+ * `poller`, the default Netty poller to use for Netty receivers or senders.
  * `queueDepth`
  * `queueWeight`
+ * `secrets.source`
+ * `timezone` the default timezone that will be used for output, any string that [TimeZone.getTimeZone]
+   (https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html#getTimeZone-java.lang.String-) can take.
+
+ * `http.SSLClientAuthentication`
+ * `http.SSLKeyAlias`
+ * `http.hstsDuration`
+ * `http.jaasName`
+ * `http.jwt`
+ * `http.listen`
+ * `http.port`, the listening port for the internal http dashboard, default to -1 (inactive).
+ * `http.sslContext`
+ * `http.sslParams`
+ * `http.withSSL`
+
+ * `jmx.hostname`, the hostname that will be used for RMI communication.
+ * `jmx.jaasName`, the JAAS security name
+ * `jmx.listen`, the jmx IP that jmx management bind to.
+ * `jmx.port`, the listening port for jmx management.
+ * `jmx.protocol`, the protocol to be used to listen on jmx, default to `rmi`.
+ * `jmx.providerPackages`, set the attributes `jmx.remote.protocol.provider.pkgs` used 
+   to resolve custom JMX provider
+ * `jmx.serviceUrl`, an optionnal explicit JMX URL.
+ * `jmx.sslContext`
+ * `jmx.sslParams`
+ * `jmx.withSsl`, will activate SSL on JMX.
+
+ * `jwt.secret`
+ * `jwt.alg`
+
+ * `log4j.configFile`, the path or the URL to a log4j2 configuration file.
+ * `log4j.defaultlevel`
+
  * `ssl.ephemeralDHKeySize`, default to 2048.
  * `ssl.rejectClientInitiatedRenegotiation`, default to true.
  * `ssl.context`, default to TLSv1.2.
@@ -346,8 +373,7 @@ The following properties can be used to control some Loghub components.
  * `ssl.trustmanageralgorithm`
  * `ssl.securerandom`
  * `ssl.trusts`
- * `timezone` the default timezone that will be used for output, any string that [TimeZone.getTimeZone]
-(https://docs.oracle.com/javase/8/docs/api/java/util/TimeZone.html#getTimeZone-java.lang.String-) can take.
+
  * `zmq.keystore`
  * `zmq.numSocket`
  * `zmq.linger`

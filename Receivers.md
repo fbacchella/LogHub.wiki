@@ -41,8 +41,8 @@ A receiver that can parse Java Flight Recorder files.
  * `jfrFile`, the JFR file to read.
  * `periodUnit`, how period are converted. If not defined, it’s kept as a `java.time.Duration` object ; if defined it must
     be one of one the following values: `KEEP`, the default value, `NANOS`, `MICROS`, `MILLIS`, `SECONDS` or `SECONDS_FLOAT`.
-    `SECONDS` return the duration as a `long` number of seconds, with the nanoseconds part discared. `SECONDS_FLOAT` return
-    the duration as a floating, keeping the nanoseconds.
+    `SECONDS` return the duration as a `long` number of seconds, with the nanoseconds part discarded. `SECONDS_FLOAT` return
+    the duration as a float, keeping the nanoseconds.
 
 ## loghub.receivers.Journald
 
@@ -161,6 +161,9 @@ If headers are present, they are injected in an `headers` attribute.
 
 ## loghub.receivers.SnmpTrap
 
+The MIB modules path is defined in the global property `mibdirs`, that provides a path to directories that contains modules
+files.
+
 ### Attributes
 
  * `port`.
@@ -170,15 +173,16 @@ If headers are present, they are injected in an `headers` attribute.
 
 ## loghub.receivers.TcpLinesStream
 
-Handle a continuous stream of events using a line fine as a separator.
+Handle a continuous stream of events using a line feed as a separator from a raw socket.
 
 ### Attributes
 
  * `charset`
  * `field`
- * `maxLenght`
+ * `maxLength`
  * `poller`, Netty's poller. It can take the value `NIO`, `EPOLL`, `OIO`, `KPOLL` or `EPOLL`.
- * `transport`, a Netty’s transport. It can take the value `TCP` (the default value) or `UNIX_STREAM`.
+ * `separator`, a string that can be used as a separator for events.
+ * `transport`, a Netty transport. It can take the value `TCP` (the default value) or `UNIX_STREAM`.
  * `withSSL`
  * `SSLClientAuthentication`, can take the values `REQUIRED`, `WANTED`, `NOTNEEDED`, `NONE`
  * `SSLKeyAlias`
