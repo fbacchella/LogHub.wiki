@@ -655,3 +655,24 @@ Apply an XPath to an already parsed DOM field.
 
 ### attributes:
 * `xpath`, the xpath to apply.
+
+## loghub.processors.X509Parser
+
+Given a value, it parses it as an X.509 certificate and parse it’s content. It can take an PEM file, a DER encoded file
+or even X509Certificate object. The result matches the [Elastic common schema for x509 Certificate Fields](https://www.elastic.co/guide/en/ecs/current/ecs-x509.html) recommendation for x509. It can use the
+`inPlace` attribute.
+
+The common use case should be
+```
+[... x509 certificate] = "-----BEGIN CERTIFICATE-----\n..." |
+path[... x509] (
+    loghub.processors.X509Parser {
+      field: [certificate],
+      inPlace: true,
+      success: [certificate]-,
+    }
+```
+
+### attributes:
+* `withExtensions`, are the certificate extensions are exported. They are not parsed or resolved but exported as raw
+  BER encoded data. 
