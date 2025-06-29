@@ -116,7 +116,7 @@ It’s a field processor.
 ## loghub.processors.Convert
 
 A processor that take a String field and transform it to any object that can take a String as a constructor. Empty strings
-are ignored.
+are ignored. The given class can be an Enum type.
 
 It can also be used to parse IP address given a byte array or a String to a `java.net.InetAddress`.
 
@@ -151,6 +151,8 @@ If used as an explicit processor, some fields can be used:
  * `className`, the expected type to use, default to `java.lang.String`.
  * `charset`, the charset to use if a byte array is to be converted to a String, default to UTF-8.
  * `byteOrder`, the byte array order, from `BIG_ENDIAN`, `LITTLE_ENDIAN` ; default to native order.
+ * `encoding`, if the input is a byte array encoded using a known binary encoded, it will be decoded first. Known decoded
+   are `BASE64`, `BASE64MIME`, `BASE64MIME`, `BASE64URL` and `Z85`.
 
 ## loghub.processors.Crlf
 

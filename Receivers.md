@@ -199,6 +199,10 @@ Handle a continuous stream of events using a line feed as a separator from a raw
 
 ## loghub.receivers.ZMQ
 
+If `zapHandler` is set to `METADATA`, the property `zmq.keystore` should store [ZeroMQ Property Language](https://rfc.zeromq.org/spec/4/)
+files that map public key to identity using the property `User-Id`. All other generic metadata are forward to the event
+meta.
+
 ### Attributes
 
  * `type`, a ZMQ socket type, see [org.zeromq.SocketType](https://javadoc.io/doc/org.zeromq/jeromq/latest/org/zeromq/SocketType.html) for the supported types.

@@ -243,7 +243,7 @@ To use it with a UDP receiver, one can write:
 
 ```
 input {
-    loghub.receivers.Udp { port: 2055, decoder: loghub.decoders.netflow.NetflowDecoder }
+    loghub.receivers.Udp { port: 2055, decoder: loghub.decoders.Netflow }
 } | $main
 
 pipeline[main] {

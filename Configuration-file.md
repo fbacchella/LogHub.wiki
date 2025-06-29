@@ -374,7 +374,8 @@ The following properties can be used to control some Loghub components.
  * `ssl.securerandom`
  * `ssl.trusts`
 
- * `zmq.keystore`
+ * `zmq.keystore`, a java keystore (a `jks` usually) for the ZMQ curve security, will the generated if missing.
+ * `zmq.certsDirectory`, a folder storing [ZeroMQ Property Language](https://rfc.zeromq.org/spec/4/) file for Curve public key.
  * `zmq.numSocket`
  * `zmq.linger`
 
