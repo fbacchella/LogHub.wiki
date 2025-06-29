@@ -151,7 +151,7 @@ If used as an explicit processor, some fields can be used:
  * `className`, the expected type to use, default to `java.lang.String`.
  * `charset`, the charset to use if a byte array is to be converted to a String, default to UTF-8.
  * `byteOrder`, the byte array order, from `BIG_ENDIAN`, `LITTLE_ENDIAN` ; default to native order.
- * `encoding`, if the input is a byte array encoded using a known binary encoded, it will be decoded first. Known decoded
+ * `encoding`, if the input is a byte array encoded using a known binary encoding, it will be decoded first. Known decoder
    are `BASE64`, `BASE64MIME`, `BASE64MIME`, `BASE64URL` and `Z85`.
 
 ## loghub.processors.Crlf

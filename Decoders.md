@@ -29,7 +29,7 @@ attributes:
 A decoder that take an XML document and will parse it to generate a DOM object.
 
 attributes:
- * `nameSpaceAware` does the parsing keeps the name space
+ * `nameSpaceAware` set to `true` to keep the name space during the parsing.
 
 ## loghub.decoders.XmlXslt
 

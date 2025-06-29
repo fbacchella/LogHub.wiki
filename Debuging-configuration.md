@@ -38,4 +38,22 @@ java -jar .../loghub.jar -c .../loghub.conf test -p totest events.json
 
 Then each event on be displayed and pretty printed on stdout.
 
+Pipeline forwarding will not be applied, but subpipeline will be executed.
+
+For example, with the following configuration.
+
+```
+pipeline[pipe1]{
+    $pipe2
+} | $pipe3
+
+pipeline[pipe2]{
+    [a] = 1
+}
+pipeline[pipe3]{
+    [b] = 2
+}
+```
+
+After testing `pipe1`, `pipe2` would have been executed but not `pipe3`, so `[a] == 1` will be true, but not `[b] == 2`.
 
