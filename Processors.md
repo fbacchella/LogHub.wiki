@@ -252,6 +252,28 @@ Drop a single event.
 drop
 ```
 
+## loghub.processors.DurationConvert
+
+This processor take a number or a Duration as the input and convert it to a know duration scale.
+
+The values for the duration can be `NANO`, `MICRO`, `MILLI`, `CENTI`, `DECI`, `SECOND`, `SECOND_FLOAT`, `DURATION`, `STRING`.
+
+Both `SECOND` and `SECOND_FLOAT` can take an integer or a float as the input. But when used as the output, `SECOND`
+will output only the integer part of the duration as a second, and `SECOND_FLOAT` will output the duration as a float
+in seconds.
+
+If the `STRING` argument is used, the value will be resolved using the ISO-8601 specifications `PnDTnHnMn.nS`.
+
+When `in` is set to `DURATION`, the field value must be a `java.time.Duration` or it will be ignored. When used on `out`,
+once parsed the duration resolved will be forwared as is.
+
+This processor can take number or number formatted as string as inpute value.
+
+### Attributes
+
+ * `in` the expected time unit for the input value.
+ * `out` the timeunit what will be used for the output.
+
 ## loghub.processors.Encoder
 
 ## loghub.processors.Forker
