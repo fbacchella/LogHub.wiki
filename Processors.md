@@ -124,6 +124,8 @@ A custom type `loghub.types.MacAddress` can be used to normalize MAC address usi
 
 A custom type `loghub.types.Dn` can be used to normalize DN, by removing superfluous spaces. 
 
+A custom type `loghub.types.MimeType` can be used to normalize mime type, like used in HTTP's header Content-Type .
+
 It can also parse byte array to the following types:
 
  * `java.lang.Character`
