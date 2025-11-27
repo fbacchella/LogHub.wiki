@@ -119,6 +119,9 @@ Expression are construct that are evaluated and return a value. The following op
  * `isEmpty` as a generic function.
  * `set(expressionsList)`, return the given expressions as a set (a [LinkedHashSet](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashSet.html)).
  * `list(expressionsList)`, return the given expressions as a list (an [ArrayList](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ArrayList.html)).
+ * `flatten(expression)`, if the expression return an iterable (collection, stream or array), all nested iterable will be 
+   flattened. The resulting value preserves the original type, except for arrays that will be transformed as a List. If 
+   the value is not iterable, it is returned unchanged.
 
 Usually the operators or functions are _fail-safe_. If they can’t be applied, they do nothing.
 

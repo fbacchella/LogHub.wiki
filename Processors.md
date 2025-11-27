@@ -344,6 +344,11 @@ Some example of duration (copied from javadoc):
     "-PT-6H+3M"  -- parses as "+6 hours and -3 minutes"
 ```
 
+## loghub.processors.Flatten
+
+If the filed is an iterable (collection, stream or array), all nested iterable will be flattened. The resulting value preserves
+the original type, except for arrays that will be transformed as a List. If the value is not iterable, it is returned unchanged.
+
 ## loghub.processors.Grok
 
 Uses Grok to parse a field. It uses [Java Grok](https://github.com/thekrakken/java-grok)
