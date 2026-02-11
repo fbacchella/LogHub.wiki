@@ -116,6 +116,7 @@ Expression are construct that are evaluated and return a value. The following op
  * `gsub` does a string substitution of the first argument, using the second argument given as a pattern and replace
    by the third argument, given as a `String`
  * `now` return the current time as an [Instant](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/Instant.html)
+ * `hostname` return the hostname, it’s resolved once at startup.
  * `isEmpty` as a generic function.
  * `set(expressionsList)`, return the given expressions as a set (a [LinkedHashSet](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashSet.html)).
  * `list(expressionsList)`, return the given expressions as a list (an [ArrayList](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ArrayList.html)).
