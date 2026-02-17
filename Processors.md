@@ -344,6 +344,31 @@ Some example of duration (copied from javadoc):
     "-PT-6H+3M"  -- parses as "+6 hours and -3 minutes"
 ```
 
+## loghub.processors.Gatherer
+
+This processor performs a gathering or transposition operation. It takes a Map where each key points to a list of values (or a single value) and transforms it into a list of Maps. Each Map in the resulting list represents one row of data, combining elements that were at the same index in the original lists.
+
+For example, an input Map like:
+```
+{
+  "host": ["host1", "host2"],
+  "status": [200, 404]
+}
+```
+
+will be transformed into:
+
+```
+[
+  {"host": "host1", "status": 200},
+  {"host": "host2", "status": 404}
+]
+```
+
+If lists have unequal lengths, missing value are ignored.
+
+It's a field processor.
+
 ## loghub.processors.Flatten
 
 If the filed is an iterable (collection, stream or array), all nested iterable will be flattened. The resulting value preserves
