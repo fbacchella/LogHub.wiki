@@ -301,9 +301,14 @@ It's a field processor.
  * `types`, an array of value to extract from the database, can take the values `country`, `registredcountry`, `representedcountry`, city, location, continent, postal and subdivision.
  * `locale`, GeoIP2 databases contains many locale names, this indicates which one to use, default to "en".
  * `cacheSize`, the size of the cache used by the Maxmind library.
- * `refresh`, who often to refresh the loaded database ; defined using a duration patten, as define in ISO-8601 duration, as format PnDTnHnMn.nS.
+ * `ipCacheSize`, the size of the cache used by the Maxmind library.
+ * `refresh`, who often to refresh the loaded database; defined using a duration patten, as define in ISO-8601 duration, as format PnDTnHnMn.nS.
 
-The `destination` attribute will define where a map will store the possible resolved values. Fully resolved, it will be filled with the following structure:
+The `cacheSize` is the internal GeoIP cache, a small size will provide a good hit ratio. The `ipCacheSize` is the cache for
+process IP and the processed results, it should be much bigger.
+
+The `destination` attribute will define where a map will store the possible resolved values. Fully resolved, it will be 
+filled with the following structure:
 
     country:
        code:
