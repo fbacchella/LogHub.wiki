@@ -649,6 +649,42 @@ Used to write tests and dependent of the value, it can process a true or false c
 test ? trueClause: falseClause
 ```
 
+## loghub.processors.UuidProcessor
+
+Generate a UUID. Different versions of UUID can be generated:
+
+* `V1`: UUIDv1, with a fixed random node identifier.
+* `V1_MAC`: UUIDv1, using the MAC address as the node identifier.
+* `V1_HASH`: UUIDv1, using the MAC and IP as the node identifier.
+* `V1_RANDOM`: UUIDv1, with a renewed random node identifier.
+* `V1_PROVIDED`: Time-based UUID using current time and a provided node identifier.
+* `V2`: DCE Security v2.
+* `V3`: Name-based UUIDv3 using a standard namespace.
+* `V3_CUSTOM`: Name-based UUIDv3 using a custom namespace UUID.
+* `V4`, `V4_FAST`: Random-based UUIDv4 using a fast random number generator.
+* `V4_SECURE`: Random-based UUID using a secure random number generator.
+* `V5`: Name-based UUIDv5 using a standard namespace.
+* `V5_CUSTOM`: Name-based UUID using a custom namespace UUID.
+* `V6`: Reordered time-based UUID.
+* `V7`, `V7_TYPE1`: UUIDv7.
+* `V7_TYPE2`: UUIDv7 with increased precision, see https://github.com/f4b6a3/uuid-creator/wiki/1.7.-UUIDv7 for details.
+* `V7_TYPE3`: UUIDv7 with even more precision.
+
+### Attributes
+
+* `version`: The version of UUID to generate. Defaults to `V7`.
+* `field`: The field where the UUID will be stored. Defaults to `message`.
+* `value`: The value to use for name-based (V3, V5) or DCE Security (V2) UUIDs.
+* `nodeIdentifier`: The node identifier to use for `V1_PROVIDED` UUIDs.
+* `namespace`: The standard namespace to use for name-based (V3, V5) UUIDs. Can be one of `NAMESPACE_DNS`, `NAMESPACE_URL`, `NAMESPACE_OID`, `NAMESPACE_X500`.
+* `namespaceUuid`: The custom namespace UUID to use for `V3_CUSTOM` or `V5_CUSTOM` UUIDs.
+* `localDomain`: The local domain to use for DCE Security (V2) UUIDs. Can be one of `LOCAL_DOMAIN_PERSON`, `LOCAL_DOMAIN_GROUP`, `LOCAL_DOMAIN_ORG`.
+* `randomSource`: The secure random algorithm to use for `V4_SECURE` UUIDs.
+* `if`: A condition to execute the processor.
+* `success`: A pipe element to execute if the processor succeeded.
+* `failure`: A pipe element to execute if the processor failed.
+* `exception`: A pipe element to execute if the processor failed throwing a ProcessorException.
+
 ## loghub.processors.UrlParser
 
 Parse a field as a URI and extract the different parts. The following fields can be generated if they are resolved:
