@@ -214,15 +214,17 @@ It's a field processor.
 
 ## loghub.processors.Dissect
 
-An implementation of the dissect specification from Elastic, describe at [Dissect specification](https://github.com/elastic/dissect-specification).
+An implementation of the dissect specification from Elastic, described at [Dissect specification](https://github.com/elastic/dissect-specification).
 
 It adds an automatic type casting when requested, similar to Grok, using the :typename syntax, that must follow
 the key name and be declared before modifiers.
 
+It also extend the case where the `appendSeparator` is null, it then return a array of the encountered values.
+
 ### Attributes
 
  * `pattern` a dissect pattern.
- * `appendSeparator`, the format used to join appended keys.
+ * `appendSeparator`, the format used to join appended keys, default to null.
  * `inPlace`, the default is to return a map of values that will be stored in the destination field. It set to
    true, keys can use the path syntax (a.b or #meta) and the value wil be stored at the provided path
 
