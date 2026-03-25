@@ -663,25 +663,26 @@ Generate a UUID. Different versions of UUID can be generated:
 * `V2`: DCE Security v2.
 * `V3`: Name-based UUIDv3 using a standard namespace.
 * `V3_CUSTOM`: Name-based UUIDv3 using a custom namespace UUID.
-* `V4`, `V4_FAST`: Random-based UUIDv4 using a fast random number generator.
-* `V4_SECURE`: Random-based UUID using a secure random number generator.
+* `V4`, `V4_FAST`: UUIDv4 using a fast random number generator.
+* `V4_SECURE`: UUID using a secure random number generator.
 * `V5`: Name-based UUIDv5 using a standard namespace.
 * `V5_CUSTOM`: Name-based UUID using a custom namespace UUID.
 * `V6`: Reordered time-based UUID.
-* `V7`, `V7_TYPE1`: UUIDv7.
-* `V7_TYPE2`: UUIDv7 with increased precision, see https://github.com/f4b6a3/uuid-creator/wiki/1.7.-UUIDv7 for details.
-* `V7_TYPE3`: UUIDv7 with even more precision.
+* `V7`, `V7_FAST`: UUIDv7, using a fast random number generator.
+* `V7_SECURE`: UUIDv7 using a secure random number generator.
 
 ### Attributes
 
 * `version`: The version of UUID to generate. Defaults to `V7`.
+* `v7type`: The variant of UUIDv7 to generate. 1 for standard, 2 for increased precision, 3 for maximum precision. Defaults to 1.
 * `field`: The field where the UUID will be stored. Defaults to `message`.
-* `value`: The value to use for name-based (V3, V5) or DCE Security (V2) UUIDs.
-* `nodeIdentifier`: The node identifier to use for `V1_PROVIDED` UUIDs.
+* `name`: The name expression to use for name-based (V3, V5) UUIDs.
+* `localNumber`: The local ID to use for DCE Security (V2) UUIDs.
+* `nodeIdentifier`: The node identifier expression to use for `V1_PROVIDED` UUIDs.
 * `namespace`: The standard namespace to use for name-based (V3, V5) UUIDs. Can be one of `NAMESPACE_DNS`, `NAMESPACE_URL`, `NAMESPACE_OID`, `NAMESPACE_X500`.
 * `namespaceUuid`: The custom namespace UUID to use for `V3_CUSTOM` or `V5_CUSTOM` UUIDs.
 * `localDomain`: The local domain to use for DCE Security (V2) UUIDs. Can be one of `LOCAL_DOMAIN_PERSON`, `LOCAL_DOMAIN_GROUP`, `LOCAL_DOMAIN_ORG`.
-* `randomSource`: The secure random algorithm to use for `V4_SECURE` UUIDs.
+* `randomSource`: The secure random algorithm to use for `V4_SECURE` or `V7_SECURE` UUIDs.
 * `if`: A condition to execute the processor.
 * `success`: A pipe element to execute if the processor succeeded.
 * `failure`: A pipe element to execute if the processor failed.
