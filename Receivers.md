@@ -83,7 +83,7 @@ pipeline[prejournald] {
 } | $main
 ```
 
-In this case, journald should be configured to intercept all syslog and kernel messages. Default journald configuration is to store it in memory, so it's discarded at reboot. But as systemd-journal-upload keep a cursor, it's interesting to keep a small buffer on disk, to keep more informations. The configuration of journald is done in `/etc/systemd/journald.conf`.
+In this case, journald should be configured to intercept all syslog and kernel messages. Default journald configuration is to store it in memory, so it's discarded at reboot. But as systemd-journal-upload keep a cursor, it's interesting to keep a small buffer on disk, to keep more information. The configuration of journald is done in `/etc/systemd/journald.conf`.
 
 ```
 [Journal]
