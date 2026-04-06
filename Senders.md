@@ -16,25 +16,30 @@ Some senders do their own encoding, the other needs an explicit encoder, whose s
 
 It can batch and does not need an encoder.
 
- * `timeout`
- * `protocol`, http or https.
  * `destinations`, an array of Elastic servers.
- * `index`, an expression for the index name
+ * `port`, the port for Elasticsearch server, default to 9200.
+ * `protocol`, http or https, default to https.
+ * `user`, username for authentication.
+ * `password`, password for authentication.
+ * `timeout`, timeout for requests, in seconds, default to 2.
+ * `index`, an expression for the index name.
  * `dateformat`, a date format pattern, that can be used to generate index name; used only if index expression is not defined.
- * `type`, an expression for the `_type` value
- * `templatePath`
- * `templateName`
+ * `type`, an expression for the `_type` value; default to `_doc`.
+ * `templateName`, the name for the index template; default to `loghub`.
+ * `templatePath`, the path to the index template file; if `templateName` is null, template handling is disabled.
  * `withTemplate`, `false` disable any template handling from LogHub.
- * `user`
- * `password`
- * `typeHandling`, can take the values USING, MIGRATING, DEPRECATED
+ * `typeHandling`, can take the values USING, MIGRATING, DEPRECATED; default to `USING`.
     * USING means the old `_type` field is still used.
     * MIGRATING means the old `_type` is still used, but the parameter `include_type_name=true` is added when needed.
     * DEPRECATED means that no `_type` is used, in template handling or bulk send. So both `type` and `typeX` settings will be ignored.
  * `ilm`, activate the index lifecycle management (ILM) feature; if true, index existence will be checked, and it’s missing, 
-   a new index with the name `indexname-000001` will be created, and an alias to `indexname` will be added.
+   a new index with the name `indexname-000001` will be created, and an alias to `indexname` will be added; default to `false`.
+ * `pipeline`, the name of the ingest pipeline to use; default to none.
+ * `statusCheck`, check the status of the Elasticsearch cluster before sending; default to `true`.
+ * `clusterName`, the name of the cluster, used for display or JMX metrics; default to none.
+ * `elasticArguments`, a map of additional arguments to pass to the Elasticsearch bulk request.
 
-It neither `type` or `typeX` is defined, the type of document default to `_doc`, unless of course if `typeHandling` is defined to `DEPRECATED`, in which case it's ignored.
+If neither `type` or `typeX` is defined, the type of documents defaults to `_doc`, unless of course if `typeHandling` is defined to `DEPRECATED`, in which case it's ignored.
 
 ## loghub.senders.File
 
