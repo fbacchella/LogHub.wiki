@@ -35,11 +35,27 @@ It can batch and does not need an encoder.
  * `ilm`, activate the index lifecycle management (ILM) feature; if true, index existence will be checked, and it’s missing, 
    a new index with the name `indexname-000001` will be created, and an alias to `indexname` will be added; default to `false`.
  * `pipeline`, the name of the ingest pipeline to use; default to none.
- * `statusCheck`, check the status of the Elasticsearch cluster before sending; default to `true`.
  * `clusterName`, the name of the cluster, used for display or JMX metrics; default to none.
- * `elasticArguments`, a map of additional arguments to pass to the Elasticsearch bulk request.
+ * `elasticArguments`, a map of additional arguments to pass to the Elasticsearch bulk request. It can take expression, 
+   but they are not resolved against an event, as it’s used for the bulk request.
+ * `statusCheck`, check the status of the Elasticsearch cluster before sending; default to `true`.
 
 If neither `type` or `typeX` is defined, the type of documents defaults to `_doc`, unless of course if `typeHandling` is defined to `DEPRECATED`, in which case it's ignored.
+
+The settings `elasticArguments` and `statusCheck` can be used to send logs to VictoriaMetrics using an Elasticsearch data
+ingester, see [Logstash Setup](https://docs.victoriametrics.com/victorialogs/data-ingestion/logstash/#elasticsearch), but
+with minor differences. One should then add the following settings for compatibility.
+
+```
+    loghub.senders.ElasticSearch {
+        ...
+        statusCheck: false,
+        elasticArguments: {
+            "_msg_field": "message",
+            "_time_field": "@timestamp",
+            "_stream_fields": "host.name,process.name",
+        }
+```
 
 ## loghub.senders.File
 
