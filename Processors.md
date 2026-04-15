@@ -15,7 +15,7 @@ Many of the processors transform a single field and return a value. For those ki
 The first use case is simply the declaration:
 
     | loghub.processors.Someone {
-        field: "message",
+        field: [message],
         ...
     }
 
@@ -627,8 +627,8 @@ For example, for the following configuration:
 
     loghub.processors.PrintBinary {
         bitsNames: ["PF_PROT", "PF_WRITE", "PF_USER", "PF_RSVD", "PF_INSTR"],
-        field: "error_code",
-        destination: "errors"
+        field: [error_code],
+        destination: [errors]
     }
 
 If given an event that contains the field `"field": 13`, it will put `["PF_PROT", "PF_USER", "PF_RSVD"]` in `errors` because
@@ -651,7 +651,7 @@ It's a field processor.
 
 ```
 loghub.processors.Split {
-    field: "message",
+    field: [message],
     pattern: /,/
 }
 ```
@@ -804,7 +804,7 @@ It's a field processor.
 
 ```
 loghub.processors.VarExtractor {
-    field: "params",
+    field: [params],
     parser: /(?<name>\w+)=(?<value>[^&]+)/
 }
 ```
