@@ -256,6 +256,36 @@ Drop a single event.
 drop
 ```
 
+## loghub.processors.DurationParser
+
+Extracts a duration from a string using a regex pattern with named groups. The result is stored as a `java.time.Duration` object.
+
+It's a field processor.
+
+### Attributes
+
+ * `pattern` a regex pattern containing one or more of the following named groups:
+   * `days`: number of days.
+   * `hours`: number of hours.
+   * `minutes`: number of minutes.
+   * `seconds`: number of seconds (can be a floating point number for fractional seconds/nanoseconds).
+   * `milliseconds`: number of milliseconds.
+
+All groups are optional. If a group is missing from the pattern or doesn't match the input, its value defaults to zero. If the regex doesn't match the input at all, the processor returns a failure.
+
+### Example
+
+```
+    loghub.processors.DurationParser {
+        field: [delaystr],
+        pattern: /(?<minutes>\d+)m(?<seconds>\d+\.\d+)s/,
+        destination: [delay],
+    }
+```
+
+An input `"1m1.5s"` will result in a duration of 1 minute, 1 second and 500 milliseconds.
+Fractional seconds are supported and will be correctly added to any explicit `milliseconds` group if both are present. Negative values are also supported for each group.
+
 ## loghub.processors.DurationConvert
 
 This processor take a number or a Duration as the input and convert it to a know duration scale.
@@ -608,6 +638,26 @@ If the attribute asMap is set to `true`, the processor will return a map of `{"P
 
 ## loghub.processors.Split
 
+It splits a string into a list of substrings using a regex pattern.
+
+It's a field processor.
+
+### Attributes
+
+ * `pattern`, the pattern to use for splitting. It can be a string or a native pattern `/.../`. Defaults to `\n`.
+ * `keepempty`, if set to `true` (default), empty elements resulting from the split are kept.
+
+### Example
+
+```
+loghub.processors.Split {
+    field: "message",
+    pattern: /,/
+}
+```
+
+If the `message` field contains `a,b,,c`, the result will be `["a", "b", "", "c"]`. With `keepempty: false`, the result would be `["a", "b", "c"]`.
+
 ## loghub.processors.SyslogPriority
 
 It's used to resolve an integer as a syslog priority field.
@@ -737,17 +787,27 @@ It’s a field processor.
 
 ## loghub.processors.VarExtractor
 
-It iterates other a field using a pattern to extract a set of name/value. The pattern is a common java regex that must define
-two named capturing group `name` and `value`. After the parsing, the content not matched is put back in the original field.
-If nothing left, that field is destroyed.
+It iterates over a field using a pattern to extract a set of name/value pairs. The pattern is a standard Java regular
+expression that must define two named capture groups `name` and `value`. After extraction, unrecognized content is put 
+back into the original field. If all content is recognized, the field is removed from the event.
 
 It's a field processor.
 
 ### Attributes
 
- * `parser`, the parser to use to extract values, it defaults to `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?` that should match common case.
- * `collision`, how to handle multiple occurrence of the same key; `KEEP_FIRST` keeps the first value, `KEEP_LAST` keep the last one and `AS_LIST` transform the value as
-   a list and add the new value.
+ * `parser`, the pattern to use to extract values. It can be a string or a native pattern `/.../`. By default, it 
+   uses `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?`.
+ * `collision`, how to handle multiple occurrences of the same key; `KEEP_FIRST` keeps the first value, `KEEP_LAST` (default)
+   keeps the last, and `AS_LIST` transforms the value into a list and adds the new value.
+
+### Example
+
+```
+loghub.processors.VarExtractor {
+    field: "params",
+    parser: /(?<name>\w+)=(?<value>[^&]+)/
+}
+```
 
 ## loghub.processors.XPathExtractor
 
