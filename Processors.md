@@ -701,6 +701,31 @@ Used to write tests and dependent of the value, it can process a true or false c
 test ? trueClause: falseClause
 ```
 
+## loghub.processors.TlsCiphers
+
+This processor translates TLS cipher suite names between different contexts (IANA, OpenSSL, GnuTLS, Java).
+It uses the hexadecimal identifier of the cipher suite as a pivot for translation. It can automatically detect
+the source context of a given cipher suite name.
+
+It's a field processor.
+
+The underlying data is derived from [ciphersuite.info](https://github.com/hcrudolph/ciphersuite.info/).
+
+### Attributes
+
+ * `destinationContext`: the target context for the translation. Can be one of `IANA`, `OPENSSL`, `GNUTLS`, `JAVA`. Defaults to `IANA`.
+
+### Example
+
+```
+loghub.processors.TlsCiphers {
+    fields: ["cipher_suite"],
+    destinationContext: "OPENSSL"
+}
+```
+
+If the `cipher_suite` field contains `TLS_AES_128_GCM_SHA256` (IANA), it will be translated to `AEAD-AES128-GCM-SHA256` (OpenSSL).
+
 ## loghub.processors.UuidProcessor
 
 Generate a UUID. Different versions of UUID can be generated:
