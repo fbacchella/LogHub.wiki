@@ -812,18 +812,18 @@ It’s a field processor.
 
 ## loghub.processors.VarExtractor
 
-It iterates over a field using a pattern to extract a set of name/value pairs. The pattern is a standard Java regular
-expression that must define two named capture groups `name` and `value`. After extraction, unrecognized content is put 
-back into the original field. If all content is recognized, the field is removed from the event.
+Extracts name/value pairs from a field using a regular expression. The pattern must contain exactly one `name` named capture
+group and at least one `value` named capture group. If multiple `value` groups are present, they are all associated with 
+the same name. Unmatched content is retained in the field. If the entire content matches, the field is removed.
 
 It's a field processor.
 
 ### Attributes
 
- * `parser`, the pattern to use to extract values. It can be a string or a native pattern `/.../`. By default, it 
-   uses `(?<name>\\p{Alnum}+)\\p{Space}?[=:]\\p{Space}?(?<value>[^;,:]+)[;,:]?`.
- * `collision`, how to handle multiple occurrences of the same key; `KEEP_FIRST` keeps the first value, `KEEP_LAST` (default)
-   keeps the last, and `AS_LIST` transforms the value into a list and adds the new value.
+ * `parser`: the regular expression used to extract values. It can be a string or a native pattern `/.../`. Default is
+   `(?<name>\p{Alnum}+)\s?[=:]\s?(?<value>[^;,:]+)[;,:]?`.
+ * `collision`: strategy for handling multiple occurrences of the `value` key: `KEEP_FIRST`, `KEEP_LAST` (default),
+   or `AS_LIST` (transforms the value into a list).
 
 ### Example
 
